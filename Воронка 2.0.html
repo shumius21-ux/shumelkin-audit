@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  ВОРОНКА ПРОДАЖ · Ozon · демо-дашборд (NEON · BLUE)
+  Шумелкин Е.А. · портфолио · данные вымышленные
+  Агрегаты сверены с главной и юнит-экономикой:
+  900 SKU · показы 1 240 000 · визиты 84 300 · корзина 9 600 · заказы 3 100
+  выручка 9,7 млн ₽ · «снизить цену» 174 · упущено ≈1,2 млн ₽
+============================================================ -->
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Воронка продаж Ozon — демо · Шумелкин Е.А.</title>
+<meta name="description" content="Интерактивный демо-дашборд: воронка показы → визиты → корзина → заказы по 900 SKU, спрос рынка, упущенная выручка и боевой список приоритетов. Данные вымышленные, логика рабочая.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233E8BFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2304070E'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M16 18h32l-12 14v12l-8 4V32L16 18z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ================= ПАЛИТРА · BLUE ================= */
+:root{
+  --bg:#04070E; --bg2:#070C18;
+  --surface:#0B1424; --surface2:#101C31;
+  --line:#1A2A44; --line2:#26395A;
+  --text:#E8F0FB; --muted:#9BB0CE; --dim:#64789A;
+  --blue:#3E8BFF; --azure:#38BDF8; --cyan:#22D3EE; --sky:#60A5FA; --indigo:#6366F1;
+  --violet:#8B5CF6; --magenta:#F0509E; --lime:#A3E635;
+  --amber:#FBBF24; --orange:#FB923C; --red:#FB7185; --green:#34D399; --teal:#2DD4BF;
+  --slate:#4A5C7A;
+  --disp:'Unbounded','Inter',-apple-system,'Segoe UI',sans-serif;
+  --sans:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'JetBrains Mono',Consolas,'Courier New',monospace;
+  --head-h:102px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--blue) var(--bg);scrollbar-width:thin}
+body{background:var(--bg);color:var(--text);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--azure),var(--blue),var(--indigo));border-radius:8px;border:3px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--cyan),var(--blue),var(--violet))}
+::selection{background:rgba(62,139,255,.34)}
+a{color:var(--sky);text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--azure);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono)}
+noscript .ns{display:block;background:rgba(251,191,36,.12);border-bottom:1px solid rgba(251,191,36,.4);color:var(--amber);text-align:center;padding:10px;font-size:13px}
+
+/* ================= ЖИВОЙ ФОН ================= */
+.aurora{position:fixed;inset:-10% 0 0 0;z-index:-3;overflow:hidden;pointer-events:none;will-change:transform}
+.blob{position:absolute;border-radius:50%;filter:blur(74px);opacity:.52;will-change:transform}
+.b1{width:580px;height:580px;left:-160px;top:-140px;background:radial-gradient(circle,rgba(62,139,255,.50),transparent 65%);animation:drift1 30s ease-in-out infinite alternate}
+.b2{width:520px;height:520px;right:-170px;top:4%;background:radial-gradient(circle,rgba(34,211,238,.36),transparent 65%);animation:drift2 36s ease-in-out infinite alternate}
+.b3{width:470px;height:470px;left:18%;top:58%;background:radial-gradient(circle,rgba(99,102,241,.34),transparent 65%);animation:drift3 42s ease-in-out infinite alternate}
+.b4{width:380px;height:380px;right:12%;top:76%;background:radial-gradient(circle,rgba(56,189,248,.30),transparent 65%);animation:drift1 34s ease-in-out infinite alternate-reverse}
+.b5{width:300px;height:300px;left:56%;top:20%;background:radial-gradient(circle,rgba(240,80,158,.14),transparent 65%);animation:drift2 40s ease-in-out infinite alternate-reverse}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(90px,60px) scale(1.18)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-110px,80px) scale(.92)}}
+@keyframes drift3{from{transform:translate(0,0) scale(.95)}to{transform:translate(70px,-90px) scale(1.15)}}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(rgba(62,139,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(62,139,255,.055) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(ellipse 95% 75% at 50% 0%,#000 20%,transparent 80%);
+          mask-image:radial-gradient(ellipse 95% 75% at 50% 0%,#000 20%,transparent 80%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+
+/* ================= ШАПКА + ВКЛАДКИ ================= */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(4,7,14,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
+header.scrolled{box-shadow:0 10px 34px rgba(0,0,0,.55),0 1px 0 rgba(62,139,255,.32)}
+.nav-in{height:56px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--text);min-width:0}
+.brand-mark{width:34px;height:34px;flex:none;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--azure) 55%,var(--cyan));display:grid;place-items:center;color:#031428;box-shadow:0 0 18px rgba(62,139,255,.55)}
+.brand-mark svg{width:18px;height:18px}
+.brand-name{font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap}
+.brand-role{font-size:10.5px;color:var(--dim);letter-spacing:.4px;white-space:nowrap}
+.back-link{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid var(--line2);border-radius:10px;font-size:12.5px;font-weight:700;color:var(--muted);transition:.18s;white-space:nowrap}
+.back-link:hover{border-color:var(--azure);color:var(--sky);box-shadow:0 0 16px rgba(56,189,248,.28)}
+.back-link svg{width:14px;height:14px}
+.badge-demo{font:600 10px var(--mono);letter-spacing:1.2px;color:var(--amber);border:1px solid rgba(251,191,36,.5);background:rgba(251,191,36,.08);padding:4px 9px;border-radius:6px;flex:none;box-shadow:0 0 14px rgba(251,191,36,.15)}
+.tabs-in{height:46px;display:flex;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs-in::-webkit-scrollbar{display:none}
+.tab-btn{position:relative;padding:0 16px;font-size:13px;font-weight:700;color:var(--dim);white-space:nowrap;transition:color .18s,background .18s;border-radius:8px 8px 0 0}
+.tab-btn:hover{color:var(--muted);background:var(--bg2)}
+.tab-btn.active{color:var(--sky)}
+.tab-btn:focus-visible{outline:none;box-shadow:inset 0 0 0 2px rgba(56,189,248,.65)}
+.tab-btn.active::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--azure),var(--cyan));box-shadow:0 0 10px rgba(56,189,248,.85)}
+.tab-btn .cnt{font:600 10px var(--mono);color:var(--dim);margin-left:6px}
+.tab-btn.active .cnt{color:var(--azure)}
+
+/* ================= ДЕМО-ПЛАШКА + ТИКЕР ================= */
+.demo-strip{margin-top:var(--head-h);background:rgba(251,191,36,.09);border-bottom:1px solid rgba(251,191,36,.35);color:var(--amber);font:600 11px var(--mono);letter-spacing:1.1px;text-align:center;padding:8px 16px}
+.ticker{border-bottom:1px solid var(--line);background:rgba(7,12,24,.78);overflow:hidden;position:relative}
+.ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:70px;z-index:2;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.ticker::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.ticker-track{display:flex;width:max-content;animation:tick 36s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tk-group{display:flex}
+.tk{display:inline-flex;align-items:center;gap:9px;padding:10px 20px;font:600 11.5px var(--mono);letter-spacing:1px;color:var(--muted);white-space:nowrap}
+.tk b{color:var(--sky)} .tk .up{color:var(--green)} .tk .dn{color:var(--red)} .tk .wr{color:var(--amber)}
+.tk .sep{color:var(--cyan);text-shadow:0 0 8px rgba(34,211,238,.65)}
+
+/* ================= СЕКЦИИ ================= */
+main{position:relative}
+.panel-tab{padding:56px 0 80px;position:relative}
+.panel-tab[hidden]{display:none}
+.panel-tab::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(640px 320px at 88% 0%,rgba(62,139,255,.09),transparent 65%)}
+.sec-head{margin-bottom:30px;max-width:830px;position:relative}
+.eyebrow{font:600 11px var(--mono);letter-spacing:1.8px;color:var(--azure);text-transform:uppercase;margin-bottom:12px}
+h1{font:800 clamp(26px,3.6vw,40px)/1.15 var(--disp);letter-spacing:-.5px;margin:10px 0 10px;
+  background:linear-gradient(92deg,var(--sky) 0%,var(--blue) 32%,var(--cyan) 64%,var(--indigo) 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 9s ease-in-out infinite alternate}
+@keyframes hue{from{background-position:0% 0}to{background-position:100% 0}}
+h2{font:700 clamp(19px,2.4vw,26px)/1.3 var(--disp);letter-spacing:-.2px}
+.sec-sub{margin-top:10px;color:var(--muted);font-size:14px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:26px}
+.kpi{background:rgba(11,20,36,.9);border:1px solid var(--line2);border-radius:14px;padding:14px 15px;transition:border-color .2s,transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;top:0;left:14px;right:14px;height:1px;background:linear-gradient(90deg,transparent,var(--kc,var(--blue)),transparent);opacity:.75}
+.kpi:hover{border-color:var(--kc,var(--blue));transform:translateY(-3px);box-shadow:0 0 22px var(--kg,rgba(62,139,255,.18))}
+.kpi-l{font-size:10.5px;color:var(--dim);letter-spacing:.4px;text-transform:uppercase}
+.kpi-v{font-size:22px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:-.3px;color:var(--kc,var(--text));text-shadow:0 0 18px var(--kg,transparent)}
+.kpi-s{font-size:10.5px;color:var(--dim);margin-top:2px}
+
+/* ================= БОЛЬШАЯ ВОРОНКА ================= */
+.funnel-card{background:rgba(11,20,36,.9);border:1px solid var(--line2);border-radius:18px;padding:24px;margin-bottom:16px;position:relative;overflow:hidden}
+.funnel-card::before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),var(--green),transparent);opacity:.8}
+.fstage{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:14px 16px;transition:border-color .2s,transform .2s}
+.fstage:hover{border-color:var(--fc);transform:translateX(3px)}
+.fs-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fs-idx{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;font:700 11px var(--mono);color:#04070E;background:var(--fc);box-shadow:0 0 14px var(--fc)}
+.fs-name{font-size:14px;font-weight:700}
+.fs-val{margin-left:auto;font:800 22px var(--sans);font-variant-numeric:tabular-nums;color:var(--fc);text-shadow:0 0 18px var(--fc);letter-spacing:-.4px}
+.fs-bar{height:12px;background:var(--surface2);border:1px solid var(--line);border-radius:7px;overflow:hidden;margin:10px 0 7px}
+.fs-fill{display:block;height:100%;border-radius:6px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.fs-foot{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;color:var(--dim);flex-wrap:wrap}
+.fs-conv{font:600 11.5px var(--mono);color:var(--muted)}
+.fs-drop{display:flex;align-items:center;gap:9px;padding:6px 0 6px 18px;font:500 11px var(--mono);color:var(--dim)}
+.fs-drop svg{width:13px;height:13px;color:var(--slate)}
+.fs-drop b{color:var(--red);font-weight:600}
+.f-summary{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.fsum{flex:1;min-width:150px;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.fsum-l{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
+.fsum-v{font-size:17px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;color:var(--sky)}
+
+/* графики */
+.charts{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;margin-bottom:16px}
+.chart-card{background:rgba(11,20,36,.88);border:1px solid var(--line2);border-radius:16px;padding:20px;position:relative;overflow:hidden}
+.chart-card::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),transparent);opacity:.6}
+.chart-t{font:600 11px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--azure);margin-bottom:14px}
+.chart-note{font-size:11px;color:var(--dim);margin-top:10px}
+.donut-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.donut-legend{flex:1;min-width:190px}
+.dl-row{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.dl-row:last-child{border-bottom:none}
+.dl-row i{width:10px;height:10px;border-radius:3px;flex:none;box-shadow:0 0 8px currentColor}
+.dl-row b{font-weight:700}
+.dl-row .dl-m{margin-left:auto;font:600 12px var(--mono)}
+svg text{font-family:var(--mono)}
+/* rows bars */
+.br-row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.br-label{width:92px;flex:none;font-size:11.5px;color:var(--muted);text-align:right}
+.br-track{flex:1;height:12px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.br-fill{display:block;height:100%;transition:width .6s ease;box-shadow:0 0 8px currentColor}
+.br-val{width:118px;flex:none;text-align:right;font:500 11px var(--mono);color:var(--dim)}
+.br-val b{color:var(--text);font-weight:600}
+.dual{display:flex;gap:4px;flex:1}
+.dual .br-track{flex:1}
+.legend-inline{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:var(--muted)}
+.legend-inline span{display:inline-flex;align-items:center;gap:6px}
+.legend-inline i{width:9px;height:9px;border-radius:3px;box-shadow:0 0 7px currentColor}
+
+/* выводы */
+.insights{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.ins{display:flex;gap:13px;background:rgba(7,12,24,.75);border:1px solid var(--line);border-radius:14px;padding:16px;transition:border-color .2s,transform .2s}
+.ins:hover{border-color:var(--line2);transform:translateY(-2px)}
+.ins-ico{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;border:1px solid var(--ic,var(--blue));background:var(--ig,rgba(62,139,255,.09));color:var(--ic,var(--blue));box-shadow:0 0 14px var(--ig,rgba(62,139,255,.16))}
+.ins-ico svg{width:17px;height:17px}
+.ins h4{font-size:13.5px;font-weight:700;margin-bottom:4px}
+.ins p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.ins p b{color:var(--text)}
+
+/* контур */
+.loop{display:flex;align-items:stretch;margin-top:26px}
+.loop-node{flex:1;display:block;background:rgba(11,20,36,.85);border:1px solid var(--line2);border-radius:13px;padding:13px 15px;color:var(--text);transition:border-color .18s,transform .15s,box-shadow .18s}
+a.loop-node:hover{border-color:var(--cyan);transform:translateY(-2px);box-shadow:0 0 22px rgba(34,211,238,.22)}
+.loop-node.cur{border-color:rgba(62,139,255,.65);background:rgba(62,139,255,.09);box-shadow:0 0 22px rgba(62,139,255,.18)}
+.ln-step{font:600 10px var(--mono);letter-spacing:1px;color:var(--cyan);margin-bottom:4px}
+.loop-node.cur .ln-step{color:var(--sky)}
+.ln-t{font-size:13.5px;font-weight:700}
+.ln-s{font-size:11.5px;color:var(--dim);margin-top:2px}
+.loop-arrow{width:30px;flex:none;display:grid;place-items:center;color:var(--azure)}
+.loop-arrow svg{width:15px;height:15px;filter:drop-shadow(0 0 5px rgba(56,189,248,.65))}
+
+/* ================= ФИЛЬТРЫ ================= */
+.filters{background:rgba(11,20,36,.92);border:1px solid var(--line2);border-radius:16px;padding:16px 18px;margin-bottom:16px;position:relative}
+.filters::before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--blue),transparent);opacity:.65}
+.f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.5fr 1fr .9fr .8fr auto;gap:10px;align-items:end}
+.f-item label{display:block;font:600 10px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.f-in{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:9px;padding:8px 11px;font-size:13px;color:var(--text);transition:border-color .15s,box-shadow .15s}
+.f-in:focus{border-color:var(--azure);outline:none;box-shadow:0 0 12px rgba(56,189,248,.28)}
+select.f-in{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--azure) 50%),linear-gradient(135deg,var(--azure) 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px}
+select.f-in option{background:#0B1424;color:#E8F0FB}
+.seg{display:flex;gap:4px}
+.seg button{flex:1;padding:8px 4px;font-size:11.5px;font-weight:700;border:1px solid var(--line2);border-radius:8px;background:var(--bg2);color:var(--dim);transition:.15s;white-space:nowrap}
+.seg button:hover{color:var(--muted)}
+.seg button.on{border-color:var(--azure);color:var(--sky);background:rgba(56,189,248,.10);box-shadow:0 0 12px rgba(56,189,248,.22)}
+.switch-row{display:flex;align-items:center;gap:9px;padding-bottom:2px}
+.switch-row span.lb{font-size:11.5px;color:var(--muted);line-height:1.25}
+.switch{position:relative;width:38px;height:21px;flex:none}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;z-index:1}
+.sl{position:absolute;inset:0;background:var(--line2);border-radius:999px;transition:.2s}
+.sl::before{content:"";position:absolute;left:3px;top:3.5px;width:14px;height:14px;border-radius:50%;background:var(--muted);transition:.2s}
+.switch input:checked + .sl{background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 12px rgba(56,189,248,.45)}
+.switch input:checked + .sl::before{transform:translateX(17px);background:#fff}
+.f-reset{padding:9px 14px;border:1px solid var(--line2);border-radius:9px;background:var(--bg2);font-size:12.5px;font-weight:700;color:var(--muted);transition:.15s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.f-reset:hover{border-color:var(--amber);color:var(--amber);box-shadow:0 0 14px rgba(251,191,36,.22)}
+.f-reset svg{width:13px;height:13px}
+.f-summary{margin-top:12px;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+.f-summary b{color:var(--sky);font-weight:700;font-variant-numeric:tabular-nums}
+.f-summary .neg b{color:var(--red)}
+.f-summary .wr b{color:var(--amber)}
+
+/* ================= ТАБЛИЦЫ ================= */
+.tbl-wrap{background:rgba(11,20,36,.88);border:1px solid var(--line2);border-radius:16px;overflow:auto;max-height:640px;position:relative}
+.tbl-wrap::-webkit-scrollbar{width:9px;height:9px}
+table.dt{width:100%;border-collapse:collapse;font-size:12.5px;min-width:1240px}
+.dt thead th{position:sticky;top:0;z-index:3;background:var(--surface2);color:var(--dim);font:600 10.5px var(--mono);letter-spacing:.6px;text-transform:uppercase;text-align:right;padding:11px 12px;border-bottom:1px solid var(--line2);white-space:nowrap;cursor:pointer;user-select:none;transition:color .15s}
+.dt thead th:hover{color:var(--sky)}
+.dt thead th.l{text-align:left}
+.dt thead th .arr{color:var(--azure);margin-left:4px}
+.dt tbody td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dt tbody td.l{text-align:left;white-space:normal}
+.dt tbody tr{cursor:pointer;transition:background .12s}
+.dt tbody tr:hover{background:rgba(62,139,255,.07)}
+.dt tbody tr:last-child td{border-bottom:none}
+.dt .nm{font-weight:600;color:var(--text)}
+.dt .cd{font:400 10px var(--mono);color:var(--dim)}
+.dt .pos{color:var(--green);font-weight:700}
+.dt .neg{color:var(--red);font-weight:700}
+.dt .warn{color:var(--amber);font-weight:700}
+.dt .mut{color:var(--dim)}
+.dt td.empty{text-align:center;color:var(--dim);padding:28px;font-size:13px;cursor:default}
+.dm-chip{display:inline-block;font:600 10.5px var(--mono);padding:2px 8px;border-radius:6px;border:1px solid;white-space:nowrap}
+.v-chip{display:inline-block;font:600 10.5px var(--mono);padding:3px 9px;border-radius:6px;border:1px solid;white-space:nowrap}
+.v-lower{color:var(--amber);border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.09)}
+.v-ok{color:var(--green);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08)}
+.v-few{color:var(--dim);border-color:var(--line2);background:var(--bg2)}
+.pager{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.pg-btn{padding:8px 16px;border:1px solid var(--line2);border-radius:9px;background:var(--bg2);font-size:12.5px;font-weight:700;color:var(--muted);transition:.15s;display:inline-flex;align-items:center;gap:7px}
+.pg-btn:hover:not(:disabled){border-color:var(--azure);color:var(--sky);box-shadow:0 0 14px rgba(56,189,248,.22)}
+.pg-btn:disabled{opacity:.35;cursor:default}
+.pg-btn svg{width:13px;height:13px}
+.pg-info{font:500 12px var(--mono);color:var(--dim)}
+.pg-csv{margin-left:auto}
+.tbl-hint{font-size:11.5px;color:var(--dim);margin-top:10px}
+.tbl-hint b{color:var(--sky)}
+
+/* приоритеты */
+.prio-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.prio-note{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+
+/* методика */
+.method{background:rgba(11,20,36,.88);border:1px solid var(--line2);border-radius:16px;padding:22px;margin-bottom:16px}
+.method h3{font:700 15px var(--disp);margin-bottom:12px;color:var(--sky)}
+.method ul{list-style:none}
+.method li{display:flex;gap:10px;font-size:13px;color:var(--muted);padding:7px 0;border-bottom:1px dashed var(--line)}
+.method li:last-child{border-bottom:none}
+.method li svg{width:15px;height:15px;flex:none;margin-top:3px;color:var(--cyan)}
+.method li b{color:var(--text)}
+.formula-box{font:500 12px var(--mono);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;overflow-x:auto;white-space:nowrap;color:var(--muted)}
+.formula-box .g{color:var(--green);font-weight:600}
+.formula-box .a{color:var(--amber)}
+.formula-box .b{color:var(--sky)}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pr{display:flex;gap:13px;background:rgba(7,12,24,.7);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pr-ico{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;border:1px solid rgba(34,211,238,.45);background:rgba(34,211,238,.08);color:var(--cyan);box-shadow:0 0 14px rgba(34,211,238,.16)}
+.pr-ico svg{width:17px;height:17px}
+.pr h5{font-size:13.5px;font-weight:700;margin-bottom:3px}
+.pr p{font-size:12px;color:var(--muted);line-height:1.55}
+.logic{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+
+/* ================= МОДАЛ ================= */
+.modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-bg{position:absolute;inset:0;background:rgba(2,5,12,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.modal-panel{position:relative;width:min(780px,100%);max-height:88vh;overflow:auto;background:var(--surface);border:1px solid rgba(62,139,255,.5);border-radius:18px;padding:24px;box-shadow:0 0 60px rgba(62,139,255,.22),0 30px 80px rgba(0,0,0,.6)}
+.modal-panel::-webkit-scrollbar{width:8px}
+.m-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid var(--line2);border-radius:9px;display:grid;place-items:center;color:var(--muted);transition:.15s}
+.m-close:hover{border-color:var(--red);color:var(--red)}
+.m-close svg{width:15px;height:15px}
+.m-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;padding-right:44px}
+.m-title{font:700 17px var(--disp)}
+.m-code{font:500 11px var(--mono);color:var(--dim)}
+.m-verdict{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border-radius:12px;border:1px solid var(--line);margin:14px 0}
+.m-verdict .vi{width:32px;height:32px;flex:none;border-radius:9px;display:grid;place-items:center}
+.m-verdict .vi svg{width:17px;height:17px}
+.m-verdict .vt{font-size:14px;font-weight:800}
+.m-verdict .vn{font-size:12px;color:var(--muted);margin-top:2px}
+.mv-lower{border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.07)}
+.mv-lower .vi{color:var(--amber);background:rgba(251,191,36,.14)} .mv-lower .vt{color:var(--amber)}
+.mv-ok{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.07)}
+.mv-ok .vi{color:var(--green);background:rgba(52,211,153,.14)} .mv-ok .vt{color:var(--green)}
+.mv-few{border-color:var(--line2);background:var(--bg2)}
+.mv-few .vi{color:var(--dim);background:rgba(100,120,154,.15)} .mv-few .vt{color:var(--muted)}
+.m-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}
+.mk{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.mk-l{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.4px}
+.mk-v{font-size:17px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.mk-v.pos{color:var(--green)} .mk-v.neg{color:var(--red)} .mk-v.warn{color:var(--amber)} .mk-v.info{color:var(--sky)}
+.m-funnel{margin:6px 0 4px}
+.mf-row{display:flex;align-items:center;gap:10px;margin:7px 0}
+.mf-name{width:132px;flex:none;font-size:11.5px;color:var(--muted)}
+.mf-track{flex:1;height:10px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.mf-fill{display:block;height:100%;box-shadow:0 0 8px currentColor}
+.mf-val{width:84px;flex:none;text-align:right;font:600 12px var(--mono)}
+.mf-conv{width:62px;flex:none;text-align:right;font:500 10.5px var(--mono);color:var(--dim)}
+.m-params{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.mp{font:500 10.5px var(--mono);border:1px solid var(--line2);border-radius:6px;padding:4px 8px;color:var(--dim)}
+.mp b{color:var(--muted)}
+.m-formula{font:500 11.5px var(--mono);background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-top:12px;overflow-x:auto;white-space:nowrap;color:var(--muted)}
+.m-formula .warn{color:var(--amber);font-weight:600}
+.m-formula .b{color:var(--sky)}
+.m-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+.act{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);font-size:12.5px;font-weight:700;color:var(--muted);transition:.15s}
+.act:hover{border-color:var(--azure);color:var(--sky);transform:translateY(-1px);box-shadow:0 0 16px rgba(56,189,248,.22)}
+.act svg{width:14px;height:14px}
+
+/* footer / toast */
+footer{border-top:1px solid var(--line);padding:26px 0}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:12px;color:var(--dim)}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--sky)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);z-index:400;background:var(--surface2);border:1px solid var(--azure);border-radius:11px;padding:10px 18px;font-size:13px;font-weight:700;color:var(--text);opacity:0;pointer-events:none;transition:.25s;box-shadow:0 0 30px rgba(56,189,248,.32)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ================= АДАПТИВ ================= */
+@media (max-width:1120px){
+  .kpi-grid{grid-template-columns:repeat(3,1fr)}
+  .f-grid{grid-template-columns:1fr 1fr 1fr 1fr}
+  .charts{grid-template-columns:1fr}
+  .prio-kpis{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .insights,.logic,.principles,.prio-note{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .loop{overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+  .loop-node{min-width:180px;scroll-snap-align:start}
+  .m-kpis{grid-template-columns:1fr 1fr}
+  .brand-role{display:none}
+}
+@media (max-width:560px){
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .f-grid{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
+  .back-link span{display:none}
+  .br-label{width:74px}
+  .br-val{width:96px}
+  .prio-kpis{grid-template-columns:1fr}
+  .pg-csv{margin-left:0}
+  .fs-val{font-size:19px}
+  .mf-name{width:104px}
+  .mf-val{width:70px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  h1{background-position:0 0}
+}
+</style>
+</head>
+<body>
+<noscript><div class="ns">Дашборд интерактивный: для таблиц, фильтров и графиков нужен JavaScript.</div></noscript>
+
+<div class="aurora" id="aurora" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div>
+</div>
+
+<!-- ================= ШАПКА ================= -->
+<header id="header">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/></svg></span>
+      <span><span class="brand-name">Воронка продаж · Ozon</span><br><span class="brand-role">Шумелкин Е.А. · демо-дашборд</span></span>
+    </a>
+    <a class="back-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Портфолио</span></a>
+    <span class="badge-demo">ДЕМО</span>
+  </div>
+  <div class="wrap tabs-in" role="tablist" aria-label="Разделы дашборда">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="0" type="button">Обзор и выводы</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="1" type="button">Список SKU <span class="cnt" id="cntSku">900</span></button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="2" type="button">Приоритеты к действию <span class="cnt" id="cntPrio">—</span></button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="3" type="button">Методика и связка</button>
+  </div>
+</header>
+
+<div class="demo-strip">⚠ ДАННЫЕ ВЫМЫШЛЕННЫЕ · ДЕМОНСТРАЦИЯ ДЛЯ ПОРТФОЛИО · НЕ РЕАЛЬНЫЕ ПОКАЗАТЕЛИ</div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="tk-group">
+      <span class="tk">ПОКАЗЫ <b>1 240 000</b><span class="sep">◆</span></span>
+      <span class="tk">ВИЗИТЫ <b>84 300</b> · CTR <b class="up">6,8%</b><span class="sep">◆</span></span>
+      <span class="tk">КОРЗИНА <b>9 600</b> · CARD→CART <b class="up">11,4%</b><span class="sep">◆</span></span>
+      <span class="tk">ЗАКАЗЫ <b>3 100</b> · ВЫКУП <b class="wr">32,3%</b><span class="sep">◆</span></span>
+      <span class="tk">СНИЗИТЬ ЦЕНУ <b class="wr">174 SKU</b><span class="sep">◆</span></span>
+      <span class="tk">УПУЩЕНО <b class="dn">≈1,2 МЛН ₽</b><span class="sep">◆</span></span>
+      <span class="tk">ВИЗИТ → ЗАКАЗ <b class="up">3,7%</b><span class="sep">◆</span></span>
+      <span class="tk">ПРИОРИТЕТ = СПРОС × ПРОБЛЕМА<span class="sep">◆</span></span>
+      <span class="tk">=ЕСЛИ(выкуп&lt;норма;"СНИЗИТЬ ЦЕНУ";"НОРМА")<span class="sep">◆</span></span>
+    </div>
+    <div class="tk-group">
+      <span class="tk">ПОКАЗЫ <b>1 240 000</b><span class="sep">◆</span></span>
+      <span class="tk">ВИЗИТЫ <b>84 300</b> · CTR <b class="up">6,8%</b><span class="sep">◆</span></span>
+      <span class="tk">КОРЗИНА <b>9 600</b> · CARD→CART <b class="up">11,4%</b><span class="sep">◆</span></span>
+      <span class="tk">ЗАКАЗЫ <b>3 100</b> · ВЫКУП <b class="wr">32,3%</b><span class="sep">◆</span></span>
+      <span class="tk">СНИЗИТЬ ЦЕНУ <b class="wr">174 SKU</b><span class="sep">◆</span></span>
+      <span class="tk">УПУЩЕНО <b class="dn">≈1,2 МЛН ₽</b><span class="sep">◆</span></span>
+      <span class="tk">ВИЗИТ → ЗАКАЗ <b class="up">3,7%</b><span class="sep">◆</span></span>
+      <span class="tk">ПРИОРИТЕТ = СПРОС × ПРОБЛЕМА<span class="sep">◆</span></span>
+      <span class="tk">=ЕСЛИ(выкуп&lt;норма;"СНИЗИТЬ ЦЕНУ";"НОРМА")<span class="sep">◆</span></span>
+    </div>
+  </div>
+</div>
+
+<main>
+<!-- ================= ВКЛАДКА 0 · ОБЗОР ================= -->
+<section class="panel-tab" data-panel="0" role="tabpanel">
+  <div class="wrap">
+    <div class="sec-head rv in">
+      <div class="eyebrow">Отчёт 01 · спрос · Ozon</div>
+      <h1>Воронка и приоритеты</h1>
+      <p class="sec-sub">Демо-срез 900 SKU · неделя 07–13.09.2026 · автозапчасти. Показы → визиты карточек → корзина → заказы по каждому артикулу. Система сама выделяет живой спрос с просадкой выкупа и оценивает упущенную выручку.</p>
+    </div>
+
+    <div class="kpi-grid rv in" id="kpiGrid"></div>
+
+    <div class="funnel-card rv">
+      <div class="chart-t">Воронка по срезу · объём ступени и конверсия шага</div>
+      <div id="funnel"></div>
+      <div class="f-summary" id="funnelSummary"></div>
+      <div class="chart-note">Полоса показывает конверсию из предыдущей ступени, а не долю от показов — иначе последние ступени были бы не видны. Абсолютные цифры и проценты — фактические по срезу.</div>
+    </div>
+
+    <div class="charts">
+      <div class="chart-card rv">
+        <div class="chart-t">Распределение выводов</div>
+        <div class="donut-wrap">
+          <div id="donut"></div>
+          <div class="donut-legend" id="donutLegend"></div>
+        </div>
+        <div class="chart-note">Автовердикт считается по выкупу из корзины относительно нормы SKU и достаточности данных.</div>
+      </div>
+      <div class="chart-card rv" style="transition-delay:.06s">
+        <div class="chart-t">Спрос рынка · оценка по аналогам Ozon</div>
+        <div id="demandBars"></div>
+        <div class="chart-note">Спрос — прокси по объёмам аналогов. Нужен, чтобы не разгонять рекламой мёртвые ниши.</div>
+      </div>
+    </div>
+
+    <div class="chart-card rv">
+      <div class="chart-t">Конверсии по уровню спроса · где именно ломается покупка</div>
+      <div id="convBars"></div>
+      <div class="legend-inline">
+        <span><i style="background:#38BDF8;color:#38BDF8"></i>карточка → корзина</span>
+        <span><i style="background:#34D399;color:#34D399"></i>корзина → заказ (выкуп)</span>
+      </div>
+      <div class="chart-note">Чем выше спрос, тем больше корзина — и тем заметнее просадка выкупа: покупатель сравнивает цену с конкурентами. Это и есть зона работы с ценой.</div>
+    </div>
+
+    <div class="insights">
+      <div class="ins rv" style="--ic:var(--amber);--ig:rgba(251,191,36,.09)"><span class="ins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/></svg></span><div><h4>Корзина есть — выкупа нет</h4><p><b>174 SKU</b> собирают корзину, но не доходят до заказа при живом спросе. Классический сигнал к пересмотру цены: товар интересен, условие — нет.</p></div></div>
+      <div class="ins rv" style="--ic:var(--cyan);--ig:rgba(34,211,238,.09);transition-delay:.05s"><span class="ins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span><div><h4>Приоритет: спрос × проблема</h4><p>Пересечение «Снизить цену» и спроса Высокий / Средний+ — <b id="insPrio">—</b>. Здесь эффект от цены виден быстрее всего, список — во вкладке «Приоритеты».</p></div></div>
+      <div class="ins rv" style="--ic:var(--violet);--ig:rgba(139,92,246,.09);transition-delay:.1s"><span class="ins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M7 12h10M10 18h4"/></svg></span><div><h4>Нишевые SKU не разгонять</h4><p>Низкочастотные позиции (балки, ГБЦ, коленвалы) не лечатся рекламой. Только точечная цена, наличие и контент карточки — иначе бюджет уходит в пустоту.</p></div></div>
+      <div class="ins rv" style="--ic:var(--green);--ig:rgba(52,211,153,.09);transition-delay:.15s"><span class="ins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><div><h4>Контур, а не разовый отчёт</h4><p>Воронка → упущенная выручка → спрос рынка → список действий. Дальше подключается <a href="Юнит-экономика.html">юнит-экономика</a>: снижать цену можно только если маржа выдержит.</p></div></div>
+    </div>
+
+    <div class="loop rv" aria-label="Контур отчётов">
+      <div class="loop-node cur"><div class="ln-step">ШАГ 1 · СПРОС · ВЫ ЗДЕСЬ</div><div class="ln-t">Воронка</div><div class="ln-s">где ломается покупка</div></div>
+      <div class="loop-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <a class="loop-node" href="Юнит-экономика.html"><div class="ln-step">ШАГ 2 · МАРЖА</div><div class="ln-t">Юнит-экономика</div><div class="ln-s">можно ли зарабатывать</div></a>
+      <div class="loop-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <a class="loop-node" href="Анализ%20конкурентов.html"><div class="ln-step">ШАГ 3 · РЫНОК</div><div class="ln-t">Конкуренты</div><div class="ln-s">где теряется доля</div></a>
+      <div class="loop-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="loop-node"><div class="ln-step">ИТОГ</div><div class="ln-t">Решение</div><div class="ln-s">цена · закуп · ассортимент</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ВКЛАДКА 1 · СПИСОК SKU ================= -->
+<section class="panel-tab" data-panel="1" role="tabpanel" hidden>
+  <div class="wrap">
+    <div class="sec-head rv in">
+      <div class="eyebrow">Таблица · 900 SKU</div>
+      <h2>Список SKU · воронка по каждому артикулу</h2>
+      <p class="sec-sub">Фильтры, поиск и сортировка по любому столбцу. Клик по строке — разбор SKU: ступени воронки, конверсии, норма выкупа и оценка упущенной выручки.</p>
+    </div>
+
+    <div class="filters rv in" aria-label="Фильтры">
+      <div class="f-grid">
+        <div class="f-item"><label for="fQ">Поиск · бренд / название / артикул</label><input class="f-in" id="fQ" type="search" placeholder="например: колодки или BOSCH"></div>
+        <div class="f-item"><label for="fBrand">Бренд</label><select class="f-in" id="fBrand"><option value="">Все бренды</option></select></div>
+        <div class="f-item"><label for="fDemand">Спрос рынка</label><select class="f-in" id="fDemand"><option value="">Любой</option><option>Высокий</option><option>Средний+</option><option>Средний</option><option>Низкий+</option><option>Низкий</option><option>Нишевый</option></select></div>
+        <div class="f-item"><label>Вывод системы</label><div class="seg" id="fVerdict"><button type="button" data-v="" class="on">Все</button><button type="button" data-v="lower">Снизить</button><button type="button" data-v="ok">Норма</button><button type="button" data-v="few">Мало данных</button></div></div>
+        <div class="f-item"><label for="fSort">Сортировка</label><select class="f-in" id="fSort">
+          <option value="lost:-1">Упущено ₽ ↓</option><option value="imp:-1">Показы ↓</option><option value="cart:-1">Корзина ↓</option>
+          <option value="qty:-1">Заказы ↓</option><option value="buy:1">Выкуп ↑</option><option value="rev:-1">Выручка ↓</option><option value="ctr:-1">CTR ↓</option>
+        </select></div>
+        <div class="f-item"><label>Упущенная выручка</label><div class="switch-row"><span class="switch"><input type="checkbox" id="fLost"><span class="sl"></span></span><span class="lb">только<br>с потерями</span></div></div>
+        <div class="f-item"><label for="fSize">На странице</label><select class="f-in" id="fSize"><option>25</option><option>50</option><option>100</option></select></div>
+        <div class="f-item"><label>&nbsp;</label><button class="f-reset" id="fReset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Сброс</button></div>
+      </div>
+      <div class="f-summary" id="fSummary"></div>
+    </div>
+
+    <div class="tbl-wrap rv in">
+      <table class="dt" id="skuTable">
+        <thead><tr>
+          <th class="l" data-k="i">#</th><th class="l" data-k="brand">Бренд</th><th class="l" data-k="name">Название</th>
+          <th class="l" data-k="demand">Спрос</th><th data-k="imp">Показы</th><th data-k="vis">Визиты</th><th data-k="cart">Корзина</th>
+          <th data-k="qty">Заказы</th><th data-k="ctr">CTR %</th><th data-k="c2c">card→cart %</th><th data-k="buy">cart→ord %</th>
+          <th data-k="lost">Упущ. ₽</th><th class="l" data-k="v">Вывод</th>
+        </tr></thead>
+        <tbody id="skuBody"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button class="pg-btn" id="pgPrev" type="button">← Назад</button>
+      <span class="pg-info" id="pgInfo"></span>
+      <button class="pg-btn" id="pgNext" type="button">Вперёд →</button>
+      <button class="pg-btn pg-csv" id="pgCsv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Скачать CSV по фильтру</button>
+    </div>
+    <p class="tbl-hint"><b>Клик по строке</b> — разбор SKU: показы, визиты, корзина, заказы, конверсии каждого шага, норма выкупа и расчёт упущенной выручки.</p>
+  </div>
+</section>
+
+<!-- ================= ВКЛАДКА 2 · ПРИОРИТЕТЫ ================= -->
+<section class="panel-tab" data-panel="2" role="tabpanel" hidden>
+  <div class="wrap">
+    <div class="sec-head rv in">
+      <div class="eyebrow">Боевой список · спрос × проблема</div>
+      <h2>Приоритеты к действию</h2>
+      <p class="sec-sub">«Снизить цену» + спрос Высокий или Средний+. Именно этот срез имеет смысл отрабатывать первым: есть рыночный спрос и просадка выкупа. Отсортировано по упущенной выручке.</p>
+    </div>
+
+    <div class="prio-kpis rv in" id="prioKpis"></div>
+
+    <div class="chart-card rv" style="margin-bottom:16px">
+      <div class="chart-t">Топ-12 позиций по упущенной выручке · ₽ за период</div>
+      <div id="prioBars"></div>
+      <div class="chart-note">Оценка = (норма выкупа − фактический выкуп) × корзина × цена SKU. Это потенциал, а не гарантированная выручка.</div>
+    </div>
+
+    <div class="filters rv in">
+      <div class="f-grid" style="grid-template-columns:1.3fr 1fr 1.2fr auto">
+        <div class="f-item"><label>Уровень спроса</label><div class="seg" id="pDemand"><button type="button" data-v="" class="on">Все приоритетные</button><button type="button" data-v="Высокий">Высокий</button><button type="button" data-v="Средний+">Средний+</button></div></div>
+        <div class="f-item"><label for="pSort">Сортировка</label><select class="f-in" id="pSort"><option value="lost">Упущено ₽ ↓</option><option value="cart">Корзина ↓</option><option value="buy">Выкуп ↑</option><option value="price">Цена ↓</option></select></div>
+        <div class="f-item"><label for="pQ">Поиск</label><input class="f-in" id="pQ" type="search" placeholder="бренд или название"></div>
+        <div class="f-item"><label>&nbsp;</label><button class="f-reset" id="pReset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Сброс</button></div>
+      </div>
+      <div class="f-summary" id="pSummary"></div>
+    </div>
+
+    <div class="tbl-wrap rv in">
+      <table class="dt" style="min-width:1080px">
+        <thead><tr><th class="l">Бренд</th><th class="l">Название</th><th class="l">Спрос</th><th>Корзина</th><th>Заказы</th><th>Выкуп %</th><th>Норма %</th><th>Цена ₽</th><th>Упущ. ₽</th><th class="l">Действие</th></tr></thead>
+        <tbody id="prioBody"></tbody>
+      </table>
+    </div>
+
+    <div class="prio-note">
+      <div class="ins rv" style="--ic:var(--green);--ig:rgba(52,211,153,.09)"><span class="ins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><div><h4>Зона роста · пересборка цены</h4><p>Спрос есть, маржа давит выкуп. Перед снижением цены проверяем <a href="Юнит-экономика.html">юнит-экономику</a>: после снижения маржа должна остаться приемлемой.</p></div></div>
+      <div class="ins rv" style="--ic:var(--red);--ig:rgba(251,113,133,.09);transition-delay:.06s"><span class="ins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><div><h4>Зона риска · убыточные SKU</h4><p>Если SKU уже торгует в минус, снижение цены запрещено — сначала закуп и экономика. Список убыточных — в <a href="Юнит-экономика.html">юнит-экономике</a>.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ВКЛАДКА 3 · МЕТОДИКА ================= -->
+<section class="panel-tab" data-panel="3" role="tabpanel" hidden>
+  <div class="wrap">
+    <div class="sec-head rv in">
+      <div class="eyebrow">Как считается</div>
+      <h2>Методика и связка отчётов</h2>
+      <p class="sec-sub">Воронка отвечает на вопрос «где ломается путь к покупке». Юнит-экономика — «можно ли на этом зарабатывать». Вместе это полный контур решений по ассортименту и цене.</p>
+    </div>
+
+    <div class="logic">
+      <div class="ins rv" style="--ic:var(--amber);--ig:rgba(251,191,36,.09)"><span class="ins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><div><h4>Просадка выкупа + живой спрос</h4><p>Снизить цену или пересобрать условия: доставка, срок, отзывы. Приоритет — позиции с корзинами и реальным спросом рынка.</p></div></div>
+      <div class="ins rv" style="--ic:var(--cyan);--ig:rgba(34,211,238,.09);transition-delay:.05s"><span class="ins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span><div><h4>Низкий CTR при хорошем спросе</h4><p>Проблема не в цене, а в карточке: главное фото, заголовок, рейтинг, позиция в выдаче. Цену тут трогать бессмысленно.</p></div></div>
+      <div class="ins rv" style="--ic:var(--green);--ig:rgba(52,211,153,.09);transition-delay:.1s"><span class="ins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><div><h4>Воронка в норме</h4><p>Не трогать. Ресурс аналитика и рекламный бюджет уходят туда, где есть разрыв между спросом и выкупом.</p></div></div>
+      <div class="ins rv" style="--ic:var(--violet);--ig:rgba(139,92,246,.09);transition-delay:.15s"><span class="ins-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M7 12h10M10 18h4"/></svg></span><div><h4>Мало показов / нишевый спрос</h4><p>Данных для вывода нет. Не разгонять рекламой: сначала наличие и контент, потом точечная цена.</p></div></div>
+    </div>
+
+    <div class="method rv">
+      <h3>Методика расчёта</h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Воронка по SKU</b>: показы → посещение карточки → корзина → заказ. Считаются конверсии каждого шага и сравнение с нормой выкупа.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Норма выкупа</b> — история SKU или ориентир 50% из корзины. Отклонение вниз при достаточных данных = сигнал к цене.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Упущенная выручка</b> = (норма выкупа − факт) × корзина × цена. Оценка потенциала, а не гарантия: часть корзин не купит никто.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Спрос рынка</b> — прокси по объёмам аналогов на Ozon (используется и для WB). Фильтр против разгона мёртвых ниш.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Приоритет</b> = пересечение проблемной воронки и живого спроса → короткий боевой список для цены и карточки.</span></li>
+      </ul>
+      <div class="formula-box">=ЕСЛИ(<span class="a">корзина</span>&lt;4;"МАЛО ДАННЫХ";ЕСЛИ(<span class="a">выкуп</span>&lt;<span class="b">норма</span>;<span class="a">"СНИЗИТЬ ЦЕНУ"</span>;<span class="g">"ВОРОНКА В НОРМЕ"</span>))</div>
+      <div class="formula-box">УПУЩЕНО ₽ = МАКС(0; <span class="b">норма_выкупа</span> − <span class="a">факт_выкупа</span>) × <span class="a">корзина</span> × <span class="b">цена</span></div>
+    </div>
+
+    <div class="method rv">
+      <h3>Связка с юнит-экономикой и конкурентами</h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><a href="Юнит-экономика.html">Юнит-экономика</a> — маржа после комиссии, логистики и рекламы. Низкий выкуп при нормальной марже → сначала цена. Отрицательная маржа → сначала экономика и закуп.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><a href="Анализ%20конкурентов.html">Анализ конкурентов</a> — индекс цен и доля рынка. Если цена уже ниже рынка, а выкуп падает, дело не в цене: карточка, наличие, отзывы.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Идеальный приоритет</b>: проблемная воронка + живой спрос + запас по марже + цена не ниже рынка. Тогда снижение цены окупается объёмом.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Сверка сквозная</b>: заказы этой воронки (3 100 шт) и выручка (9,7 млн ₽) — те же, что в юнит-экономике. Один срез, три отчёта, никаких расхождений.</span></li>
+      </ul>
+    </div>
+
+    <div class="principles">
+      <div class="pr rv"><span class="pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><div><h5>Число проверяемо</h5><p>Любая цифра раскладывается до формулы и исходной строки. Клик по SKU — вся воронка и расчёт потерь.</p></div></div>
+      <div class="pr rv" style="transition-delay:.06s"><span class="pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l3 3-3 3"/></svg></span><div><h5>Отчёт = действие</h5><p>Не «красивая картинка», а список: где снизить цену, где лечить карточку, где не тратить бюджет.</p></div></div>
+      <div class="pr rv" style="transition-delay:.12s"><span class="pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><div><h5>Честное демо</h5><p>Данные вымышленные, структура и логика — из рабочего отчёта на полном контуре Ozon / WB.</p></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Шумелкин Е.А. · Воронка продаж · демо-дашборд</span>
+    <span><a href="index.html">← Портфолио</a> · <a href="Юнит-экономика.html">Юнит-экономика</a> · <a href="Анализ%20конкурентов.html">Конкуренты</a> · <a href="Excel.html">Excel-модель</a></span>
+  </div>
+</footer>
+
+<!-- ================= МОДАЛ SKU ================= -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Разбор SKU">
+  <div class="modal-bg" id="modalBg"></div>
+  <div class="modal-panel">
+    <button class="m-close" id="mClose" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="m-head"><span class="m-title" id="mTitle"></span><span class="dm-chip" id="mDemand"></span><span class="m-code" id="mCode"></span></div>
+    <div class="m-verdict" id="mVerdict"><span class="vi" id="mVIco"></span><div><div class="vt" id="mVTitle"></div><div class="vn" id="mVNote"></div></div></div>
+    <div class="m-kpis">
+      <div class="mk"><div class="mk-l">Заказы</div><div class="mk-v num info" id="mQty"></div></div>
+      <div class="mk"><div class="mk-l">Выручка</div><div class="mk-v num" id="mRev"></div></div>
+      <div class="mk"><div class="mk-l">Выкуп факт / норма</div><div class="mk-v num" id="mBuy"></div></div>
+      <div class="mk"><div class="mk-l">Упущено</div><div class="mk-v num" id="mLost"></div></div>
+    </div>
+    <div class="chart-t" style="margin-bottom:6px">Воронка SKU · конверсия шага</div>
+    <div class="m-funnel" id="mFunnel"></div>
+    <div class="m-formula" id="mFormula"></div>
+    <div class="m-params" id="mParams"></div>
+    <div class="m-actions">
+      <button class="act" id="mCopy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Копировать разбор</button>
+      <a class="act" href="Юнит-экономика.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Проверить маржу SKU</a>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s);};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+var nf=new Intl.NumberFormat('ru-RU');
+function fmt(n){return isFinite(n)?nf.format(Math.round(n)):'—';}
+function fmt1(n){return isFinite(n)?n.toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1}):'—';}
+function mln(n,d){var k=(d===undefined?1:d);return (n/1e6).toLocaleString('ru-RU',{minimumFractionDigits:k,maximumFractionDigits:k});}
+var R=Math.round;
+
+/* ================= ГЕНЕРАТОР ДЕМО-ДАННЫХ =================
+   База SKU (бренд, название, заказы, цена) идентична юнит-экономике:
+   тот же seed и тот же порядок генерации → заказы 3 100, выручка 9,7 млн. */
+function mulberry32(a){
+  return function(){
+    a|=0;a=a+0x6D2B79F5|0;
+    var t=Math.imul(a^a>>>15,1|a);
+    t=t+Math.imul(t^t>>>7,61|t)^t;
+    return ((t^t>>>14)>>>0)/4294967296;
+  };
+}
+var BRANDS=["BOSCH","DENSO","MANN","NGK","SACHS","TRW","FEBI","VALEO","LEMFORDER","BREMBO","VOLRAM","TRAX"];
+var BW=[14,12,11,10,9,9,8,7,6,5,5,4];
+var CATS=[["Колодки передние",2400],["Колодки задние",1900],["Диск тормозной",3600],["Фильтр масляный",560],["Фильтр воздушный",780],["Фильтр салонный",690],["Свеча зажигания",420],["Амортизатор передний",4200],["Амортизатор задний",3300],["Ступица в сборе",3900],["Шаровая опора",1150],["Рулевой наконечник",1350],["Ремень ГРМ",2600],["Ролик натяжной",1700],["Помпа охлаждения",2900],["Термостат",950],["Катушка зажигания",2100],["Датчик ABS",1600],["Сайлентблок",640],["Комплект сцепления",6800]];
+var CATD=[1.0,0.9,0.85,1.5,1.3,1.2,1.6,0.7,0.65,0.75,1.1,1.0,0.8,0.9,0.7,1.0,0.95,0.85,1.2,0.5];
+var LEVELS=["Высокий","Средний+","Средний","Низкий+","Низкий","Нишевый"];
+var LC={"Высокий":"#3E8BFF","Средний+":"#38BDF8","Средний":"#22D3EE","Низкий+":"#6366F1","Низкий":"#8B5CF6","Нишевый":"#64789A"};
+var LW={"Высокий":6,"Средний+":4,"Средний":2.6,"Низкий+":1.6,"Низкий":0.9,"Нишевый":0.35};
+var LRANK={"Высокий":0,"Средний+":1,"Средний":2,"Низкий+":3,"Низкий":4,"Нишевый":5};
+
+/* точное целочисленное распределение: x_i >= min_i, сумма = total */
+function allocate(total,w,mins){
+  var n=w.length,i,minSum=0,W=0;
+  for(i=0;i<n;i++){minSum+=mins[i];W+=w[i];}
+  if(W<=0){W=n;w=[];for(i=0;i<n;i++)w.push(1);}
+  var extra=Math.max(0,total-minSum),x=[],frac=[],used=0;
+  for(i=0;i<n;i++){
+    var raw=extra*w[i]/W,f=Math.floor(raw);
+    x.push(mins[i]+f);used+=mins[i]+f;frac.push({i:i,r:raw-f});
+  }
+  var rem=total-used;
+  frac.sort(function(a,b){return b.r-a.r;});
+  for(i=0;i<rem&&i<n;i++)x[frac[i].i]++;
+  if(rem>n){var k=0;for(i=0;i<n;i++)if(w[i]>w[k])k=i;x[k]+=rem-n;}
+  return x;
+}
+
+function buildData(){
+  var rnd=mulberry32(20260913),sk=[],i,j;
+  for(i=0;i<900;i++){
+    var r=rnd()*100,bi=0,acc=0;
+    for(j=0;j<BW.length;j++){acc+=BW[j];if(r<acc){bi=j;break;}}
+    var ci=Math.floor(rnd()*CATS.length);
+    var qr=rnd(),qtyRaw;
+    if(qr<0.17)qtyRaw=0;
+    else if(qr<0.55)qtyRaw=1+Math.floor(rnd()*4);
+    else if(qr<0.86)qtyRaw=5+Math.floor(rnd()*15);
+    else if(qr<0.97)qtyRaw=20+Math.floor(rnd()*40);
+    else qtyRaw=60+Math.floor(rnd()*90);
+    var priceRaw=CATS[ci][1]*(0.75+rnd()*0.6);
+    var dRaw=CATD[ci]*(0.55+rnd()*0.9);
+    var pScore=rnd();
+    var gapRaw=0.06+rnd()*0.22;
+    sk.push({i:i,brand:BRANDS[bi],name:CATS[ci][0],code:BRANDS[bi].slice(0,2)+'-'+(1000+i),
+      qtyRaw:qtyRaw,priceRaw:priceRaw,dRaw:dRaw,pScore:pScore,gapRaw:gapRaw});
+  }
+  /* заказы → 3 100 (как в юнит-экономике) */
+  var qsum=0;sk.forEach(function(s){qsum+=s.qtyRaw;});
+  var kq=3100/qsum;
+  sk.forEach(function(s){s.qty=Math.max(0,R(s.qtyRaw*kq));});
+  var top=sk[0];sk.forEach(function(s){if(s.qty>top.qty)top=s;});
+  var qNow=0;sk.forEach(function(s){qNow+=s.qty;});
+  top.qty+=3100-qNow;
+  /* цена → выручка 9,7 млн (как в юнит-экономике) */
+  var rev0=0;sk.forEach(function(s){rev0+=s.qty*s.priceRaw;});
+  var kp=9700000/rev0;
+  sk.forEach(function(s){s.price=Math.max(120,R(s.priceRaw*kp));s.rev=s.price*s.qty;});
+  /* уровень спроса по рангу */
+  var byDemand=sk.slice().sort(function(a,b){return b.dRaw-a.dRaw;});
+  var cuts=[72,198,396,576,774,900];
+  byDemand.forEach(function(s,idx){
+    var lv=5;
+    for(var c=0;c<cuts.length;c++){if(idx<cuts[c]){lv=c;break;}}
+    s.demand=LEVELS[lv];s.rank=lv;
+  });
+  /* веса распределения */
+  var wCart=[],wVis=[],wImp=[],minsQty=[];
+  sk.forEach(function(s){
+    var lw=LW[s.demand];
+    wCart.push(lw*(0.5+rnd()));
+    wVis.push(lw*(0.5+rnd()));
+    wImp.push(Math.pow(lw,1.5)*(0.4+rnd()*1.2));
+    minsQty.push(s.qty);
+  });
+  var cart=allocate(9600,wCart,minsQty);
+  var vis=allocate(84300,wVis,cart);
+  var imp=allocate(1240000,wImp,vis);
+  sk.forEach(function(s,idx){
+    s.cart=cart[idx];s.vis=vis[idx];s.imp=imp[idx];
+    s.ctr=s.imp>0?s.vis/s.imp*100:0;
+    s.c2c=s.vis>0?s.cart/s.vis*100:0;
+    s.buy=s.cart>0?s.qty/s.cart:0;
+  });
+  /* 174 SKU с просадкой выкупа при живом спросе */
+  var living={"Высокий":1,"Средний+":1,"Средний":1};
+  var cand=sk.filter(function(s){return s.cart>=4&&living[s.demand]&&s.buy<0.45;})
+             .sort(function(a,b){return a.pScore-b.pScore;}).slice(0,174);
+  var flag={};cand.forEach(function(s){flag[s.i]=true;});
+  var denom=0;
+  sk.forEach(function(s){
+    s.flag=!!flag[s.i];
+    if(s.flag)denom+=s.gapRaw*s.cart*s.price;
+  });
+  var k=denom>0?1200000/denom:0;
+  sk.forEach(function(s){
+    if(s.flag){
+      s.norm=Math.min(0.9,s.buy+k*s.gapRaw);
+      s.lostOrders=Math.max(0,(s.norm-s.buy)*s.cart);
+      s.lost=s.lostOrders*s.price;
+      s.verdict='lower';
+    }else{
+      s.norm=Math.min(s.buy,0.5);
+      s.lostOrders=0;s.lost=0;
+      s.verdict=(s.cart>=4&&s.qty>0)?'ok':'few';
+    }
+  });
+  return sk;
+}
+
+var SKU=buildData();
+var TOT={imp:0,vis:0,cart:0,qty:0,rev:0,lost:0,lostOrders:0};
+SKU.forEach(function(s){TOT.imp+=s.imp;TOT.vis+=s.vis;TOT.cart+=s.cart;TOT.qty+=s.qty;TOT.rev+=s.rev;TOT.lost+=s.lost;TOT.lostOrders+=s.lostOrders;});
+TOT.ctr=TOT.vis/TOT.imp*100;
+TOT.c2c=TOT.cart/TOT.vis*100;
+TOT.buy=TOT.qty/TOT.cart*100;
+TOT.v2o=TOT.qty/TOT.vis*100;
+TOT.i2o=TOT.qty/TOT.imp*100;
+TOT.aov=TOT.rev/TOT.qty;
+var LOWER=SKU.filter(function(s){return s.verdict==='lower';});
+var OKC=SKU.filter(function(s){return s.verdict==='ok';});
+var FEW=SKU.filter(function(s){return s.verdict==='few';});
+var PRIO=LOWER.filter(function(s){return s.demand==='Высокий'||s.demand==='Средний+';})
+              .sort(function(a,b){return b.lost-a.lost;});
+var PRIO_LOST=PRIO.reduce(function(a,s){return a+s.lost;},0);
+var WITHORD=SKU.filter(function(s){return s.qty>0;}).length;
+
+var VMETA={
+  lower:{label:'Снизить цену',cls:'v-lower',color:'#FBBF24'},
+  ok:{label:'Воронка в норме',cls:'v-ok',color:'#34D399'},
+  few:{label:'Мало показов',cls:'v-few',color:'#64789A'}
+};
+var ICONS={
+  lower:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5.5"/></svg>',
+  few:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>'
+};
+function demandChip(d){
+  var c=LC[d];
+  return '<span class="dm-chip" style="color:'+c+';border-color:'+c+'66;background:'+c+'14">'+d+'</span>';
+}
+
+/* ================= KPI ================= */
+function renderKPI(){
+  var cards=[
+    {l:'SKU в срезе',v:'900',s:WITHORD+' с заказами · '+(900-WITHORD)+' без',c:'var(--text)',g:'transparent'},
+    {l:'Вывод «Снизить цену»',v:String(LOWER.length),s:'живой спрос + просадка выкупа',c:'var(--amber)',g:'rgba(251,191,36,.35)'},
+    {l:'Упущенная выручка',v:'≈'+mln(TOT.lost)+' млн ₽',s:'оценка по '+LOWER.length+' SKU',c:'var(--red)',g:'rgba(251,113,133,.35)'},
+    {l:'Приоритетных SKU',v:String(PRIO.length),s:'спрос ↑ + снизить цену',c:'var(--cyan)',g:'rgba(34,211,238,.35)'},
+    {l:'Выручка среза',v:mln(TOT.rev)+' млн ₽',s:'заказы × средний чек',c:'var(--sky)',g:'rgba(96,165,250,.32)'},
+    {l:'Визит → заказ',v:fmt1(TOT.v2o)+'%',s:'сквозная конверсия',c:'var(--green)',g:'rgba(52,211,153,.32)'}
+  ];
+  $('#kpiGrid').innerHTML=cards.map(function(k){
+    return '<div class="kpi" style="--kc:'+k.c+';--kg:'+k.g+'"><div class="kpi-l">'+k.l+'</div><div class="kpi-v num">'+k.v+'</div><div class="kpi-s">'+k.s+'</div></div>';
+  }).join('');
+  $('#cntSku').textContent=String(SKU.length);
+  $('#cntPrio').textContent=String(PRIO.length);
+  $('#insPrio').textContent=PRIO.length+' SKU и ≈'+mln(PRIO_LOST)+' млн ₽ потенциала';
+}
+
+/* ================= БОЛЬШАЯ ВОРОНКА ================= */
+function renderFunnel(){
+  var st=[
+    {n:'Показы',v:TOT.imp,c:'#3E8BFF',note:'охват в выдаче и рекламе',prev:0},
+    {n:'Визиты карточек',v:TOT.vis,c:'#38BDF8',note:'CTR — клик по карточке',prev:TOT.imp},
+    {n:'Корзина',v:TOT.cart,c:'#22D3EE',note:'card → cart — интерес к товару',prev:TOT.vis},
+    {n:'Заказы',v:TOT.qty,c:'#34D399',note:'cart → order — выкуп',prev:TOT.cart}
+  ];
+  var h='';
+  st.forEach(function(s,i){
+    var conv=i?s.v/s.prev*100:100;
+    h+='<div class="fstage" style="--fc:'+s.c+'">'+
+      '<div class="fs-head"><span class="fs-idx">0'+(i+1)+'</span><span class="fs-name">'+s.n+'</span><span class="fs-val num">'+fmt(s.v)+'</span></div>'+
+      '<div class="fs-bar"><span class="fs-fill" style="width:'+Math.max(conv,1.5)+'%;background:linear-gradient(90deg,'+s.c+'55,'+s.c+');color:'+s.c+'"></span></div>'+
+      '<div class="fs-foot"><span>'+s.note+'</span><span class="fs-conv">'+(i?fmt1(conv)+'% от предыдущей ступени':'точка входа · 100%')+'</span></div>'+
+    '</div>';
+    if(i<st.length-1){
+      var next=st[i+1],cv=next.v/s.v*100;
+      h+='<div class="fs-drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>'+
+        'отсев <b>−'+fmt1(100-cv)+'%</b> · '+fmt(s.v-next.v)+' не дошли до ступени «'+next.n+'»</div>';
+    }
+  });
+  $('#funnel').innerHTML=h;
+  $('#funnelSummary').innerHTML=[
+    {l:'Показы → заказ',v:fmt1(TOT.i2o)+'%'},
+    {l:'Визит → заказ',v:fmt1(TOT.v2o)+'%'},
+    {l:'Средний чек',v:fmt(TOT.aov)+' ₽'},
+    {l:'Недополучено заказов',v:'≈'+fmt(TOT.lostOrders)+' шт'}
+  ].map(function(x){return '<div class="fsum"><div class="fsum-l">'+x.l+'</div><div class="fsum-v num">'+x.v+'</div></div>';}).join('');
+}
+
+/* ================= ГРАФИКИ ================= */
+function renderDonut(){
+  var data=[
+    {k:'Снизить цену',v:LOWER.length,c:'#FBBF24'},
+    {k:'Воронка в норме',v:OKC.length,c:'#34D399'},
+    {k:'Мало показов',v:FEW.length,c:'#64789A'}
+  ];
+  var r=62,C=2*Math.PI*r,off=0,seg='';
+  data.forEach(function(d){
+    var len=d.v/900*C;
+    seg+='<circle r="'+r+'" cx="90" cy="90" fill="none" stroke="'+d.c+'" stroke-width="24" stroke-dasharray="'+Math.max(0,len-2)+' '+(C-Math.max(0,len-2))+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 90 90)" style="filter:drop-shadow(0 0 6px '+d.c+')"><title>'+d.k+': '+d.v+' SKU</title></circle>';
+    off+=len;
+  });
+  $('#donut').innerHTML='<svg width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="Распределение выводов">'+seg+
+    '<text x="90" y="84" text-anchor="middle" fill="#E8F0FB" font-size="20" font-weight="700">900</text>'+
+    '<text x="90" y="104" text-anchor="middle" fill="#64789A" font-size="10">SKU В СРЕЗЕ</text></svg>';
+  $('#donutLegend').innerHTML=data.map(function(d){
+    return '<div class="dl-row"><i style="background:'+d.c+';color:'+d.c+'"></i><span>'+d.k+'</span><span class="dl-m" style="color:'+d.c+'">'+d.v+' · '+fmt1(d.v/900*100)+'%</span></div>';
+  }).join('');
+}
+function renderDemand(){
+  var rows=LEVELS.map(function(l){
+    var gs=SKU.filter(function(s){return s.demand===l;});
+    return {l:l,cnt:gs.length,rev:gs.reduce(function(a,s){return a+s.rev;},0),lost:gs.reduce(function(a,s){return a+s.lost;},0)};
+  });
+  var max=1;rows.forEach(function(r){if(r.cnt>max)max=r.cnt;});
+  $('#demandBars').innerHTML=rows.map(function(r){
+    return '<div class="br-row"><span class="br-label">'+r.l+'</span>'+
+      '<span class="br-track"><span class="br-fill" style="width:'+(r.cnt/max*100)+'%;background:'+LC[r.l]+';color:'+LC[r.l]+'"></span></span>'+
+      '<span class="br-val"><b>'+r.cnt+'</b> SKU · '+mln(r.rev)+' млн ₽</span></div>';
+  }).join('');
+}
+function renderConv(){
+  var rows=LEVELS.map(function(l){
+    var gs=SKU.filter(function(s){return s.demand===l;});
+    var vis=0,cart=0,qty=0;
+    gs.forEach(function(s){vis+=s.vis;cart+=s.cart;qty+=s.qty;});
+    return {l:l,c2c:vis>0?cart/vis*100:0,buy:cart>0?qty/cart*100:0};
+  });
+  var max=1;rows.forEach(function(r){max=Math.max(max,r.c2c,r.buy);});
+  $('#convBars').innerHTML=rows.map(function(r){
+    return '<div class="br-row"><span class="br-label">'+r.l+'</span>'+
+      '<span class="dual">'+
+      '<span class="br-track"><span class="br-fill" style="width:'+(r.c2c/max*100)+'%;background:#38BDF8;color:#38BDF8"></span></span>'+
+      '<span class="br-track"><span class="br-fill" style="width:'+(r.buy/max*100)+'%;background:#34D399;color:#34D399"></span></span>'+
+      '</span><span class="br-val"><b>'+fmt1(r.c2c)+'%</b> / <b>'+fmt1(r.buy)+'%</b></span></div>';
+  }).join('');
+}
+function renderPrioCharts(){
+  var sum=PRIO_LOST;
+  var top=PRIO.slice(0,12);
+  var max=1;top.forEach(function(s){if(s.lost>max)max=s.lost;});
+  $('#prioBars').innerHTML=top.map(function(s){
+    return '<div class="br-row"><span class="br-label">'+s.brand+'</span>'+
+      '<span class="br-track"><span class="br-fill" style="width:'+(s.lost/max*100)+'%;background:linear-gradient(90deg,#3E8BFF,#F0509E);color:#F0509E"></span></span>'+
+      '<span class="br-val"><b>'+fmt(s.lost)+' ₽</b> · '+s.cart+' корзин</span></div>';
+  }).join('');
+  var avgGap=PRIO.length?PRIO.reduce(function(a,s){return a+(s.norm-s.buy);},0)/PRIO.length*100:0;
+  var cards=[
+    {l:'Приоритетных SKU',v:String(PRIO.length),s:'из '+LOWER.length+' «снизить цену»',c:'var(--cyan)',g:'rgba(34,211,238,.35)'},
+    {l:'Потенциал выручки',v:'≈'+mln(sum)+' млн ₽',s:fmt1(sum/TOT.lost*100)+'% всех потерь среза',c:'var(--magenta)',g:'rgba(240,80,158,.32)'},
+    {l:'Средний разрыв выкупа',v:fmt1(avgGap)+' п.п.',s:'факт ниже нормы SKU',c:'var(--amber)',g:'rgba(251,191,36,.32)'},
+    {l:'Средний чек среза',v:fmt(TOT.aov)+' ₽',s:'выручка / заказы',c:'var(--sky)',g:'rgba(96,165,250,.3)'}
+  ];
+  $('#prioKpis').innerHTML=cards.map(function(k){
+    return '<div class="kpi" style="--kc:'+k.c+';--kg:'+k.g+'"><div class="kpi-l">'+k.l+'</div><div class="kpi-v num">'+k.v+'</div><div class="kpi-s">'+k.s+'</div></div>';
+  }).join('');
+}
+
+/* ================= ТАБЛИЦА SKU ================= */
+var state={q:'',brand:'',demand:'',verdict:'',lostOnly:false,sort:'lost',dir:-1,page:1,size:25};
+var SORT_LABEL={i:'№',brand:'Бренд',name:'Название',demand:'Спрос',imp:'Показы',vis:'Визиты',cart:'Корзина',qty:'Заказы',ctr:'CTR',c2c:'card→cart',buy:'Выкуп',lost:'Упущено',rev:'Выручка',v:'Вывод'};
+function filtered(){
+  var q=state.q.trim().toLowerCase();
+  var arr=SKU.filter(function(s){
+    if(state.brand&&s.brand!==state.brand)return false;
+    if(state.demand&&s.demand!==state.demand)return false;
+    if(state.verdict&&s.verdict!==state.verdict)return false;
+    if(state.lostOnly&&!(s.lost>0))return false;
+    if(q&&(s.brand+' '+s.name+' '+s.code).toLowerCase().indexOf(q)<0)return false;
+    return true;
+  });
+  var k=state.sort,d=state.dir;
+  arr.sort(function(a,b){
+    var va,vb;
+    if(k==='brand'||k==='name'){va=a[k];vb=b[k];return va<vb?-d:(va>vb?d:0);}
+    if(k==='demand'){return (a.rank-b.rank)*d;}
+    if(k==='v'){va=a.verdict;vb=b.verdict;return va<vb?-d:(va>vb?d:0);}
+    return (a[k]-b[k])*d;
+  });
+  return arr;
+}
+function syncSortSelect(){
+  var sel=$('#fSort'),val=state.sort+':'+state.dir,found=false;
+  Array.prototype.forEach.call(sel.options,function(o){if(o.value===val)found=true;});
+  if(!found){
+    var o=document.createElement('option');
+    o.value=val;o.textContent=(SORT_LABEL[state.sort]||state.sort)+' '+(state.dir<0?'↓':'↑');
+    sel.appendChild(o);
+  }
+  sel.value=val;
+}
+function renderTable(){
+  var arr=filtered(),size=state.size,pages=Math.max(1,Math.ceil(arr.length/size));
+  if(state.page>pages)state.page=pages;
+  if(state.page<1)state.page=1;
+  var start=(state.page-1)*size,page=arr.slice(start,start+size),body=$('#skuBody');
+  if(!page.length){
+    body.innerHTML='<tr><td class="empty" colspan="13">Ничего не найдено. Сбросьте фильтры или измените запрос.</td></tr>';
+  }else{
+    body.innerHTML=page.map(function(s){
+      var vm=VMETA[s.verdict];
+      return '<tr data-i="'+s.i+'"><td class="l mut">'+(s.i+1)+'</td><td class="l">'+s.brand+'</td>'+
+        '<td class="l"><span class="nm">'+s.name+'</span><br><span class="cd">'+s.code+'</span></td>'+
+        '<td class="l">'+demandChip(s.demand)+'</td>'+
+        '<td>'+fmt(s.imp)+'</td><td>'+fmt(s.vis)+'</td><td>'+fmt(s.cart)+'</td>'+
+        '<td'+(s.qty===0?' class="mut"':'')+'>'+fmt(s.qty)+'</td>'+
+        '<td class="mut">'+fmt1(s.ctr)+'</td><td class="mut">'+fmt1(s.c2c)+'</td>'+
+        '<td class="'+(s.verdict==='lower'?'warn':'pos')+'">'+(s.cart>0?fmt1(s.buy*100):'—')+'</td>'+
+        '<td class="'+(s.lost>0?'neg':'mut')+'">'+(s.lost>0?fmt(s.lost):'—')+'</td>'+
+        '<td class="l"><span class="v-chip '+vm.cls+'">'+vm.label+'</span></td></tr>';
+    }).join('');
+  }
+  var lost=arr.reduce(function(a,s){return a+s.lost;},0);
+  var qty=arr.reduce(function(a,s){return a+s.qty;},0);
+  var cart=arr.reduce(function(a,s){return a+s.cart;},0);
+  var lower=arr.filter(function(s){return s.verdict==='lower';}).length;
+  $('#fSummary').innerHTML='<span>Найдено: <b>'+arr.length+'</b> SKU</span>'+
+    '<span>Заказы: <b>'+fmt(qty)+'</b></span>'+
+    '<span>Выкуп выборки: <b>'+(cart>0?fmt1(qty/cart*100):'0,0')+'%</b></span>'+
+    '<span class="wr">«Снизить цену»: <b>'+lower+'</b></span>'+
+    '<span class="neg">Упущено: <b>'+fmt(lost)+' ₽</b></span>';
+  $('#pgInfo').textContent='Стр. '+state.page+' из '+pages+' · показано '+(arr.length?start+1:0)+'–'+Math.min(start+size,arr.length)+' из '+arr.length;
+  $('#pgPrev').disabled=state.page<=1;
+  $('#pgNext').disabled=state.page>=pages;
+  $$('#skuTable thead th').forEach(function(th){
+    var k=th.dataset.k,base=th.textContent.replace(/[▲▼]\s*$/,'').trim();
+    th.innerHTML=base+(k===state.sort?' <span class="arr">'+(state.dir<0?'▼':'▲')+'</span>':'');
+  });
+  syncSortSelect();
+}
+
+/* ================= ПРИОРИТЕТЫ ================= */
+var pState={demand:'',sort:'lost',q:''};
+function renderPrio(){
+  var q=pState.q.trim().toLowerCase();
+  var arr=PRIO.filter(function(s){
+    if(pState.demand&&s.demand!==pState.demand)return false;
+    if(q&&(s.brand+' '+s.name+' '+s.code).toLowerCase().indexOf(q)<0)return false;
+    return true;
+  }).slice();
+  if(pState.sort==='cart')arr.sort(function(a,b){return b.cart-a.cart;});
+  else if(pState.sort==='buy')arr.sort(function(a,b){return a.buy-b.buy;});
+  else if(pState.sort==='price')arr.sort(function(a,b){return b.price-a.price;});
+  else arr.sort(function(a,b){return b.lost-a.lost;});
+  var body=$('#prioBody');
+  if(!arr.length){
+    body.innerHTML='<tr><td class="empty" colspan="10">По фильтру приоритетных позиций нет.</td></tr>';
+  }else{
+    body.innerHTML=arr.map(function(s){
+      return '<tr data-i="'+s.i+'"><td class="l">'+s.brand+'</td>'+
+        '<td class="l"><span class="nm">'+s.name+'</span><br><span class="cd">'+s.code+'</span></td>'+
+        '<td class="l">'+demandChip(s.demand)+'</td>'+
+        '<td>'+fmt(s.cart)+'</td><td>'+fmt(s.qty)+'</td>'+
+        '<td class="warn">'+fmt1(s.buy*100)+'</td><td class="mut">'+fmt1(s.norm*100)+'</td>'+
+        '<td>'+fmt(s.price)+'</td><td class="neg">'+fmt(s.lost)+'</td>'+
+        '<td class="l"><span class="v-chip v-lower">Проверить цену</span></td></tr>';
+    }).join('');
+  }
+  var sum=arr.reduce(function(a,s){return a+s.lost;},0);
+  $('#pSummary').innerHTML='<span>Позиций: <b>'+arr.length+'</b></span>'+
+    '<span class="neg">Потенциал: <b>'+fmt(sum)+' ₽</b></span>'+
+    '<span>Корзин без выкупа: <b>'+fmt(arr.reduce(function(a,s){return a+s.lostOrders;},0))+' шт</b></span>';
+}
+
+/* ================= МОДАЛ ================= */
+var modalSku=null;
+function openModal(i){
+  var s=SKU[i];if(!s)return;
+  modalSku=s;
+  var vm=VMETA[s.verdict];
+  $('#mTitle').textContent=s.brand+' · '+s.name;
+  var dc=$('#mDemand');
+  dc.textContent=s.demand;
+  dc.style.color=LC[s.demand];dc.style.borderColor=LC[s.demand]+'66';dc.style.background=LC[s.demand]+'14';
+  $('#mCode').textContent=s.code+' · цена '+fmt(s.price)+' ₽';
+  var mv=$('#mVerdict');mv.className='m-verdict mv-'+s.verdict;
+  $('#mVIco').innerHTML=ICONS[s.verdict];
+  $('#mVTitle').textContent=vm.label;
+  var note;
+  if(s.verdict==='lower'){
+    note='Корзина '+fmt(s.cart)+' шт, выкуп '+fmt1(s.buy*100)+'% при норме '+fmt1(s.norm*100)+'%. Недополучено ≈'+fmt(s.lostOrders)+' заказов. Проверить цену и условия, затем сверить маржу.';
+  }else if(s.verdict==='ok'){
+    note='Выкуп '+fmt1(s.buy*100)+'% — не ниже нормы SKU. Воронка работает, ресурс сюда не тратим.';
+  }else{
+    note='Показов '+fmt(s.imp)+', корзин '+fmt(s.cart)+'. Данных для вывода мало: сначала наличие и контент карточки, реклама не разгоняется.';
+  }
+  $('#mVNote').textContent=note;
+  $('#mQty').textContent=fmt(s.qty)+' шт';
+  $('#mRev').textContent=fmt(s.rev)+' ₽';
+  var mb=$('#mBuy');
+  mb.textContent=(s.cart>0?fmt1(s.buy*100):'0,0')+'% / '+fmt1(s.norm*100)+'%';
+  mb.className='mk-v num '+(s.verdict==='lower'?'warn':'pos');
+  var ml=$('#mLost');
+  ml.textContent=s.lost>0?fmt(s.lost)+' ₽':'—';
+  ml.className='mk-v num '+(s.lost>0?'neg':'');
+  var st=[{n:'Показы',v:s.imp,c:'#3E8BFF',p:0},{n:'Визиты карточек',v:s.vis,c:'#38BDF8',p:s.imp},{n:'Корзина',v:s.cart,c:'#22D3EE',p:s.vis},{n:'Заказы',v:s.qty,c:'#34D399',p:s.cart}];
+  $('#mFunnel').innerHTML=st.map(function(x,idx){
+    var conv=idx?(x.p>0?x.v/x.p*100:0):100;
+    return '<div class="mf-row"><span class="mf-name">'+x.n+'</span>'+
+      '<span class="mf-track"><span class="mf-fill" style="width:'+Math.max(conv,1.5)+'%;background:'+x.c+';color:'+x.c+'"></span></span>'+
+      '<span class="mf-val" style="color:'+x.c+'">'+fmt(x.v)+'</span>'+
+      '<span class="mf-conv">'+(idx?fmt1(conv)+'%':'вход')+'</span></div>';
+  }).join('');
+  $('#mFormula').innerHTML=s.lost>0
+    ? '('+fmt1(s.norm*100)+'% − '+fmt1(s.buy*100)+'%) × '+fmt(s.cart)+' корзин × '+fmt(s.price)+' ₽ = <span class="warn">≈'+fmt(s.lost)+' ₽ упущено</span>'
+    : 'CTR '+fmt1(s.ctr)+'% · card→cart '+fmt1(s.c2c)+'% · cart→order <span class="b">'+(s.cart>0?fmt1(s.buy*100):'0,0')+'%</span> · потерь по норме нет';
+  $('#mParams').innerHTML=[
+    ['Спрос',s.demand],['CTR',fmt1(s.ctr)+'%'],['card→cart',fmt1(s.c2c)+'%'],
+    ['Цена',fmt(s.price)+' ₽'],['Средний чек среза',fmt(TOT.aov)+' ₽'],
+    ['Норма выкупа',fmt1(s.norm*100)+'%'],['Показы',fmt(s.imp)]
+  ].map(function(p){return '<span class="mp">'+p[0]+' <b>'+p[1]+'</b></span>';}).join('');
+  $('#modal').classList.add('open');
+  document.body.style.overflow='hidden';
+  $('#mClose').focus();
+}
+function closeModal(){
+  $('#modal').classList.remove('open');
+  document.body.style.overflow='';
+  modalSku=null;
+}
+function skuText(s){
+  return [
+    'ВОРОНКА SKU · ДЕМО-ДАННЫЕ',
+    s.brand+' · '+s.name+' ('+s.code+') · спрос: '+s.demand,
+    'Показы '+fmt(s.imp)+' → визиты '+fmt(s.vis)+' → корзина '+fmt(s.cart)+' → заказы '+fmt(s.qty),
+    'CTR '+fmt1(s.ctr)+'% · card→cart '+fmt1(s.c2c)+'% · cart→order '+(s.cart>0?fmt1(s.buy*100):'0,0')+'%',
+    'Норма выкупа '+fmt1(s.norm*100)+'% · цена '+fmt(s.price)+' ₽ · выручка '+fmt(s.rev)+' ₽',
+    'Упущено ≈'+fmt(s.lost)+' ₽ (≈'+fmt(s.lostOrders)+' заказов)',
+    'Вывод: '+VMETA[s.verdict].label,
+    'Портфолио Шумелкин Е.А. · данные вымышленные'
+  ].join('\n');
+}
+
+/* ================= TOAST / COPY / CSV ================= */
+var toastT;
+function toast(msg){
+  var t=$('#toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},2400);
+}
+function fallbackCopy(txt,done){
+  var ta=document.createElement('textarea');
+  ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done();}catch(e){toast('Не удалось скопировать');}
+  document.body.removeChild(ta);
+}
+function copyText(txt,ok){
+  function done(){toast(ok);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(function(){fallbackCopy(txt,done);});
+  }else fallbackCopy(txt,done);
+}
+function exportCsv(){
+  var arr=filtered();
+  var head=['Артикул','Бренд','Название','Спрос','Показы','Визиты','Корзина','Заказы','CTR %','card→cart %','cart→order %','Норма выкупа %','Цена','Выручка','Упущено ₽','Вывод'];
+  var lines=[head.join(';')];
+  var d=function(x){return String(x).replace('.',',');};
+  arr.forEach(function(s){
+    lines.push([s.code,s.brand,s.name,s.demand,s.imp,s.vis,s.cart,s.qty,d(fmt1(s.ctr)),d(fmt1(s.c2c)),d(fmt1(s.buy*100)),d(fmt1(s.norm*100)),s.price,s.rev,R(s.lost),VMETA[s.verdict].label].join(';'));
+  });
+  var blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download='voronka-sku-demo.csv';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);},800);
+  toast('CSV сохранён · '+arr.length+' SKU');
+}
+
+/* ================= ВКЛАДКИ ================= */
+var tabs=$$('.tab-btn'),panels=$$('.panel-tab');
+var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function activateTab(i){
+  tabs.forEach(function(t,j){
+    t.classList.toggle('active',j===i);
+    t.setAttribute('aria-selected',j===i?'true':'false');
+  });
+  panels.forEach(function(p,j){p.hidden=j!==i;});
+  var p=panels[i];
+  if(p){
+    requestAnimationFrame(function(){
+      Array.prototype.forEach.call(p.querySelectorAll('.rv'),function(el){el.classList.add('in');});
+    });
+  }
+  if(window.scrollY>240)window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
+}
+
+/* ================= ИНИЦИАЛИЗАЦИЯ ================= */
+function init(){
+  renderKPI();renderFunnel();renderDonut();renderDemand();renderConv();renderPrioCharts();
+
+  var fb=$('#fBrand');
+  BRANDS.slice().sort().forEach(function(b){
+    var o=document.createElement('option');o.value=b;o.textContent=b;fb.appendChild(o);
+  });
+
+  $('#fQ').addEventListener('input',function(e){state.q=e.target.value;state.page=1;renderTable();});
+  fb.addEventListener('change',function(e){state.brand=e.target.value;state.page=1;renderTable();});
+  $('#fDemand').addEventListener('change',function(e){state.demand=e.target.value;state.page=1;renderTable();});
+  $('#fLost').addEventListener('change',function(e){state.lostOnly=e.target.checked;state.page=1;renderTable();});
+  $('#fSize').addEventListener('change',function(e){state.size=parseInt(e.target.value,10)||25;state.page=1;renderTable();});
+  $('#fSort').addEventListener('change',function(e){
+    var p=e.target.value.split(':');state.sort=p[0];state.dir=parseInt(p[1],10)||-1;state.page=1;renderTable();
+  });
+  $$('#fVerdict button').forEach(function(b){
+    b.addEventListener('click',function(){
+      state.verdict=b.dataset.v;state.page=1;
+      $$('#fVerdict button').forEach(function(x){x.classList.toggle('on',x===b);});
+      renderTable();
+    });
+  });
+  $('#fReset').addEventListener('click',function(){
+    state.q='';state.brand='';state.demand='';state.verdict='';state.lostOnly=false;
+    state.sort='lost';state.dir=-1;state.page=1;state.size=25;
+    $('#fQ').value='';fb.value='';$('#fDemand').value='';$('#fLost').checked=false;$('#fSize').value='25';
+    $$('#fVerdict button').forEach(function(x){x.classList.toggle('on',x.dataset.v==='');});
+    renderTable();toast('Фильтры сброшены');
+  });
+  $('#skuTable').querySelector('thead').addEventListener('click',function(e){
+    var th=e.target.closest('th[data-k]');if(!th)return;
+    var k=th.dataset.k;
+    if(state.sort===k)state.dir=-state.dir;
+    else{state.sort=k;state.dir=(k==='brand'||k==='name'||k==='demand'||k==='i'||k==='buy')?1:-1;}
+    state.page=1;renderTable();
+  });
+  $('#skuBody').addEventListener('click',function(e){
+    var tr=e.target.closest('tr[data-i]');if(tr)openModal(parseInt(tr.dataset.i,10));
+  });
+  $('#pgPrev').addEventListener('click',function(){if(state.page>1){state.page--;renderTable();}});
+  $('#pgNext').addEventListener('click',function(){state.page++;renderTable();});
+  $('#pgCsv').addEventListener('click',exportCsv);
+  renderTable();
+
+  $$('#pDemand button').forEach(function(b){
+    b.addEventListener('click',function(){
+      pState.demand=b.dataset.v;
+      $$('#pDemand button').forEach(function(x){x.classList.toggle('on',x===b);});
+      renderPrio();
+    });
+  });
+  $('#pSort').addEventListener('change',function(e){pState.sort=e.target.value;renderPrio();});
+  $('#pQ').addEventListener('input',function(e){pState.q=e.target.value;renderPrio();});
+  $('#pReset').addEventListener('click',function(){
+    pState.demand='';pState.sort='lost';pState.q='';
+    $('#pQ').value='';$('#pSort').value='lost';
+    $$('#pDemand button').forEach(function(x){x.classList.toggle('on',x.dataset.v==='');});
+    renderPrio();toast('Фильтры сброшены');
+  });
+  $('#prioBody').addEventListener('click',function(e){
+    var tr=e.target.closest('tr[data-i]');if(tr)openModal(parseInt(tr.dataset.i,10));
+  });
+  renderPrio();
+
+  $('#mClose').addEventListener('click',closeModal);
+  $('#modalBg').addEventListener('click',closeModal);
+  $('#mCopy').addEventListener('click',function(){if(modalSku)copyText(skuText(modalSku),'Разбор SKU скопирован');});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&$('#modal').classList.contains('open'))closeModal();
+  });
+
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){activateTab(i);});});
+  document.querySelector('.tabs-in').addEventListener('keydown',function(e){
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    var cur=0;tabs.forEach(function(t,i){if(t.classList.contains('active'))cur=i;});
+    var next=(cur+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;
+    activateTab(next);tabs[next].focus();e.preventDefault();
+  });
+
+  var header=$('#header'),aurora=$('#aurora'),ticking=false;
+  function onScroll(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      var y=window.scrollY;
+      header.classList.toggle('scrolled',y>10);
+      if(!reduceMotion&&aurora)aurora.style.transform='translate3d(0,'+(y*0.06)+'px,0)';
+      ticking=false;
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{threshold:.1});
+    $$('.rv').forEach(function(el){io.observe(el);});
+  }else{$$('.rv').forEach(function(el){el.classList.add('in');});}
+
+  $('#year').textContent=String(new Date().getFullYear());
+  window.FUNNEL={SKU:SKU,TOT:TOT,PRIO:PRIO};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
+})();
+</script>
+</body>
+</html>
