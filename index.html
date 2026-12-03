@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Система отчётности по подписке · Шумелкин Е.А. · shumelkin-audit.ru</title>
-<meta name="description" content="Отчётность, которую директор открывает со смартфона за 30 секунд. Пять работающих демо, страница сигналов, подписка от 25 000 ₽/мес. Данные клиента под паролем.">
-<meta property="og:title" content="Система отчётности по подписке · Шумелкин Е.А.">
-<meta property="og:description" content="Нахожу, где теряются деньги, и отдаю отчёт ссылкой. Пять демо работают прямо в браузере — на телефоне и на компьютере.">
+<title>Сайт с аналитикой для вашего бизнеса · Ozon, WB, Яндекс Маркет · Шумелкин Е.А.</title>
+<meta name="description" content="Делаем сайт с аналитикой по вашим данным: директор открывает ссылку и за 30 секунд видит, где теряются деньги. Ozon, Wildberries, Яндекс Маркет и 1С на одном адресе. Подписка от 25 000 ₽/мес.">
+<meta property="og:title" content="Сайт с аналитикой для вашего бизнеса · Шумелкин Е.А.">
+<meta property="og:description" content="Директор открывает ссылку и за 30 секунд видит, где теряются деньги. Пять демо-отчётов работают прямо в браузере.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shumelkin-audit.ru/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E1116'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='10' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3Crect x='16' y='32' width='7' height='16' rx='1.5' fill='%23C9A227'/%3E%3Crect x='28.5' y='23' width='7' height='25' rx='1.5' fill='%236F9E6B'/%3E%3Crect x='41' y='16' width='7' height='32' rx='1.5' fill='%233E8E8A'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E1116'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='10' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3Cpath d='M14 44l10-12 8 7 12-19' fill='none' stroke='%236F9E6B' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='44' cy='20' r='4' fill='%23C9A227'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -42,7 +42,6 @@ input,select{font:inherit;color:inherit}
 .wrap{max-width:1260px;margin:0 auto;padding:0 26px}
 .num{font-variant-numeric:tabular-nums;font-family:var(--mono)}
 
-/* ---------- фоновые слои ---------- */
 .bg-aurora{position:fixed;inset:-15% 0 0 0;z-index:-3;pointer-events:none;overflow:hidden;will-change:transform}
 .au{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3}
 .au1{width:640px;height:640px;left:-200px;top:-180px;background:radial-gradient(circle,rgba(201,162,39,.32),transparent 66%);animation:drift1 34s ease-in-out infinite alternate}
@@ -60,7 +59,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.038;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* ---------- шапка ---------- */
 header{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav);
   background:rgba(14,17,22,.93);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);
   border-bottom:1px solid var(--line);transition:box-shadow .25s,border-color .25s}
@@ -95,7 +93,6 @@ header.scrolled{border-bottom-color:var(--line2);box-shadow:0 10px 34px rgba(0,0
 .mpanel a:hover{background:var(--surface2);color:var(--text)}
 .mpanel .navcta{margin-top:8px;text-align:center}
 
-/* ---------- тикер ---------- */
 .ticker{margin-top:var(--nav);border-bottom:1px solid var(--line);background:rgba(18,22,28,.7);overflow:hidden;position:relative}
 .ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:70px;z-index:2;pointer-events:none}
 .ticker::before{left:0;background:linear-gradient(90deg,var(--ink),transparent)}
@@ -108,11 +105,9 @@ header.scrolled{border-bottom-color:var(--line2);box-shadow:0 10px 34px rgba(0,0
 .tk b{color:var(--brass-soft)}.tk .g{color:var(--sage)}.tk .r{color:var(--brick)}.tk .t{color:var(--teal)}
 .tk .s{color:var(--brass);opacity:.7}
 
-/* ---------- секции ---------- */
 section{padding:76px 0;scroll-margin-top:calc(var(--nav) + 14px);border-top:1px solid var(--line);position:relative}
 section:first-of-type{border-top:none}
 .snum{font:500 11px var(--mono);letter-spacing:1.7px;color:var(--brass);text-transform:uppercase;margin-bottom:11px}
-h1{font:600 clamp(29px,4.3vw,46px)/1.16 var(--serif);letter-spacing:-.5px;margin-bottom:16px}
 h2{font:600 clamp(22px,2.7vw,31px)/1.24 var(--serif);letter-spacing:-.3px;margin-bottom:12px}
 h3{font:600 17px/1.35 var(--serif);margin-bottom:8px}
 .lead{color:var(--muted);font-size:15px;max-width:860px;margin-bottom:30px}
@@ -135,79 +130,88 @@ h3{font:600 17px/1.35 var(--serif);margin-bottom:8px}
 .bg:hover{border-color:var(--brass);color:var(--brass-soft);transform:translateY(-2px)}
 .sm{padding:8px 14px;font-size:12.5px;border-radius:7px}
 
-/* ---------- HERO ---------- */
-#hero{padding-top:56px}
-.hgrid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
-.eyebrow{font:500 11px var(--mono);letter-spacing:1.7px;color:var(--brass);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+/* ================= HERO ================= */
+#hero{padding-top:52px;padding-bottom:70px}
+.hgrid{display:grid;grid-template-columns:1.04fr .96fr;gap:46px;align-items:center}
+.eyebrow{font:500 11px var(--mono);letter-spacing:1.7px;color:var(--brass);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--sage);box-shadow:0 0 10px var(--sage);animation:blip 2.4s infinite}
 @keyframes blip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+h1{font:600 clamp(27px,3.5vw,40px)/1.18 var(--serif);letter-spacing:-.5px;margin-bottom:16px}
+.h1-sub{display:block;font-size:clamp(19px,2.3vw,26px);line-height:1.3;color:var(--muted);margin-top:14px;font-weight:400}
 h1 em{font-style:normal;color:var(--brass-soft);position:relative;white-space:nowrap}
-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:8px;background:linear-gradient(90deg,rgba(201,162,39,.28),rgba(62,142,138,.16));z-index:-1;transform:scaleX(0);transform-origin:left;animation:underline 1.1s .5s cubic-bezier(.2,.8,.2,1) forwards}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:7px;background:linear-gradient(90deg,rgba(201,162,39,.3),rgba(111,158,107,.18));z-index:-1;transform:scaleX(0);transform-origin:left;animation:underline 1.1s .55s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes underline{to{transform:scaleX(1)}}
-.hlead{color:var(--muted);font-size:16px;max-width:570px;margin-bottom:22px}
+.hlead{color:var(--muted);font-size:15.5px;max-width:600px;margin-bottom:22px}
 .hlead b{color:var(--text);font-weight:600}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.hbul{display:grid;gap:10px;margin-bottom:24px}
+.hb{display:flex;gap:12px;align-items:flex-start}
+.hb-i{width:30px;height:30px;flex:none;border-radius:8px;display:grid;place-items:center;color:var(--hc);border:1px solid var(--hc);background:var(--hg);margin-top:1px}
+.hb-i svg{width:15px;height:15px}
+.hb span{font-size:13.5px;color:var(--muted);line-height:1.55}
+.hb b{color:var(--text);font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1px solid var(--line2);border-radius:99px;background:var(--surface);font-size:12.5px;color:var(--muted);transition:.2s}
 .pill:hover{border-color:var(--brass);color:var(--brass-soft);transform:translateY(-2px)}
 .pill i{width:6px;height:6px;border-radius:50%;flex:none}
-.hact{display:flex;flex-wrap:wrap;gap:12px}
-.hnote{margin-top:18px;font-size:12px;color:var(--dim);max-width:540px}
-.hstats{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
-.hstat{min-width:104px}
-.hsv{font:700 25px var(--mono);color:var(--brass-soft);line-height:1}
-.hsl{font-size:11px;color:var(--dim);margin-top:5px;line-height:1.35}
+.hact{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:22px;border-top:1px solid var(--line)}
+.hsv{font:700 24px var(--mono);color:var(--brass-soft);line-height:1}
+.hsl{font-size:11px;color:var(--dim);margin-top:6px;line-height:1.4}
 
-/* телефон */
-.phone-stage{display:flex;justify-content:center;perspective:1300px}
-.phone-hold{will-change:transform}
-.phone{width:304px;height:614px;border-radius:38px;background:linear-gradient(160deg,#2C333E,#171B22);
-  padding:11px;box-shadow:0 44px 96px rgba(0,0,0,.68),0 0 0 1px rgba(201,162,39,.22),inset 0 1px 0 rgba(255,255,255,.07);
-  transform:rotateY(-9deg) rotateX(3deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.phone-stage:hover .phone{transform:rotateY(-3deg) rotateX(1deg) translateY(-6px)}
-.screen{width:100%;height:100%;border-radius:28px;background:var(--ink);overflow:hidden;position:relative;display:flex;flex-direction:column;border:1px solid #0A0D11}
-.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:88px;height:19px;background:#0A0D11;border-radius:11px;z-index:5}
-.sbar{display:flex;justify-content:space-between;align-items:center;padding:11px 16px 5px;font:500 10px var(--mono);color:var(--dim)}
-.ptop{padding:14px 15px 10px;border-bottom:1px solid var(--line)}
-.ptitle{font:600 13px var(--sans);display:flex;align-items:center;gap:7px}
-.pdot{width:6px;height:6px;border-radius:50%;background:var(--sage);box-shadow:0 0 8px var(--sage);animation:blip 2s infinite}
-.psub{font:400 9.5px var(--mono);color:var(--dim);margin-top:3px}
-.ptabs{display:flex;border-bottom:1px solid var(--line);background:var(--ink2)}
-.ptab{flex:1;padding:9px 3px;font:600 10.5px var(--sans);color:var(--dim);position:relative;transition:.15s}
-.ptab.on{color:var(--brass-soft);background:var(--surface)}
-.ptab.on::after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:2px;background:var(--brass)}
-.pbody{flex:1;overflow-y:auto;padding:13px 14px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
-.pbody::-webkit-scrollbar{width:4px}
-.pbody::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px;border:none}
-.pbody[hidden]{display:none}
-.pk{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:11px}
-.pkc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
-.pkl{font:500 8.5px var(--mono);letter-spacing:.4px;text-transform:uppercase;color:var(--dim)}
-.pkv{font:700 16px var(--mono);margin-top:3px;color:var(--pc,var(--text))}
-.pks{font-size:8.5px;color:var(--dim);margin-top:1px}
-.psec{font:500 8.5px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--brass);margin:12px 0 8px}
-.pbar{margin-bottom:8px}
-.pbh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:3px}
-.pbn{font-size:10px;color:var(--muted);line-height:1.25}
-.pbv{font:600 10px var(--mono);white-space:nowrap}
-.pbt{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
-.pbf{height:100%;border-radius:3px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.pverd{display:flex;gap:8px;padding:9px 10px;border-radius:8px;border:1px solid;margin-top:11px}
-.pvi{width:20px;height:20px;flex:none;border-radius:5px;display:grid;place-items:center}
-.pvi svg{width:12px;height:12px}
-.pvt{font:700 10.5px var(--sans)}
-.pvn{font-size:9px;color:var(--muted);margin-top:2px;line-height:1.4}
-.pfoot{padding:9px 14px;border-top:1px solid var(--line);background:var(--ink2);font:400 8.5px var(--mono);color:var(--dim);text-align:center}
-.phone-cap{text-align:center;margin-top:20px;font-size:12px;color:var(--dim);max-width:304px}
+/* ---- карточка роста ---- */
+.growth{background:linear-gradient(165deg,rgba(28,33,41,.96),rgba(18,22,28,.96));border:1px solid var(--line2);border-radius:16px;padding:20px;position:relative;overflow:hidden;box-shadow:0 28px 70px rgba(0,0,0,.5)}
+.growth::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,var(--sand),var(--brass),var(--sage),transparent);opacity:.85}
+.growth::after{content:"";position:absolute;top:-90px;right:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(111,158,107,.12),transparent 66%);pointer-events:none}
+.gc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;position:relative}
+.gc-title{font:500 10.5px var(--mono);letter-spacing:1.3px;text-transform:uppercase;color:var(--brass)}
+.gc-badge{font:600 8.5px var(--mono);letter-spacing:1px;padding:3px 8px;border-radius:4px;border:1px solid rgba(201,162,39,.45);color:var(--brass-soft);background:rgba(201,162,39,.07)}
+.gc-seg{display:flex;gap:4px;margin-bottom:16px;position:relative}
+.gc-seg button{flex:1;padding:7px 4px;font:600 11px var(--sans);border:1px solid var(--line2);border-radius:7px;background:var(--ink2);color:var(--dim);transition:.16s}
+.gc-seg button:hover{color:var(--muted)}
+.gc-seg button.on{border-color:var(--brass);color:var(--brass-soft);background:rgba(201,162,39,.1);box-shadow:0 0 14px rgba(201,162,39,.15)}
+.gc-big{display:flex;align-items:flex-end;gap:12px;margin-bottom:4px;position:relative}
+.gc-val{font:700 40px/1 var(--mono);color:var(--sage);letter-spacing:-1px;text-shadow:0 0 26px rgba(111,158,107,.3)}
+.gc-lab{font-size:11.5px;color:var(--muted);line-height:1.4;padding-bottom:4px;max-width:190px}
+.gc-sub{font:500 10.5px var(--mono);color:var(--dim);margin-bottom:12px;position:relative}
+.gc-chart{position:relative}
+.gc-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.gc-line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gc-actual{stroke:var(--brass);stroke-width:2.6;filter:drop-shadow(0 0 6px rgba(201,162,39,.55))}
+.gc-base{stroke:var(--steel);stroke-width:1.6;stroke-dasharray:5 4;opacity:.75}
+.gc-area{opacity:0;animation:areaIn .9s .5s ease forwards}
+@keyframes areaIn{to{opacity:1}}
+.gc-dot{opacity:0;animation:dotIn .35s ease forwards}
+@keyframes dotIn{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.gc-pulse{transform-origin:center;animation:pulseRing 2.4s ease-out infinite}
+@keyframes pulseRing{0%{r:5;opacity:.7}70%{r:15;opacity:0}100%{r:15;opacity:0}}
+.gc-hit{fill:transparent;cursor:crosshair}
+.gc-tip{position:absolute;z-index:8;background:var(--surface3);border:1px solid var(--brass);border-radius:8px;padding:8px 11px;font-size:11px;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:0 12px 30px rgba(0,0,0,.6);white-space:nowrap}
+.gc-tip.show{opacity:1}
+.gc-tip b{color:var(--brass-soft);font-family:var(--mono)}
+.gc-tip .r{color:var(--steel);font-family:var(--mono)}
+.gc-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:10.5px;color:var(--dim)}
+.gc-legend span{display:inline-flex;align-items:center;gap:6px}
+.gc-legend i{width:16px;height:2px;border-radius:2px;flex:none}
+.gc-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.gc-f{background:var(--ink2);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.gc-fl{font:500 8.5px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--dim);line-height:1.3}
+.gc-fv{font:700 14px var(--mono);margin-top:4px;color:var(--fc,var(--text))}
+.gc-note{font-size:10.5px;color:var(--dim);line-height:1.5;margin-top:12px}
 
-/* ---------- ДЕМО ---------- */
+/* ================= ДЕМО ================= */
 #demo{background:linear-gradient(180deg,rgba(201,162,39,.045),transparent 60%)}
-.demo-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.demo-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
+.dst{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:15px 17px;position:relative;overflow:hidden}
+.dst::after{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:var(--dc,var(--brass));opacity:.75}
+.dstv{font:700 26px var(--mono);color:var(--dc,var(--brass-soft));line-height:1}
+.dstl{font-size:11.5px;color:var(--dim);margin-top:6px;line-height:1.4}
+.demo-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
 .dev-toggle{display:inline-flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line2);border-radius:11px}
 .dev-toggle button{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:8px;font-size:13px;font-weight:700;color:var(--dim);transition:.18s}
 .dev-toggle button svg{width:15px;height:15px}
 .dev-toggle button:hover{color:var(--muted)}
 .dev-toggle button.on{color:#12100A;background:linear-gradient(135deg,var(--sand),var(--brass));box-shadow:0 4px 16px rgba(201,162,39,.3)}
-.demo-grid{display:grid;grid-template-columns:1fr 400px;gap:26px;align-items:start}
+.demo-grid{display:grid;grid-template-columns:1fr 380px;gap:26px;align-items:start}
 .demo-list{display:grid;gap:11px}
 .dcard{position:relative;display:grid;grid-template-columns:44px 1fr auto;gap:15px;align-items:center;
   background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--dc,var(--brass));
@@ -230,38 +234,36 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:8px;b
 .dcard:hover .dgo{background:var(--dc);color:#12100A}
 .dcard:hover .dgo svg{transform:translate(2px,-2px)}
 .dreal{position:absolute;top:0;right:0;font:600 8.5px var(--mono);letter-spacing:.8px;padding:3px 9px;border-radius:0 11px 0 8px;background:linear-gradient(135deg,var(--sand),var(--brass));color:#12100A}
-
-/* превью-устройство */
 .preview-col{position:sticky;top:calc(var(--nav) + 18px)}
 .pv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .pv-title{font:500 10.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--brass)}
 .pv-size{font:500 10px var(--mono);color:var(--dim)}
 .device{margin:0 auto;transition:all .5s cubic-bezier(.2,.8,.2,1);position:relative}
-.device.phone-mode{width:270px}
+.device.phone-mode{width:290px}
 .device.desk-mode{width:100%}
-.dev-shell{background:linear-gradient(160deg,#2C333E,#171B22);padding:9px;box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(201,162,39,.18);transition:all .5s cubic-bezier(.2,.8,.2,1)}
-.phone-mode .dev-shell{border-radius:32px}
+.dev-shell{background:linear-gradient(160deg,#2C333E,#171B22);padding:10px;box-shadow:0 30px 70px rgba(0,0,0,.62),0 0 0 1px rgba(201,162,39,.2);transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.phone-mode .dev-shell{border-radius:34px}
 .desk-mode .dev-shell{border-radius:12px 12px 4px 4px;padding:8px 8px 6px}
 .dev-screen{background:var(--ink);overflow:hidden;position:relative;border:1px solid #0A0D11;transition:all .5s cubic-bezier(.2,.8,.2,1)}
-.phone-mode .dev-screen{border-radius:24px;height:470px}
-.desk-mode .dev-screen{border-radius:5px;height:290px}
-.dev-notch{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:74px;height:15px;background:#0A0D11;border-radius:9px;z-index:6;transition:opacity .3s}
+.phone-mode .dev-screen{border-radius:26px;height:520px}
+.desk-mode .dev-screen{border-radius:5px;height:300px}
+.dev-notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:80px;height:17px;background:#0A0D11;border-radius:10px;z-index:6;transition:opacity .3s}
 .desk-mode .dev-notch{opacity:0}
 .dev-stand{height:0;opacity:0;transition:all .4s}
 .desk-mode .dev-stand{height:14px;opacity:1;background:linear-gradient(180deg,#22272F,#171B22);border-radius:0 0 8px 8px;margin:0 -8px;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.dev-status{display:flex;justify-content:space-between;align-items:center;padding:10px 15px 4px;font:500 9.5px var(--mono);color:var(--dim);transition:opacity .3s}
+.desk-mode .dev-status{opacity:0;height:0;padding:0;overflow:hidden}
 .dev-bar{display:flex;align-items:center;gap:5px;padding:6px 9px;background:var(--ink2);border-bottom:1px solid var(--line);transition:opacity .3s}
 .phone-mode .dev-bar{opacity:0;height:0;padding:0;overflow:hidden}
 .dev-dot{width:7px;height:7px;border-radius:50%;background:var(--line2)}
 .dev-url{margin-left:8px;font:400 8.5px var(--mono);color:var(--dim);background:var(--surface);border-radius:4px;padding:2px 9px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dev-body{padding:11px;height:calc(100% - 0px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
-.phone-mode .dev-body{padding:26px 11px 11px}
+.dev-body{padding:11px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.phone-mode .dev-body{height:calc(100% - 26px);padding:8px 12px 12px}
 .desk-mode .dev-body{height:calc(100% - 25px)}
 .dev-body::-webkit-scrollbar{width:4px}
 .dev-body::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px;border:none}
 .pv-cap{margin-top:14px;font-size:11.5px;color:var(--dim);line-height:1.6;text-align:center}
 .pv-open{display:flex;justify-content:center;margin-top:12px}
-
-/* мини-макеты */
 .mk-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;padding-bottom:7px;border-bottom:1px solid var(--line)}
 .mk-t{font:600 11px var(--sans)}
 .mk-b{font:500 8px var(--mono);color:var(--brass);border:1px solid rgba(201,162,39,.4);border-radius:3px;padding:2px 6px}
@@ -297,7 +299,6 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:8px;b
 .mk-tbl td:first-child{text-align:left;font-family:var(--sans);color:var(--muted)}
 .mk-note{font-size:8px;color:var(--dim);margin-top:8px;line-height:1.4}
 
-/* ---------- боль ---------- */
 .pain{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
 .pcard{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--pc);border-radius:10px;padding:20px;transition:.22s}
 .pcard:hover{transform:translateY(-4px);border-color:var(--line2);border-top-color:var(--pc);box-shadow:0 14px 34px rgba(0,0,0,.4)}
@@ -315,7 +316,15 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:8px;b
 .sol b{display:block;font-size:13.5px;margin-bottom:3px}
 .sol span{font-size:12.5px;color:var(--muted);line-height:1.55}
 
-/* ---------- сигналы ---------- */
+.read-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.rg{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 17px}
+.rg-n{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;font:700 12px var(--mono);color:#12100A;background:linear-gradient(135deg,var(--sand),var(--brass))}
+.rg b{display:block;font-size:13.5px;margin-bottom:3px}
+.rg span{font-size:12px;color:var(--muted);line-height:1.5}
+.def-box{display:flex;gap:13px;align-items:flex-start;background:var(--ink2);border:1px solid var(--line2);border-left:3px solid var(--teal);border-radius:9px;padding:15px 18px;margin-bottom:20px}
+.def-box svg{width:19px;height:19px;color:var(--teal);flex:none;margin-top:2px}
+.def-box p{font-size:13.5px;color:var(--muted);line-height:1.65}
+.def-box b{color:var(--text)}
 .sig-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .sig-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
 .sigk{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:15px 17px;position:relative;overflow:hidden}
@@ -337,8 +346,8 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:8px;b
 .sig-x{width:22px;height:22px;border:1px solid var(--line2);border-radius:5px;display:grid;place-items:center;color:var(--brass);font-size:14px;transition:.25s}
 .sig.open .sig-x{transform:rotate(45deg);border-color:var(--sc);background:rgba(255,255,255,.04)}
 .sig-det{max-height:0;overflow:hidden;transition:max-height .35s ease}
-.sig.open .sig-det{max-height:340px}
-.sig-det-in{padding:0 16px 16px;border-top:1px solid var(--line);margin:0 16px;padding-left:0;padding-right:0;padding-top:13px}
+.sig.open .sig-det{max-height:360px}
+.sig-det-in{padding:13px 0 16px;border-top:1px solid var(--line);margin:0 16px}
 .sig-tbl{width:100%;border-collapse:collapse;font-size:12px}
 .sig-tbl th{font:500 9.5px var(--mono);color:var(--dim);text-transform:uppercase;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line2)}
 .sig-tbl th:first-child{text-align:left}
@@ -351,7 +360,15 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:8px;b
 .seg button:hover{color:var(--muted)}
 .seg button.on{border-color:var(--sc,var(--brass));color:var(--sc,var(--brass-soft));background:var(--sg,rgba(201,162,39,.1))}
 
-/* ---------- конвейер ---------- */
+.mode-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.mode-tab{display:flex;gap:11px;align-items:center;padding:14px 18px;border:1px solid var(--line2);border-radius:11px;background:var(--surface);text-align:left;transition:.2s;flex:1;min-width:260px}
+.mode-tab:hover{border-color:var(--line2);background:var(--surface2)}
+.mode-tab.on{border-color:var(--mc);background:var(--mg);box-shadow:0 0 0 1px var(--mc)}
+.mode-ico{width:36px;height:36px;flex:none;border-radius:9px;display:grid;place-items:center;color:var(--mc);border:1px solid var(--mc);background:rgba(255,255,255,.03)}
+.mode-ico svg{width:18px;height:18px}
+.mode-tab b{display:block;font-size:14px;margin-bottom:2px}
+.mode-tab span{font-size:11.5px;color:var(--muted);line-height:1.4}
+.mode-badge{margin-left:auto;font:600 9px var(--mono);letter-spacing:.8px;padding:3px 8px;border-radius:4px;border:1px solid var(--mc);color:var(--mc);white-space:nowrap}
 .pipe{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px 24px;overflow:hidden}
 .pipe-track{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative}
 .pipe-track::before{content:"";position:absolute;left:6%;right:6%;top:23px;height:2px;background:linear-gradient(90deg,var(--slate),var(--teal),var(--brass),var(--sage));opacity:.32}
@@ -371,29 +388,36 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:8px;b
 .pipe-status b{color:var(--brass-soft)}
 .code{background:var(--ink2);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:18px;font:400 12px var(--mono);color:var(--muted);overflow-x:auto;white-space:pre;line-height:1.8}
 .code .c{color:var(--dim)}.code .k{color:var(--brass-soft)}.code .s{color:var(--sage)}
+.mode-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.mf{background:var(--ink2);border:1px solid var(--line);border-radius:9px;padding:13px 15px}
+.mf-l{font:500 9.5px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--dim)}
+.mf-v{font:600 14px var(--sans);margin-top:5px;color:var(--text)}
+.mf-s{font-size:11px;color:var(--dim);margin-top:3px;line-height:1.45}
 
-/* ---------- экономика ---------- */
 .econ{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
 .ec{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--ec);border-radius:12px;padding:22px;position:relative;transition:.22s}
 .ec:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.42)}
 .ec.best{border-color:var(--brass);background:linear-gradient(165deg,rgba(201,162,39,.08),var(--surface))}
 .ec-badge{position:absolute;top:-11px;left:22px;font:600 9px var(--mono);letter-spacing:1.1px;padding:4px 10px;border-radius:5px;background:linear-gradient(135deg,var(--sand),var(--brass));color:#12100A}
 .ec-n{font:600 16px var(--serif);color:var(--ec);margin-bottom:10px}
-.ec-p{font:700 28px var(--mono);color:var(--text);line-height:1}
-.ec-u{font-size:12px;color:var(--dim);margin-top:5px;margin-bottom:15px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ec-p{font:700 27px var(--mono);color:var(--text);line-height:1.1}
+.ec-u{font-size:12px;color:var(--dim);margin-top:6px;margin-bottom:15px;padding-bottom:14px;border-bottom:1px solid var(--line);line-height:1.5}
+.ec-u b{color:var(--brick);font-family:var(--mono)}
 .ec ul{list-style:none}
 .ec li{display:flex;gap:9px;font-size:12.5px;color:var(--muted);padding:5px 0;line-height:1.5}
 .ec li svg{width:13px;height:13px;flex:none;margin-top:3px}
 .ec li.no svg{color:var(--brick)}
 .ec li.yes svg{color:var(--sage)}
 .ec li b{color:var(--text);font-weight:600}
+.ec-total{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line2);font-size:12px;color:var(--dim)}
+.ec-total b{display:block;font:700 19px var(--mono);color:var(--tc,var(--text));margin-top:4px}
 .save-bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(111,158,107,.1),rgba(201,162,39,.06));border:1px solid rgba(111,158,107,.35);border-radius:11px;padding:20px 24px}
 .save-bar svg{width:26px;height:26px;color:var(--sage);flex:none}
 .save-txt{flex:1;min-width:220px;font-size:14px;color:var(--muted);line-height:1.6}
-.save-txt b{color:var(--sage);font-family:var(--mono);font-size:19px}
-.save-num{font:700 30px var(--mono);color:var(--sage);white-space:nowrap}
+.save-txt b{color:var(--sage)}
+.save-num{font:700 28px var(--mono);color:var(--sage);white-space:nowrap}
+.save-num small{display:block;font:500 10.5px var(--mono);color:var(--dim);margin-top:3px}
 
-/* ---------- тарифы ---------- */
 .tariffs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px}
 .tar{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;transition:.22s}
 .tar:hover{transform:translateY(-5px);border-color:var(--tc);box-shadow:0 20px 48px rgba(0,0,0,.46)}
@@ -423,7 +447,6 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:8px;b
 .pilot-v{font:700 27px var(--mono);color:var(--text)}
 .pilot-u{font-size:11px;color:var(--dim)}
 
-/* ---------- калькулятор ---------- */
 .calc{display:grid;grid-template-columns:400px 1fr;gap:20px;align-items:start}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:20px}
 .cleft{position:sticky;top:calc(var(--nav) + 16px);max-height:calc(100vh - var(--nav) - 34px);overflow-y:auto}
@@ -491,10 +514,9 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .breakdown tr.sum .v{color:var(--brass-soft)}
 .breakdown tr.disc .v{color:var(--sage)}
 
-/* ---------- сравнение ---------- */
 .cmp-wrap{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--surface)}
 .cmp-scroll{overflow-x:auto}
-.cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
+.cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
 .cmp th,.cmp td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:center}
 .cmp th{background:var(--surface2);font-size:12px;font-weight:700;color:var(--muted)}
 .cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--muted)}
@@ -504,10 +526,12 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .cmp .y{color:var(--sage);font-weight:700}
 .cmp .n{color:var(--dim)}
 .cmp .p{color:var(--amber);font-size:12px}
+.cmp .exp{color:var(--brick);font-weight:700;font-family:var(--mono);font-size:12.5px}
+.cmp tr.money td{background:rgba(180,84,76,.05)}
+.cmp tr.money td.own{background:rgba(201,162,39,.1)}
 .cmp tbody tr{transition:background .15s}
 .cmp tbody tr:hover{background:rgba(201,162,39,.04)}
 
-/* ---------- безопасность ---------- */
 .sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .sec-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--sc);border-radius:10px;padding:22px;transition:.22s}
 .sec-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.4)}
@@ -518,7 +542,6 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .sec-card li{font-size:12px;color:var(--muted);padding:4px 0 4px 15px;position:relative;line-height:1.5}
 .sec-card li::before{content:"";position:absolute;left:0;top:11px;width:5px;height:1px;background:var(--sc)}
 
-/* ---------- внедрение ---------- */
 .timeline{position:relative;padding-left:34px}
 .timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--slate),var(--teal),var(--brass),var(--sage));opacity:.4}
 .tl{position:relative;padding:0 0 22px}
@@ -530,7 +553,6 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .tl p{font-size:13px;color:var(--muted);line-height:1.6}
 .tl-who{display:inline-block;margin-top:7px;font:500 9.5px var(--mono);padding:3px 8px;border-radius:4px;border:1px solid var(--line2);color:var(--dim)}
 
-/* ---------- кейс ---------- */
 .case{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:linear-gradient(150deg,rgba(201,162,39,.07),var(--surface));border:1px solid rgba(201,162,39,.3);border-radius:12px;padding:28px}
 .case-k{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .ck{font:500 11.5px var(--mono);border:1px solid rgba(201,162,39,.32);border-radius:6px;padding:5px 10px;color:var(--muted);background:rgba(201,162,39,.05)}
@@ -541,7 +563,6 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .cnv{font:700 23px var(--mono);margin-top:5px;color:var(--cc)}
 .cns{font-size:10.5px;color:var(--dim);margin-top:2px}
 
-/* ---------- FAQ ---------- */
 .faq{display:grid;gap:9px}
 .fq{background:var(--surface);border:1px solid var(--line);border-radius:9px;overflow:hidden;transition:border-color .2s}
 .fq.open{border-color:var(--line2)}
@@ -550,11 +571,10 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .fq-i{width:22px;height:22px;flex:none;border:1px solid var(--line2);border-radius:5px;display:grid;place-items:center;color:var(--brass);font-size:15px;transition:.25s;margin-left:auto}
 .fq.open .fq-i{transform:rotate(45deg);border-color:var(--brass);background:rgba(201,162,39,.1)}
 .fq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
-.fq.open .fq-a{max-height:420px}
+.fq.open .fq-a{max-height:460px}
 .fq-a-in{padding:14px 0 18px;font-size:13.5px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);margin:0 19px}
 .fq-a-in b{color:var(--text);font-weight:600}
 
-/* ---------- CTA ---------- */
 .cta{background:linear-gradient(150deg,rgba(201,162,39,.1),rgba(62,142,138,.05));border:1px solid rgba(201,162,39,.35);border-radius:14px;padding:34px;text-align:center;position:relative;overflow:hidden}
 .cta::before{content:"";position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:400px;height:300px;background:radial-gradient(circle,rgba(201,162,39,.13),transparent 66%);pointer-events:none}
 .cta h2{margin-bottom:12px}
@@ -577,23 +597,23 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 #toTop svg{width:17px;height:17px}
 
 @media(max-width:1180px){
+  .hgrid{grid-template-columns:1fr;gap:36px}
+  .growth{max-width:560px}
   .demo-grid{grid-template-columns:1fr}
   .preview-col{position:static;max-width:420px;margin:0 auto}
   .calc{grid-template-columns:1fr}
   .cleft{position:static;max-height:none}
-  .tariffs,.pain,.sec-grid,.sol-grid,.econ{grid-template-columns:1fr}
+  .tariffs,.pain,.sec-grid,.sol-grid,.econ,.read-guide{grid-template-columns:1fr}
   .contacts{grid-template-columns:1fr 1fr}
-  .res-top{grid-template-columns:1fr}
+  .res-top,.demo-stats{grid-template-columns:1fr 1fr}
   .incl{grid-template-columns:1fr}
-  .sig-kpis{grid-template-columns:1fr}
+  .sig-kpis,.mode-facts{grid-template-columns:1fr}
   .pipe-track{grid-template-columns:1fr 1fr;gap:20px}
   .pipe-track::before,.pipe-runner{display:none}
 }
 @media(max-width:980px){
   .links,.navcta.desk{display:none}
   .burger{display:block}
-  .hgrid{grid-template-columns:1fr;gap:38px}
-  .phone-stage{order:-1}
   .g2,.g3{grid-template-columns:1fr}
   .case{grid-template-columns:1fr;gap:20px}
   .pilot{grid-template-columns:1fr;text-align:left}
@@ -602,33 +622,36 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 @media(max-width:640px){
   .wrap{padding:0 18px}
   section{padding:56px 0}
-  .contacts,.case-nums{grid-template-columns:1fr}
+  .contacts,.case-nums,.demo-stats{grid-template-columns:1fr}
   .cta{padding:24px 18px}
-  .phone{width:272px;height:566px;transform:none}
   .dcard{grid-template-columns:38px 1fr;gap:12px}
   .dgo{grid-column:1/-1;justify-content:center}
   .dico{width:38px;height:38px}
   .sig-main{grid-template-columns:22px 1fr 96px;gap:10px}
   .sig-track,.sig-x{display:none}
   .pipe-track{grid-template-columns:1fr}
-  .hstats{gap:16px}
-  .device.phone-mode{width:250px}
+  .device.phone-mode{width:262px}
+  .mode-tab{min-width:100%}
+  .hstats{grid-template-columns:1fr 1fr;gap:14px}
+  .gc-val{font-size:34px}
+  .gc-foot{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .rv{opacity:1;transform:none}
   h1 em::after{transform:scaleX(1)}
+  .gc-area,.gc-dot{opacity:1}
 }
 @media print{
-  header,.cleft,.cta-acts,#toast,#toTop,.burger,.mpanel,.preview-col,.dev-toggle{display:none!important}
+  header,.cleft,.cta-acts,#toast,#toTop,.burger,.mpanel,.preview-col,.dev-toggle,.mode-tabs{display:none!important}
   body{background:#fff;color:#111}
   body::before,body::after,.bg-aurora{display:none}
   section{border-top:1px solid #ccc;padding:20px 0;break-inside:avoid}
-  .card,.panel,.tar,.rc,.sec-card,.case,.cta,.cc,.pcard,.solution,.pipe,.ec,.pilot,.sig,.dcard{background:#fff!important;border-color:#ccc!important;color:#111!important}
+  .card,.panel,.tar,.rc,.sec-card,.case,.cta,.cc,.pcard,.solution,.pipe,.ec,.pilot,.sig,.dcard,.rg,.dst,.mf,.growth,.gc-f{background:#fff!important;border-color:#ccc!important;color:#111!important}
   h1,h2,h3,h4,.rcv,.tar-v{color:#111!important}
   p,.lead,.note,.tar-list li,.incl li{color:#333!important}
-  .calc,.demo-grid{grid-template-columns:1fr}
+  .calc,.demo-grid,.hgrid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -638,11 +661,11 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 
 <header id="header">
   <div class="wrap nav">
-    <a class="brand" href="#hero"><span class="mark">Ш</span><span><span class="bt">Система отчётности</span><br><span class="bs">shumelkin-audit.ru</span></span></a>
+    <a class="brand" href="#hero"><span class="mark">Ш</span><span><span class="bt">Сайт с аналитикой</span><br><span class="bs">shumelkin-audit.ru</span></span></a>
     <nav class="links">
       <a href="#demo" class="hot" data-s="demo">Демо ↗</a>
-      <a href="#signals" data-s="signals">Сигналы</a>
-      <a href="#pipe" data-s="pipe">Как работает</a>
+      <a href="#losses" data-s="losses">Список потерь</a>
+      <a href="#pipe" data-s="pipe">Обновление</a>
       <a href="#economics" data-s="economics">Экономика</a>
       <a href="#tariffs" data-s="tariffs">Тарифы</a>
       <a href="#calc" data-s="calc">Расчёт</a>
@@ -656,7 +679,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
   <div class="progress" id="progress"></div>
 </header>
 <div class="mpanel" id="mpanel">
-  <a href="#demo">Демо-отчёты</a><a href="#signals">Сигналы</a><a href="#pipe">Как работает</a>
+  <a href="#demo">Демо-версии отчётов</a><a href="#losses">Список потерь</a><a href="#pipe">Обновление данных</a>
   <a href="#economics">Экономика</a><a href="#tariffs">Тарифы</a><a href="#calc">Расчёт</a>
   <a href="#security">Данные</a><a href="#process">Внедрение</a><a href="#case">Кейс</a><a href="#faq">Вопросы</a>
   <a class="navcta" href="#cta">Обсудить запуск</a>
@@ -669,9 +692,28 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 <section id="hero">
   <div class="wrap hgrid">
     <div class="rv in">
-      <div class="eyebrow"><i></i>Отчётность по подписке · Ozon · WB · Яндекс Маркет</div>
-      <h1>Директор открывает ссылку<br>и за <em>30 секунд</em> видит,<br>где теряются деньги</h1>
-      <p class="hlead">Не файл в почте. Не вкладка в Google Sheets. <b>Живой сайт с выводами</b>, который открывается со смартфона без установки, лицензий и доступа к 1С. Менеджер присылает выгрузку — отчёт обновляется сам.</p>
+      <div class="eyebrow"><i></i>Сайт под ваш бизнес · Ozon · Wildberries · Яндекс Маркет</div>
+      <h1>
+        Делаем сайт с аналитикой<br>для вашего бизнеса
+        <span class="h1-sub">Директор открывает его — и за <em>30 секунд</em> видит, где теряются деньги</span>
+      </h1>
+      <p class="hlead">Не файл в почте и не вкладка в Google Sheets. <b>Отдельный сайт с отчётами по вашим данным</b>: своя ссылка, свой пароль, открывается со смартфона без установки, лицензий и доступа к 1С.</p>
+
+      <div class="hbul">
+        <div class="hb" style="--hc:var(--brass);--hg:rgba(201,162,39,.09)">
+          <span class="hb-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+          <span><b>Ozon, Wildberries, Яндекс Маркет и 1С собираем на одном адресе.</b> Воронка, экономика, остатки и реклама связаны между собой, а не разложены по десяти файлам.</span>
+        </div>
+        <div class="hb" style="--hc:var(--sage);--hg:rgba(111,158,107,.09)">
+          <span class="hb-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+          <span><b>Находим утечки и переводим их в рубли и задачи.</b> Первый список потерь с приоритетами отдаём в первый месяц — дальше видно, что чинить и сколько это вернёт.</span>
+        </div>
+        <div class="hb" style="--hc:var(--teal);--hg:rgba(62,142,138,.09)">
+          <span class="hb-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg></span>
+          <span><b>Перестраиваем расчёты под вашу методологию.</b> Ваша формула маржи, ваши пороги ДРР и покрытия, ваши категории и правила вывода.</span>
+        </div>
+      </div>
+
       <div class="pills">
         <span class="pill"><i style="background:var(--brass)"></i>Запуск за 5–10 дней</span>
         <span class="pill"><i style="background:var(--sage)"></i>0 ₽ за лицензии</span>
@@ -679,89 +721,45 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         <span class="pill"><i style="background:var(--slate)"></i>Данные под паролем</span>
       </div>
       <div class="hact">
-        <a class="btn bp" href="#demo">Посмотреть демо-отчёты
+        <a class="btn bp" href="#demo">Посмотреть демо-версии
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
         <a class="btn bg" href="#calc">Рассчитать подписку</a>
       </div>
       <div class="hstats">
-        <div class="hstat"><div class="hsv num" data-count="5">0</div><div class="hsl">работающих<br>демо-отчётов</div></div>
-        <div class="hstat"><div class="hsv num" data-count="1000">0</div><div class="hsl">SKU в самом<br>крупном срезе</div></div>
-        <div class="hstat"><div class="hsv num" data-count="12000" data-suffix="+">0</div><div class="hsl">SKU под управлением<br>в реальном контуре</div></div>
-        <div class="hstat"><div class="hsv num" data-count="30">0</div><div class="hsl">секунд до вывода<br>на экране директора</div></div>
+        <div><div class="hsv num" data-count="5">5</div><div class="hsl">работающих<br>демо-отчётов</div></div>
+        <div><div class="hsv num" data-count="1000">1 000</div><div class="hsl">SKU в самом<br>крупном срезе</div></div>
+        <div><div class="hsv num" data-count="12000" data-suffix="+">12 000+</div><div class="hsl">SKU под управлением<br>в реальном контуре</div></div>
+        <div><div class="hsv num" data-count="30">30</div><div class="hsl">секунд до вывода<br>на экране директора</div></div>
       </div>
-      <p class="hnote">Ниже — пять отчётов, которые открываются прямо сейчас. Не скриншоты и не видео: настоящие страницы с фильтрами и расчётами.</p>
     </div>
 
-    <div class="phone-stage rv in">
-      <div class="phone-hold" id="phoneHold">
-        <div class="phone">
-          <div class="screen">
-            <div class="notch"></div>
-            <div class="sbar"><span>9:41</span><span>▲ ▮▮▮ 84%</span></div>
-            <div class="ptop">
-              <div class="ptitle"><span class="pdot"></span>Отчёт обновлён</div>
-              <div class="psub">срез 19.11.2026 · 28 дней · 434 карточки</div>
-            </div>
-            <div class="ptabs">
-              <button class="ptab on" data-p="0" type="button">Обзор</button>
-              <button class="ptab" data-p="1" type="button">Сигналы</button>
-              <button class="ptab" data-p="2" type="button">Склад</button>
-            </div>
-            <div class="pbody" data-pb="0">
-              <div class="pk">
-                <div class="pkc"><div class="pkl">Заказано</div><div class="pkv" style="--pc:var(--text)">9,7 млн</div><div class="pks">₽ за 28 дней</div></div>
-                <div class="pkc"><div class="pkl">Упущено</div><div class="pkv" style="--pc:var(--brick)">2,28 млн</div><div class="pks">₽ · калибровка</div></div>
-                <div class="pkc"><div class="pkl">Маржа</div><div class="pkv" style="--pc:var(--sage)">18,4%</div><div class="pks">после удержаний</div></div>
-                <div class="pkc"><div class="pkl">Убыточных</div><div class="pkv" style="--pc:var(--amber)">174</div><div class="pks">SKU в минусе</div></div>
-              </div>
-              <div class="psec">Что делать первым</div>
-              <div class="pverd" style="border-color:rgba(180,84,76,.5);background:rgba(180,84,76,.08)">
-                <span class="pvi" style="color:var(--brick);background:rgba(180,84,76,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
-                <div><div class="pvt" style="color:var(--brick)">70 карточек без стока</div><div class="pvn">Спрос есть, товара нет. Восстановить поставку по топ-10.</div></div>
-              </div>
-              <div class="pverd" style="border-color:rgba(224,163,46,.5);background:rgba(224,163,46,.07)">
-                <span class="pvi" style="color:var(--amber);background:rgba(224,163,46,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
-                <div><div class="pvt" style="color:var(--amber)">9 позиций: ДРР выше 20%</div><div class="pvn">Реклама не окупается. Остановить до разбора карточки.</div></div>
-              </div>
-              <div class="pverd" style="border-color:rgba(111,158,107,.45);background:rgba(111,158,107,.07)">
-                <span class="pvi" style="color:var(--sage);background:rgba(111,158,107,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-                <div><div class="pvt" style="color:var(--sage)">77 позиций в норме</div><div class="pvn">Не трогать. Ресурс — на проблемные.</div></div>
-              </div>
-            </div>
-            <div class="pbody" data-pb="1" hidden>
-              <div class="pk">
-                <div class="pkc"><div class="pkl">Сигналов</div><div class="pkv" style="--pc:var(--amber)">25</div><div class="pks">по убыванию суммы</div></div>
-                <div class="pkc"><div class="pkl">В неделю</div><div class="pkv" style="--pc:var(--brick)">1,5 млн</div><div class="pks">₽ утекает</div></div>
-              </div>
-              <div class="psec">Где деньги · ₽ в неделю</div>
-              <div class="pbar"><div class="pbh"><span class="pbn">Заказы встали при остатке</span><span class="pbv" style="color:var(--brick)">1 360 тыс</span></div><div class="pbt"><div class="pbf" data-w="100" style="background:var(--brick)"></div></div></div>
-              <div class="pbar"><div class="pbh"><span class="pbn">Товар заканчивается</span><span class="pbv" style="color:var(--amber)">290 тыс</span></div><div class="pbt"><div class="pbf" data-w="21" style="background:var(--amber)"></div></div></div>
-              <div class="pbar"><div class="pbh"><span class="pbn">Всплеск штрафов</span><span class="pbv" style="color:var(--amber)">210 тыс</span></div><div class="pbt"><div class="pbf" data-w="15" style="background:var(--amber)"></div></div></div>
-              <div class="pbar"><div class="pbh"><span class="pbn">Реклама при дефиците</span><span class="pbv" style="color:var(--plum)">180 тыс</span></div><div class="pbt"><div class="pbf" data-w="13" style="background:var(--plum)"></div></div></div>
-              <div class="pbar"><div class="pbh"><span class="pbn">Охват вырос, заказы нет</span><span class="pbv" style="color:var(--slate)">140 тыс</span></div><div class="pbt"><div class="pbf" data-w="10" style="background:var(--slate)"></div></div></div>
-              <div class="pverd" style="border-color:rgba(201,162,39,.45);background:rgba(201,162,39,.07)">
-                <span class="pvi" style="color:var(--brass);background:rgba(201,162,39,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></span>
-                <div><div class="pvt" style="color:var(--brass-soft)">Нажал сигнал — видишь товары</div><div class="pvn">Артикул, остаток, на сколько дней хватит, что делать.</div></div>
-              </div>
-            </div>
-            <div class="pbody" data-pb="2" hidden>
-              <div class="pk">
-                <div class="pkc"><div class="pkl">Без стока</div><div class="pkv" style="--pc:var(--brick)">70</div><div class="pks">карточек</div></div>
-                <div class="pkc"><div class="pkl">Затоварка</div><div class="pkv" style="--pc:var(--plum)">157</div><div class="pks">360+ дней</div></div>
-              </div>
-              <div class="psec">Топ потерь · упущенная выручка</div>
-              <div class="pbar"><div class="pbh"><span class="pbn">Брюки утеплённые · Зима</span><span class="pbv" style="color:var(--brick)">125 208 ₽</span></div><div class="pbt"><div class="pbf" data-w="100" style="background:var(--brick)"></div></div></div>
-              <div class="pbar"><div class="pbh"><span class="pbn">Брюки утеплённые</span><span class="pbv" style="color:var(--brick)">113 542 ₽</span></div><div class="pbt"><div class="pbf" data-w="91" style="background:var(--brick)"></div></div></div>
-              <div class="pbar"><div class="pbh"><span class="pbn">Брюки багги</span><span class="pbv" style="color:var(--amber)">88 564 ₽</span></div><div class="pbt"><div class="pbf" data-w="71" style="background:var(--amber)"></div></div></div>
-              <div class="pbar"><div class="pbh"><span class="pbn">Брюки утеплённые</span><span class="pbv" style="color:var(--amber)">77 938 ₽</span></div><div class="pbt"><div class="pbf" data-w="62" style="background:var(--amber)"></div></div></div>
-              <div class="psec">Покрытие склада</div>
-              <div class="pbar"><div class="pbh"><span class="pbn">Лидер · 1695830804</span><span class="pbv" style="color:var(--brick)">6,8 дня</span></div><div class="pbt"><div class="pbf" data-w="8" style="background:var(--brick)"></div></div></div>
-              <div class="pbar"><div class="pbh"><span class="pbn">Медленный · 925238977</span><span class="pbv" style="color:var(--plum)">806 дней</span></div><div class="pbt"><div class="pbf" data-w="100" style="background:var(--plum)"></div></div></div>
-            </div>
-            <div class="pfoot">shumelkin-audit.ru · доступ по паролю</div>
-          </div>
+    <!-- диаграмма роста -->
+    <div class="rv in">
+      <div class="growth" id="growth">
+        <div class="gc-head">
+          <span class="gc-title">Что меняется после запуска</span>
+          <span class="gc-badge">ПРИМЕР</span>
         </div>
-        <p class="phone-cap">Так отчёт выглядит в руке у директора. Три вкладки, крупные цифры, готовые вердикты — без прокрутки таблицы на 40 столбцов.</p>
+        <div class="gc-seg" id="gcSeg">
+          <button type="button" data-m="profit" class="on">Прибыль</button>
+          <button type="button" data-m="margin">Маржа</button>
+          <button type="button" data-m="loss">Потери</button>
+        </div>
+        <div class="gc-big">
+          <span class="gc-val" id="gcVal">+34%</span>
+          <span class="gc-lab" id="gcLab">к прибыли через 6 месяцев после запуска системы</span>
+        </div>
+        <div class="gc-sub" id="gcSub">млн ₽ в месяц · 12 месяцев наблюдения</div>
+        <div class="gc-chart" id="gcChart">
+          <div class="gc-tip" id="gcTip"></div>
+        </div>
+        <div class="gc-legend">
+          <span><i style="background:var(--brass)"></i>с системой отчётности</span>
+          <span><i style="background:var(--steel)"></i>если ничего не менять</span>
+          <span><i style="background:var(--sage)"></i>разница</span>
+        </div>
+        <div class="gc-foot" id="gcFoot"></div>
+        <p class="gc-note">Схема типового эффекта на демонстрационных данных. Это не гарантия результата: он зависит от ассортимента, стока и того, как исполняются рекомендации.</p>
       </div>
     </div>
   </div>
@@ -770,13 +768,17 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 <!-- ДЕМО -->
 <section id="demo">
   <div class="wrap">
+    <div class="head rv">
+      <div class="snum">01 · Посмотрите до разговора</div>
+      <h2>Демо-версии отчётов</h2>
+      <p class="lead">Каждый отчёт — отдельная страница с фильтрами, сортировкой и расчётами. Откройте на телефоне и на компьютере по одной ссылке: на смартфоне получите экран директора, на большом экране — полную таблицу с деталями.</p>
+    </div>
+
+    <div class="demo-stats rv" id="demoStats"></div>
+
     <div class="demo-top">
-      <div class="head rv in" style="margin-bottom:0">
-        <div class="snum">01 · Посмотрите до разговора</div>
-        <h2>Пять отчётов, которые работают прямо сейчас</h2>
-        <p class="lead" style="margin-bottom:0">Это не картинки и не запись экрана. Each отчёт — отдельная страница с фильтрами, сортировкой и расчётами. Откройте на телефоне и на компьютере по одной ссылке: на смартфоне получите экран директора, на большом экране — полную таблицу с деталями.</p>
-      </div>
-      <div class="dev-toggle rv in" role="group" aria-label="Выбор устройства">
+      <div style="font-size:13px;color:var(--muted);max-width:560px">Выберите устройство — предпросмотр справа перестроится так же, как перестраивается настоящий отчёт. Затем откройте полную версию в новой вкладке.</div>
+      <div class="dev-toggle rv" role="group" aria-label="Выбор устройства">
         <button type="button" data-d="phone" class="on">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>Смартфон</button>
         <button type="button" data-d="desk">
@@ -785,17 +787,14 @@ footer{border-top:1px solid var(--line);padding:24px 0}
     </div>
 
     <div class="demo-grid">
-      <div class="demo-list rv in" id="demoList"></div>
-
-      <div class="preview-col rv in">
-        <div class="pv-head">
-          <span class="pv-title" id="pvTitle">Предпросмотр</span>
-          <span class="pv-size" id="pvSize">390 × 844</span>
-        </div>
+      <div class="demo-list rv" id="demoList"></div>
+      <div class="preview-col rv">
+        <div class="pv-head"><span class="pv-title" id="pvTitle">Предпросмотр</span><span class="pv-size" id="pvSize">390 × 844</span></div>
         <div class="device phone-mode" id="device">
           <div class="dev-shell">
             <div class="dev-screen">
               <div class="dev-notch"></div>
+              <div class="dev-status"><span>9:41</span><span>▲ ▮▮▮ 84%</span></div>
               <div class="dev-bar"><span class="dev-dot"></span><span class="dev-dot"></span><span class="dev-dot"></span><span class="dev-url" id="devUrl">shumelkin-audit.ru/Воронка.html</span></div>
               <div class="dev-body" id="devBody"></div>
             </div>
@@ -844,13 +843,13 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       <div class="pcard rv" style="--pc:var(--plum)">
         <div class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
         <h4>BI-платформа и разработчик</h4>
-        <p>Лицензия на каждого пользователя, разработчик в штат от 150 000 ₽/мес, внедрение месяцами, зависимость от IT-отдела и от вендора, который ушёл из России. Для бизнеса с оборотом до 500 млн — несоразмерно.</p>
+        <p>Внедрение от 500 000 ₽, обслуживание от 100 000 ₽ в месяц, лицензии на каждого пользователя, зависимость от IT-отдела и от вендора, ушедшего из России. Для бизнеса с оборотом до 500 млн — несоразмерно.</p>
         <div class="pquote">«Полгода внедряем, а руководитель всё равно просит выгрузку в Excel».</div>
       </div>
     </div>
     <div class="solution rv">
       <h3>Отчёт должен быть продуктом, а не файлом</h3>
-      <p style="color:var(--muted);font-size:14px;max-width:820px">Разница не в технологии, а в том, что человек получает на выходе. Таблица отдаёт данные. Отчёт-сайт отдаёт решение — за 30 секунд, с любого устройства, по одной ссылке.</p>
+      <p style="color:var(--muted);font-size:14px;max-width:820px">Разница не в технологии, а в том, что человек получает на выходе. Таблица отдаёт данные. Сайт с аналитикой отдаёт решение — за 30 секунд, с любого устройства, по одной ссылке.</p>
       <div class="sol-grid">
         <div class="sol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><div><b>Одна ссылка вместо десяти файлов</b><span>Адрес не меняется. Данные внутри обновляются. Ничего не пересылается и не теряется.</span></div></div>
         <div class="sol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><div><b>Вердикт, а не только цифра</b><span>Каждая позиция получает рекомендацию: снизить цену, удержать, вывести, остановить рекламу.</span></div></div>
@@ -860,74 +859,68 @@ footer{border-top:1px solid var(--line);padding:24px 0}
   </div>
 </section>
 
-<!-- СИГНАЛЫ -->
-<section id="signals">
+<!-- СПИСОК ПОТЕРЬ -->
+<section id="losses">
   <div class="wrap">
     <div class="head rv">
-      <div class="snum">03 · Первый экран для собственника</div>
-      <h2>Страница «Сигналы»: все утечки на одном экране</h2>
-      <p class="lead">Не нужно листать двенадцать отчётов, чтобы понять, где теряются деньги. Система собирает все отклонения, считает их в рублях и выстраивает по убыванию суммы. Нажали на сигнал — видите конкретные товары, остаток и на сколько дней хватит.</p>
+      <div class="snum">03 · Что вы получаете на выходе</div>
+      <h2>Список потерь в рублях: что чинить первым</h2>
+      <p class="lead">Главный экран сайта — не графики, которые надо интерпретировать, а готовый список: где бизнес теряет деньги, сколько именно и что с этим делать. Отсортирован по сумме, поэтому первая строка — всегда самая дорогая проблема.</p>
     </div>
-
+    <div class="def-box rv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <p><b>Как это устроено.</b> Система проверяет ассортимент по набору правил: закончился товар при живом спросе, реклама идёт на пустую карточку, маржа ушла в минус, остаток не распродать и за год. Каждое срабатывание переводится в рубли за период. Дальше это просто список задач для команды — с суммой, товаром и ответственным действием.</p>
+    </div>
+    <div class="read-guide">
+      <div class="rg rv"><span class="rg-n">1</span><div><b>Смотрите верхнюю строку</b><span>Там больше всего денег. Не нужно листать двенадцать отчётов и решать, что важнее.</span></div></div>
+      <div class="rg rv"><span class="rg-n">2</span><div><b>Нажмите на строку</b><span>Откроются конкретные товары: артикул, площадка, сумма, остаток и на сколько дней хватит.</span></div></div>
+      <div class="rg rv"><span class="rg-n">3</span><div><b>Отдайте задачу менеджеру</b><span>Под каждой строкой готовое действие. Это не «подумать», а «сделать сегодня».</span></div></div>
+    </div>
     <div class="sig-kpis rv" id="sigKpis"></div>
-
     <div class="card rv">
       <div class="sig-head">
-        <div class="ct" style="margin-bottom:0">Где деньги · сигналы по сумме</div>
+        <div style="font:500 11px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--brass)">Где деньги · по убыванию суммы</div>
         <div class="seg" id="sigPeriod" style="--sc:var(--brass);--sg:rgba(201,162,39,.1)">
           <button type="button" data-p="week" class="on">За неделю</button>
           <button type="button" data-p="month">За месяц</button>
         </div>
       </div>
       <div class="sig-list" id="sigList"></div>
-      <p class="note">Цифры и товары условные — демонстрация формата. На ваших данных страница обновляется вместе с отчётом. Правила, по которым срабатывает каждый сигнал, фиксируются в регламенте и пересматриваются по марже вашей модели.</p>
+      <p class="note">Цифры и товары условные — демонстрация формата. На ваших данных страница обновляется вместе с отчётом. Правила, по которым срабатывает каждая строка, фиксируются в регламенте и пересматриваются по марже вашей модели.</p>
     </div>
   </div>
 </section>
 
-<!-- КОНВЕЙЕР -->
+<!-- ОБНОВЛЕНИЕ -->
 <section id="pipe">
   <div class="wrap">
     <div class="head rv">
-      <div class="snum">04 · Конвейер данных</div>
-      <h2>Менеджер присылает выгрузку — сайт обновляется сам</h2>
-      <p class="lead">Никакой ручной пересборки отчётов и никакой разработки на стороне клиента. Всё, что нужно от вашей команды — привычная выгрузка из кабинета площадки или 1С в том виде, в котором она уже делается.</p>
+      <div class="snum">04 · Как данные попадают на сайт</div>
+      <h2>Два режима обновления: по выгрузке или автоматически по API</h2>
+      <p class="lead">Начать можно без интеграций — на привычной выгрузке из кабинета. Когда процесс обкатан, подключаем прямой доступ по API, и сайт обновляется сам каждое утро без участия человека.</p>
+    </div>
+    <div class="mode-tabs rv" id="modeTabs">
+      <button class="mode-tab on" type="button" data-m="manual" style="--mc:var(--slate);--mg:rgba(91,127,166,.08)">
+        <span class="mode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>
+        <span><b>Режим А · по выгрузке</b><span>Менеджер присылает файл, скрипт обрабатывает</span></span>
+        <span class="mode-badge">СТАРТ БЕЗ IT</span>
+      </button>
+      <button class="mode-tab" type="button" data-m="api" style="--mc:var(--teal);--mg:rgba(62,142,138,.08)">
+        <span class="mode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></span>
+        <span><b>Режим Б · по API</b><span>Скрипт сам забирает данные каждое утро</span></span>
+        <span class="mode-badge">БЕЗ РУЧНОЙ РАБОТЫ</span>
+      </button>
     </div>
     <div class="pipe rv">
-      <div class="pipe-track" id="pipeTrack">
-        <div class="pipe-runner" id="pipeRunner"></div>
-        <div class="pstep" style="--sc:var(--slate);--sg:rgba(91,127,166,.3)">
-          <div class="pnum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></div>
-          <h5>Выгрузка</h5><p>Менеджер выгружает отчёт из кабинета Ozon / WB или 1С — как делал раньше.</p><span class="pwho">ваш менеджер</span>
-        </div>
-        <div class="pstep" style="--sc:var(--teal);--sg:rgba(62,142,138,.3)">
-          <div class="pnum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
-          <h5>Передача</h5><p>Файл уходит в рабочий чат или на выделенный адрес. Формат не меняется.</p><span class="pwho">5 секунд</span>
-        </div>
-        <div class="pstep" style="--sc:var(--brass);--sg:rgba(201,162,39,.3)">
-          <div class="pnum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></div>
-          <h5>Обработка</h5><p>Скрипт чистит данные, сверяет справочники, считает метрики и вердикты.</p><span class="pwho">автоматически</span>
-        </div>
-        <div class="pstep" style="--sc:var(--sand);--sg:rgba(194,168,120,.3)">
-          <div class="pnum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></div>
-          <h5>Публикация</h5><p>Отчёт на сайте обновлён. Ссылка та же, пароль тот же, история сохранена.</p><span class="pwho">2–4 минуты</span>
-        </div>
-        <div class="pstep" style="--sc:var(--sage);--sg:rgba(111,158,107,.3)">
-          <div class="pnum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
-          <h5>Решение</h5><p>Директор открывает ссылку и видит выводы. Менеджер — детали и Excel.</p><span class="pwho">30 секунд</span>
-        </div>
-      </div>
+      <div class="pipe-track" id="pipeTrack"><div class="pipe-runner" id="pipeRunner"></div></div>
       <div class="pipe-run">
-        <div class="pipe-status">Полный цикл: <b id="pipeTime">от выгрузки до экрана — 4 минуты</b></div>
+        <div class="pipe-status">Полный цикл: <b id="pipeTime">—</b></div>
         <button class="btn bg sm" id="pipePlay" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9V3z"/></svg>Проиграть цикл</button>
       </div>
-      <div class="code"><span class="c">:: update-report.bat — запуск обработки и публикации</span>
-<span class="k">python</span> build_report.py --input <span class="s">"./inbox/ozon_28d.xlsx"</span> --client <span class="s">"brand"</span>
-<span class="k">python</span> encrypt.py --in report.html --out site/clients/report.html
-<span class="k">git</span> add . && <span class="k">git</span> commit -m <span class="s">"data refresh"</span> && <span class="k">git</span> push
-<span class="c">:: готово — ссылка обновлена, пароль не изменился</span></div>
-      <p class="note"><b>Что не требуется от вас:</b> менять формат выгрузок, ставить программы, давать доступ к 1С, выделять сервер, нанимать разработчика. Конвейер работает на моей стороне. <b>Ежедневное автообновление по API</b> подключается отдельно: скрипт сам забирает данные за вчерашний день и публикует к утру.</p>
+      <div class="code" id="pipeCode"></div>
+      <div class="mode-facts" id="modeFacts"></div>
+      <p class="note" id="pipeNote"></p>
     </div>
   </div>
 </section>
@@ -938,10 +931,10 @@ footer{border-top:1px solid var(--line);padding:24px 0}
     <div class="head rv">
       <div class="snum">05 · Экономическое обоснование</div>
       <h2>Три способа закрыть аналитику. Считаем деньги, а не функции</h2>
-      <p class="lead">Штатный аналитик, внешний BI-сервис и подписка на отчётность решают одну задачу. Разница — в стоимости владения, скорости запуска и в том, что остаётся у вас при расторжении.</p>
+      <p class="lead">Штатный аналитик, внешний BI-сервис и свой сайт с аналитикой решают одну задачу. Разница — в стоимости владения, скорости запуска и в том, что остаётся у вас при расторжении.</p>
     </div>
     <div class="econ">
-      <div class="ec rv" style="--ec:var(--brick)">
+      <div class="ec rv" style="--ec:var(--brick);--tc:var(--brick)">
         <div class="ec-n">Аналитик в штат</div>
         <div class="ec-p">≈ 200 000 ₽</div>
         <div class="ec-u">в месяц с налогами и накладными</div>
@@ -952,24 +945,26 @@ footer{border-top:1px solid var(--line);padding:24px 0}
           <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Специфику маркетплейсов придётся осваивать с нуля</span></li>
           <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Полное погружение в один бизнес</span></li>
         </ul>
+        <div class="ec-total">Первый год<b>≈ 2 400 000 ₽</b></div>
       </div>
-      <div class="ec rv" style="--ec:var(--plum)">
+      <div class="ec rv" style="--ec:var(--plum);--tc:var(--brick)">
         <div class="ec-n">BI-сервис на рынке</div>
-        <div class="ec-p">38–63 000 ₽</div>
-        <div class="ec-u">в месяц + внедрение от 250 000 ₽</div>
+        <div class="ec-p">от 100 000 ₽</div>
+        <div class="ec-u">в месяц · внедрение <b>от 500 000 ₽</b> разово</div>
         <ul>
           <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Команда, инфраструктура, автообновление по API</span></li>
           <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Сверка данных с кабинетами, поддержка</span></li>
-          <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Порог входа: выгодно от <b>30–50 млн оборота</b></span></li>
+          <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Порог входа: выгодно от <b>50–100 млн оборота</b></span></li>
           <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Power BI: лицензии вендора, ушедшего из РФ</span></li>
           <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span>При расторжении доступ к отчётам закрывается</span></li>
         </ul>
+        <div class="ec-total">Первый год<b>от 1 700 000 ₽</b></div>
       </div>
-      <div class="ec best rv" style="--ec:var(--brass)">
+      <div class="ec best rv" style="--ec:var(--brass);--tc:var(--sage)">
         <span class="ec-badge">МОЁ ПРЕДЛОЖЕНИЕ</span>
-        <div class="ec-n">Отчётность по подписке</div>
+        <div class="ec-n">Свой сайт с аналитикой</div>
         <div class="ec-p">25–70 000 ₽</div>
-        <div class="ec-u">в месяц + сборка от 60 000 ₽ разово</div>
+        <div class="ec-u">в месяц · сборка от 60 000 ₽ разово</div>
         <ul>
           <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>0 ₽ за лицензии</b>: HTML вместо Power BI, никаких вендоров</span></li>
           <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Запуск <b>5–10 дней</b>, первый экран — бесплатно</span></li>
@@ -977,14 +972,15 @@ footer{border-top:1px solid var(--line);padding:24px 0}
           <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Код и файлы передаются вам</b> при расторжении</span></li>
           <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Работает с телефона без приложения и лицензии</span></li>
         </ul>
+        <div class="ec-total">Первый год · тариф «Данные»<b>от 360 000 ₽</b></div>
       </div>
     </div>
     <div class="save-bar rv">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-      <div class="save-txt">Разница со штатным аналитиком при тарифе «Аналитика»:<br><b>экономия на фонде оплаты труда</b> без потери функции</div>
-      <div class="save-num" id="saveNum">155 000 ₽/мес</div>
+      <div class="save-txt">Экономия при базовом тарифе <b id="saveTier">«Аналитика»</b> против штатного аналитика:<br>функция закрыта, фонд оплаты труда не растёт</div>
+      <div class="save-num" id="saveNum">155 000 ₽<small>в месяц</small></div>
     </div>
-    <p class="note">Расчёт экономии: 200 000 ₽ (штатный аналитик с налогами) − 45 000 ₽ (тариф «Аналитика»). Не учитывает стоимость поиска и адаптации — они добавляют ещё 1–2 месяца без результата. Цифры по рынку — ориентировочные, из открытых вакансий и публичных прайсов сервисов аналитики.</p>
+    <p class="note">Расчёт: 200 000 ₽ (штатный аналитик с налогами) − базовая цена выбранного тарифа. Против BI-сервиса разница считается от 100 000 ₽/мес плюс 500 000 ₽ внедрения. Стоимость поиска и адаптации штатного сотрудника не учтена — она добавляет ещё 1–2 месяца без результата. Цены по рынку — ориентировочные, из открытых вакансий и публичных прайсов сервисов аналитики.</p>
   </div>
 </section>
 
@@ -994,20 +990,20 @@ footer{border-top:1px solid var(--line);padding:24px 0}
     <div class="head rv">
       <div class="snum">06 · Тарифы подписки</div>
       <h2>Три уровня: данные, аналитика, направление</h2>
-      <p class="lead">Разовая сборка системы плюс ежемесячное сопровождение. Сборка оплачивается один раз, дальше — только подписка. Годовая оплата даёт скидку 15%. Расчёт под ваши параметры — в калькуляторе ниже.</p>
+      <p class="lead">Разовая сборка сайта плюс ежемесячное сопровождение. Сборка оплачивается один раз, дальше — только подписка. Годовая оплата даёт скидку 15%. Расчёт под ваши параметры — в калькуляторе ниже.</p>
     </div>
     <div class="tariffs">
       <div class="tar rv" style="--tc:var(--slate)">
         <div class="tar-n">Данные</div>
         <div class="tar-for">Для компаний, где расчёт уже делает свой специалист, а не хватает только подачи</div>
         <div class="tar-p"><span class="tar-v">25 000</span><span class="tar-u">₽ / месяц</span></div>
-        <div class="tar-setup">Сборка системы: от 60 000 ₽ разово</div>
+        <div class="tar-setup">Сборка сайта: от 60 000 ₽ разово</div>
         <ul class="tar-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>1 дашборд</b> на ваших данных</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Обновление <b>раз в неделю</b></span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Автообновление скриптом</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Доступ по паролю, SSL</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Страница «Сигналы» по вашим правилам</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Список потерь в рублях по вашим правилам</span></li>
           <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Разбор с выводами</span></li>
           <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Ценовые рекомендации</span></li>
         </ul>
@@ -1018,7 +1014,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         <div class="tar-n">Аналитика</div>
         <div class="tar-for">Для собственника, который хочет видеть не цифры, а список действий</div>
         <div class="tar-p"><span class="tar-v">45 000</span><span class="tar-u">₽ / месяц</span></div>
-        <div class="tar-setup">Сборка системы: от 110 000 ₽ разово</div>
+        <div class="tar-setup">Сборка сайта: от 110 000 ₽ разово</div>
         <ul class="tar-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>3 связанных дашборда</b>: воронка, юнит-экономика, конкуренты</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Обновление <b>раз в неделю</b> + срочное по запросу</span></li>
@@ -1034,10 +1030,10 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         <div class="tar-n">Направление</div>
         <div class="tar-for">Для компаний без аналитика в штате: закрываю функцию целиком</div>
         <div class="tar-p"><span class="tar-v">70 000</span><span class="tar-u">₽ / месяц</span></div>
-        <div class="tar-setup">Сборка системы: от 180 000 ₽ разово</div>
+        <div class="tar-setup">Сборка сайта: от 180 000 ₽ разово</div>
         <ul class="tar-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Все дашборды</b> + сезонность + оптовый канал из 1С</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Обновление <b>ежедневно</b> по API</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Обновление <b>ежедневно по API</b></span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Еженедельный цикл</b>: приоритеты, задачи, контроль</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Регламенты: коридоры ДРР, стоп по стоку</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Календарь запусков и закупок под сезон</span></li>
@@ -1051,11 +1047,11 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       <div class="pilot-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6M12 2v6l5 9a3 3 0 0 1-2.6 4.5H9.6A3 3 0 0 1 7 17l5-9V2"/><path d="M7.5 14h9"/></svg></div>
       <div>
         <h4>Пилотный месяц · вход без большого чека</h4>
-        <p>Подключаю до 2 кабинетов, собираю один рабочий контур, провожу обучение и отдаю первый разбор точек роста. По итогам месяца вы решаете, нужна ли система целиком. Стоимость пилота засчитывается в сборку при переходе на подписку.</p>
+        <p>Подключаю до 2 кабинетов, собираю один рабочий контур, провожу обучение и отдаю первый список потерь в рублях. По итогам месяца вы решаете, нужен ли сайт целиком. Стоимость пилота засчитывается в сборку при переходе на подписку.</p>
       </div>
       <div class="pilot-p"><div class="pilot-v">35 000 ₽</div><div class="pilot-u">разово · 10 рабочих дней</div></div>
     </div>
-    <p class="note">Минимальный срок подписки — 3 месяца: за первый месяц система собирается и обкатывается, эффект виден со второго. Оплата помесячно, предоплата за месяц вперёд. Расторжение — уведомление за 30 дней, все файлы, код и доступы передаются вам.</p>
+    <p class="note">Минимальный срок подписки — 3 месяца: за первый месяц сайт собирается и обкатывается, эффект виден со второго. Оплата помесячно, предоплата за месяц вперёд. Расторжение — уведомление за 30 дней, все файлы, код и доступы передаются вам.</p>
   </div>
 </section>
 
@@ -1065,7 +1061,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
     <div class="head rv">
       <div class="snum">07 · Калькулятор подписки</div>
       <h2>Соберите конфигурацию под свой бизнес</h2>
-      <p class="lead">Двигайте параметры — стоимость сборки, месячная подписка и состав работ пересчитываются сразу. Готовую конфигурацию можно скопировать или скачать как коммерческое предложение.</p>
+      <p class="lead">Базовая цена тарифа — за типовой контур. Ползунки добавляют масштаб и опции сверх него: видно, из чего складывается каждая строка. Готовую конфигурацию можно скопировать или скачать как коммерческое предложение.</p>
     </div>
     <div class="calc">
       <div class="panel cleft rv">
@@ -1077,7 +1073,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
           <div class="gt">Масштаб</div>
           <div class="ctl"><div class="ch"><label for="cSku">Количество SKU</label><input class="cn" id="cSkuN" type="number" inputmode="numeric"></div><input type="range" id="cSku" min="50" max="15000" step="50"></div>
           <div class="ctl"><div class="ch"><label>Площадки</label></div><div class="cseg" id="cPlat"><button type="button" data-v="1" class="on">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div><p class="note" style="margin-top:7px" id="cPlatName">Ozon</p></div>
-          <div class="ctl"><div class="ch"><label for="cDash">Дашбордов в системе</label><input class="cn" id="cDashN" type="number" inputmode="numeric"></div><input type="range" id="cDash" min="1" max="6" step="1"></div>
+          <div class="ctl"><div class="ch"><label for="cDash">Дашбордов на сайте</label><input class="cn" id="cDashN" type="number" inputmode="numeric"></div><input type="range" id="cDash" min="1" max="6" step="1"></div>
         </div>
         <div class="grp">
           <div class="gt">Ритм работы</div>
@@ -1087,11 +1083,11 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         </div>
         <div class="grp">
           <div class="gt">Дополнительно</div>
-          <div class="swrow"><span class="lb">Автообновление по API<small>скрипт забирает данные сам, без выгрузок</small></span><span class="sw"><input type="checkbox" id="cAuto" checked><span class="sl"></span></span></div>
+          <div class="swrow"><span class="lb">Автообновление по API<small>режим Б: скрипт забирает данные сам</small></span><span class="sw"><input type="checkbox" id="cAuto"><span class="sl"></span></span></div>
           <div class="swrow"><span class="lb">Excel-модели для менеджеров<small>живые файлы с формулами рядом с дашбордом</small></span><span class="sw"><input type="checkbox" id="cXls" checked><span class="sl"></span></span></div>
           <div class="swrow"><span class="lb">Регламенты и обучение<small>коридоры ДРР, стоп по стоку, инструкции</small></span><span class="sw"><input type="checkbox" id="cReg"><span class="sl"></span></span></div>
           <div class="swrow"><span class="lb">ИИ-проверка карточек<small>фото, габариты, категории, названия</small></span><span class="sw"><input type="checkbox" id="cAi"><span class="sl"></span></span></div>
-          <div class="swrow"><span class="lb">Свой домен клиента<small>отчёт на адресе вашей компании</small></span><span class="sw"><input type="checkbox" id="cDom"><span class="sl"></span></span></div>
+          <div class="swrow"><span class="lb">Свой домен клиента<small>сайт на адресе вашей компании</small></span><span class="sw"><input type="checkbox" id="cDom"><span class="sl"></span></span></div>
           <div class="swrow"><span class="lb">Годовая оплата<small>скидка 15% на подписку</small></span><span class="sw"><input type="checkbox" id="cYear"><span class="sl"></span></span></div>
         </div>
         <div class="cacts">
@@ -1101,7 +1097,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       </div>
       <div class="panel rv">
         <div class="res-top">
-          <div class="rc" style="--rc:var(--sand)"><div class="rcl">Сборка системы · разово</div><div class="rcv" id="rSetup">—</div><div class="rcs" id="rSetupSub">—</div></div>
+          <div class="rc" style="--rc:var(--sand)"><div class="rcl">Сборка сайта · разово</div><div class="rcv" id="rSetup">—</div><div class="rcs" id="rSetupSub">—</div></div>
           <div class="rc" style="--rc:var(--brass)"><div class="rcl">Подписка · в месяц</div><div class="rcv" id="rMonth">—</div><div class="rcs" id="rMonthSub">—</div></div>
           <div class="rc" style="--rc:var(--sage)"><div class="rcl">Первый год · итого</div><div class="rcv" id="rYear">—</div><div class="rcs" id="rYearSub">—</div></div>
         </div>
@@ -1127,18 +1123,21 @@ footer{border-top:1px solid var(--line);padding:24px 0}
     <div class="head rv">
       <div class="snum">08 · Честное сравнение</div>
       <h2>Чем доставлять отчёт руководителю</h2>
-      <p class="lead">BI-платформы мощнее в крупном корпоративном контуре с IT-отделом и десятками источников. Эта система выигрывает там, где важны скорость запуска, нулевая стоимость владения и работа без инфраструктуры.</p>
+      <p class="lead">BI-платформы мощнее в крупном корпоративном контуре с IT-отделом и десятками источников. Свой сайт с аналитикой выигрывает там, где важны скорость запуска, нулевая стоимость владения и работа без инфраструктуры.</p>
     </div>
     <div class="cmp-wrap rv">
       <div class="cmp-scroll">
         <table class="cmp">
-          <tr><th>Возможность</th><th>Excel в почте</th><th>Google Sheets</th><th class="own">Отчёт-сайт по подписке</th><th>BI-платформа</th></tr>
+          <tr><th>Возможность</th><th>Excel в почте</th><th>Google Sheets</th><th class="own">Свой сайт с аналитикой</th><th>BI-платформа</th></tr>
           <tr><td>Открывается по ссылке без установки</td><td class="n">—</td><td class="y">✓</td><td class="own y">✓</td><td class="y">✓</td></tr>
           <tr><td>Читается с телефона за 30 секунд</td><td class="n">—</td><td class="n">—</td><td class="own y">✓</td><td class="p">частично</td></tr>
           <tr><td>Готовые выводы, а не только цифры</td><td class="n">—</td><td class="n">—</td><td class="own y">✓</td><td class="p">нужна настройка</td></tr>
-          <tr><td>Страница «Сигналы» по убыванию суммы</td><td class="n">—</td><td class="n">—</td><td class="own y">✓</td><td class="p">нужна настройка</td></tr>
+          <tr><td>Список потерь в рублях по убыванию</td><td class="n">—</td><td class="n">—</td><td class="own y">✓</td><td class="p">нужна настройка</td></tr>
           <tr><td>Фильтры и сценарии «что если»</td><td class="p">частично</td><td class="p">частично</td><td class="own y">✓</td><td class="y">✓</td></tr>
-          <tr><td>Стоимость владения в месяц</td><td class="p">лицензия Office</td><td class="p">тариф Workspace</td><td class="own y">от 25 000 ₽</td><td class="p">лицензии + разработчик</td></tr>
+          <tr class="money"><td>Внедрение · разово</td><td class="p">0 ₽</td><td class="p">0 ₽</td><td class="own y">от 60 000 ₽</td><td class="exp">от 500 000 ₽</td></tr>
+          <tr class="money"><td>Обслуживание · в месяц</td><td class="p">лицензия Office</td><td class="p">тариф Workspace</td><td class="own y">от 25 000 ₽</td><td class="exp">от 100 000 ₽</td></tr>
+          <tr class="money"><td>Первый год владения</td><td class="p">лицензия Office</td><td class="p">тариф Workspace</td><td class="own y">от 360 000 ₽</td><td class="exp">от 1 700 000 ₽</td></tr>
+          <tr><td>Лицензии на пользователей</td><td class="p">есть</td><td class="p">есть</td><td class="own y">нет</td><td class="exp">есть, на каждого</td></tr>
           <tr><td>Зависимость от ушедшего из РФ вендора</td><td class="p">частично</td><td class="p">да</td><td class="own y">нет</td><td class="n">да</td></tr>
           <tr><td>Запуск без IT-отдела и серверов</td><td class="y">✓</td><td class="y">✓</td><td class="own y">✓</td><td class="n">—</td></tr>
           <tr><td>Срок до первого рабочего отчёта</td><td class="p">дни</td><td class="p">дни</td><td class="own y">5–10 дней</td><td class="n">месяцы</td></tr>
@@ -1146,6 +1145,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         </table>
       </div>
     </div>
+    <p class="note">Первый год владения: BI — 500 000 ₽ внедрение + 100 000 ₽ × 12 месяцев. Свой сайт — 60 000 ₽ сборка + 25 000 ₽ × 12 месяцев. Лицензии и работа IT-отдела в расчёт BI не включены: с ними разрыв больше.</p>
   </div>
 </section>
 
@@ -1177,7 +1177,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         <ul><li>Ваш домен и ваш хостинг</li><li>Код и документация передаются</li><li>Работа без внешнего доступа</li><li>NDA и договор с границами работ</li></ul>
       </div>
     </div>
-    <p class="note">Формулировка для разговора: вопрос не в том, где лежит сайт, а в том, что лежит в файле. В файле без пароля не лежит ничего. Хотите совсем без внешнего контура — уровень три, ваш сервер или файлы на руки.</p>
+    <p class="note">Формулировка для разговора: вопрос не в том, где лежит сайт, а в том, что лежит в файле. В файле без пароля не лежит ничего. Хотите совсем без внешнего контура — уровень три, ваш сервер или файлы на руки. API-ключи в режиме Б хранятся только в скрипте, не попадают в код страницы и отзываются вами в любой момент.</p>
   </div>
 </section>
 
@@ -1194,25 +1194,25 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         <div class="timeline" id="timeline">
           <div class="tl rv" style="--tc:var(--slate)"><div class="tl-dot"></div><div class="tl-day">День 1</div><h4>Образец выгрузки и разговор</h4><p>Смотрю вашу выгрузку из кабинета или 1С. Обсуждаем, какие решения вы принимаете по цифрам и где сейчас больно. Собираю первый экран бесплатно — вы видите свой ассортимент в этом формате до договора.</p><span class="tl-who">от вас: файл + 30 минут</span></div>
           <div class="tl rv" style="--tc:var(--teal)"><div class="tl-dot"></div><div class="tl-day">Дни 2–3</div><h4>Модель расчётов и справочники</h4><p>Свожу артикулы, комиссии, логистику, себестоимость. Фиксирую формулы и пороги: что считать убытком, где коридор ДРР, при каком покрытии останавливать рекламу.</p><span class="tl-who">от вас: себестоимость и тарифы</span></div>
-          <div class="tl rv" style="--tc:var(--brass)"><div class="tl-dot"></div><div class="tl-day">Дни 4–6</div><h4>Сборка отчётов и сверка</h4><p>Собираю дашборды и страницу «Сигналы». Сверяю итоги с вашим кабинетом рубль в рубль: выручка, заказы, удержания. Расхождения разбираем до публикации, а не после.</p><span class="tl-who">от вас: выгрузка для сверки</span></div>
+          <div class="tl rv" style="--tc:var(--brass)"><div class="tl-dot"></div><div class="tl-day">Дни 4–6</div><h4>Сборка сайта и сверка</h4><p>Собираю дашборды и список потерь в рублях. Сверяю итоги с вашим кабинетом рубль в рубль: выручка, заказы, удержания. Расхождения разбираем до публикации, а не после.</p><span class="tl-who">от вас: выгрузка для сверки</span></div>
           <div class="tl rv" style="--tc:var(--sand)"><div class="tl-dot"></div><div class="tl-day">Дни 7–8</div><h4>Пароль, доступы, обучение</h4><p>Шифрую отчёт, выдаю ссылку и пароль. Провожу созвон с командой: что где смотреть, как читать вердикты, как выгружать Excel для своих расчётов. Записываю инструкции.</p><span class="tl-who">от вас: 2 часа команды</span></div>
-          <div class="tl rv" style="--tc:var(--sage)"><div class="tl-dot"></div><div class="tl-day">Дни 9–10</div><h4>Первый разбор и регламент</h4><p>Отдаю первый список точек роста с суммами и приоритетами. Фиксируем ритм: кто присылает выгрузку, когда обновляем, кто отвечает за исполнение по каждому сигналу.</p><span class="tl-who">итог: система работает</span></div>
+          <div class="tl rv" style="--tc:var(--sage)"><div class="tl-dot"></div><div class="tl-day">Дни 9–10</div><h4>Первый разбор и регламент</h4><p>Отдаю первый список потерь с суммами и приоритетами. Фиксируем ритм: кто присылает выгрузку или подключает API, когда обновляем, кто отвечает за исполнение по каждой строке.</p><span class="tl-who">итог: сайт работает</span></div>
         </div>
       </div>
       <div>
         <div class="card rv" style="margin-bottom:16px">
-          <div class="ct" style="font:500 11px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--brass);margin-bottom:14px">Что нужно от вас</div>
+          <div style="font:500 11px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--brass);margin-bottom:14px">Что нужно от вас</div>
           <ul style="list-style:none">
             <li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px;color:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2.4" stroke-linecap="round" style="width:14px;height:14px;flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"/></svg><span>Обычная выгрузка из кабинета площадки — в том виде, в котором уже делается</span></li>
             <li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px;color:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2.4" stroke-linecap="round" style="width:14px;height:14px;flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"/></svg><span>Себестоимость по SKU или правило её расчёта</span></li>
             <li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px;color:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2.4" stroke-linecap="round" style="width:14px;height:14px;flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"/></svg><span>Фактические тарифы: комиссия, логистика, хранение</span></li>
             <li style="display:flex;gap:10px;padding:7px 0;font-size:13px;color:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2.4" stroke-linecap="round" style="width:14px;height:14px;flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"/></svg><span>2 часа команды на обучение и совместную настройку</span></li>
           </ul>
-          <p class="note"><b>Не требуется:</b> менять формат выгрузок, ставить программы, давать доступ к 1С, выделять сервер, нанимать разработчика.</p>
+          <p class="note"><b>Не требуется:</b> менять формат выгрузок, ставить программы, давать доступ к 1С, выделять сервер, нанимать разработчика. Для режима Б дополнительно нужен только API-ключ из кабинета площадки.</p>
         </div>
         <div class="card rv" style="border-left:3px solid var(--teal)">
           <h4 style="font:600 15px var(--serif);color:var(--teal);margin-bottom:8px">ИИ там, где он экономит часы</h4>
-          <p style="font-size:13px;color:var(--muted);line-height:1.65">Проверка карточек товаров нейросетью: названия, главное фото, марки, габариты, соответствие категории. Ручной аудит тысячи карточек занимает недели — автоматический проход находит несоответствия за часы, а человек разбирает только flagged-позиции.</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65">Проверка карточек товаров нейросетью: названия, главное фото, марки, габариты, соответствие категории. Ручной аудит тысячи карточек занимает недели — автоматический проход находит несоответствия за часы, а человек разбирает только помеченные позиции.</p>
           <p class="note">Инструмент внедрён и работает в реальном контуре на 12 000+ SKU. Входит в тариф «Направление» или подключается отдельной опцией в калькуляторе.</p>
         </div>
       </div>
@@ -1238,8 +1238,8 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         <p class="note">Внутри: таблица выводов по всем 434 SKU с переходом на карточку товара, калькулятор юнит-экономики с поправкой на выкуп, регламент рекламного бюджета и план работ 30/60/90.</p>
       </div>
       <div class="case-nums">
-        <div class="cnum" style="--cc:var(--slate)"><div class="cnl">База площадки</div><div class="cnv">1,15 млн</div><div class="cns">₽ упущено · колонка Ozon</div></div>
-        <div class="cnum" style="--cc:var(--brass)"><div class="cnl">Калибровка</div><div class="cnv">2,28 млн</div><div class="cns">₽ · поправка по 70 карточкам</div></div>
+        <div class="cnum" style="--cc:var(--slate)"><div class="cnl">База площадки · 28 дней</div><div class="cnv">1,15 млн</div><div class="cns">₽ упущено · колонка Ozon</div></div>
+        <div class="cnum" style="--cc:var(--brass)"><div class="cnl">Калибровка · 28 дней</div><div class="cnv">2,28 млн</div><div class="cns">₽ · поправка по 70 карточкам</div></div>
         <div class="cnum" style="--cc:var(--brick)"><div class="cnl">Верхняя граница</div><div class="cnv">2,94 млн</div><div class="cns">₽ · без понижающего коэффициента</div></div>
         <div class="cnum" style="--cc:var(--sage)"><div class="cnl">Эталон внутри</div><div class="cnv">2,9%</div><div class="cns">ДРР при 316 466 ₽ заказов</div></div>
       </div>
@@ -1259,20 +1259,20 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 <section id="cta">
   <div class="wrap">
     <div class="cta rv">
-      <h2>Начнём с одного отчёта на ваших данных</h2>
-      <p>Пришлите обычную выгрузку из кабинета — соберу первый экран бесплатно, чтобы вы увидели свой ассортимент в этом формате до всякого договора. Дальше решаете, нужна ли система целиком.</p>
+      <h2>Начнём с одного экрана на ваших данных</h2>
+      <p>Пришлите обычную выгрузку из кабинета — соберу первый экран бесплатно, чтобы вы увидели свой ассортимент в этом формате до всякого договора. Дальше решаете, нужен ли сайт целиком.</p>
       <div class="cta-acts">
         <a class="btn bp" href="https://t.me/eshumelkin" target="_blank" rel="noopener">Написать в Telegram
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
         <a class="btn bg" href="tel:+79289674145">+7 928 967-41-45</a>
-        <a class="btn bg" href="mailto:super_shume@mail.ru?subject=Система%20отчётности%20по%20подписке">Написать на почту</a>
+        <a class="btn bg" href="mailto:super_shume@mail.ru?subject=Сайт%20с%20аналитикой%20для%20бизнеса">Написать на почту</a>
       </div>
     </div>
     <div class="contacts">
       <a class="cc rv" href="mailto:super_shume@mail.ru"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg><span class="ccl">Почта</span><span class="ccv">super_shume@mail.ru</span></a>
       <a class="cc rv" href="https://t.me/eshumelkin" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span class="ccl">Telegram</span><span class="ccv">@eshumelkin</span></a>
       <a class="cc rv" href="https://max.ru/u/f9LHodD0cOIizzkNhjfJLysa5zk-ArDQZLKNidsNir-jQ0Nqka00VqnQEH0" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg><span class="ccl">MAX</span><span class="ccv">+7 928 967-41-45</span></a>
-      <a class="cc rv" href="index.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span class="ccl">Портфолио</span><span class="ccv">Все дашборды и модели</span></a>
+      <a class="cc rv" href="https://eshumelkin.ru" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span class="ccl">Портфолио</span><span class="ccv">eshumelkin.ru</span></a>
     </div>
   </div>
 </section>
@@ -1281,7 +1281,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Шумелкин Евгений Александрович · аналитик-экономист · самозанятый</span>
-    <span>shumelkin-audit.ru · <a href="index.html">портфолио</a> · <a href="Formaschool-Audit.html" target="_blank" rel="noopener">аудит бренда</a></span>
+    <span>shumelkin-audit.ru · <a href="https://eshumelkin.ru" target="_blank" rel="noopener">портфолио</a> · <a href="Formaschool-Audit.html" target="_blank" rel="noopener">аудит бренда</a></span>
   </div>
 </footer>
 
@@ -1297,22 +1297,150 @@ function id(s){return document.getElementById(s)}
 var nf=new Intl.NumberFormat('ru-RU');
 function fmt(n){return isFinite(n)?nf.format(Math.round(n)):'—'}
 function f1(n){return isFinite(n)?n.toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1}):'—'}
+function f2(n){return isFinite(n)?n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}
 function mln(n){return (n/1e6).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function money(n){return fmt(n)+' ₽'}
 var R=Math.round;
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var MON=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
 
 /* ---------- тикер ---------- */
 (function(){
   var items=[['ЗАПУСК','5–10 ДНЕЙ',''],['ЛИЦЕНЗИИ','0 ₽','g'],['ДЕМО-ОТЧЁТОВ','5','t'],
-    ['СИГНАЛОВ НА ОДНОМ ЭКРАНЕ','25',''],['УПУЩЕНО В КЕЙСЕ','2,28 МЛН ₽','r'],
-    ['SKU ПОД УПРАВЛЕНИЕМ','12 000+','t'],['ОБНОВЛЕНИЕ','ЕЖЕДНЕВНО',''],['ДАННЫЕ','ПОД ПАРОЛЕМ AES-256','g'],
-    ['ПОДПИСКА ОТ','25 000 ₽/МЕС',''],['ФИНАЛ = СПИСОК ДЕЙСТВИЙ','']];
+   ['ОБНОВЛЕНИЕ','ПО ВЫГРУЗКЕ ИЛИ ПО API',''],['SKU ПОД УПРАВЛЕНИЕМ','12 000+','t'],
+    ['BI-ВНЕДРЕНИЕ НА РЫНКЕ','ОТ 500 000 ₽','r'],['ПОДПИСКА ОТ','25 000 ₽/МЕС',''],
+    ['ДАННЫЕ','ПОД ПАРОЛЕМ AES-256','g'],['ФИНАЛ = СПИСОК ДЕЙСТВИЙ','']];
   var g='<div class="tkg">'+items.map(function(x){return '<span class="tk">'+x[0]+(x[1]?' <b class="'+(x[2]||'')+'">'+x[1]+'</b>':'')+'<span class="s">◆</span></span>'}).join('')+'</div>';
   id('tick').innerHTML=g+g;
 })();
 
-/* ---------- ДЕМО ---------- */
+/* ---------- диаграмма роста ---------- */
+var GMODES={
+ profit:{
+  unit:'млн ₽',sub:'млн ₽ в месяц · 12 месяцев наблюдения',
+  big:'+34%',lab:'к прибыли через 6 месяцев после запуска системы',
+  base:[1.62,1.60,1.58,1.56,1.55,1.54,1.53,1.52,1.52,1.51,1.50,1.50],
+  act:[1.62,1.60,1.58,1.56,1.55,1.62,1.71,1.79,1.86,1.93,1.98,2.01],
+  dec:2,gap:'+0,51 млн',
+  foot:[['Прибыль до','1,55 млн','var(--steel)'],['Прибыль через 6 мес','2,01 млн','var(--sage)'],['Окупаемость','1,4 мес','var(--brass-soft)']]
+ },
+ margin:{
+  unit:'%',sub:'% маржи от выкупленной выручки · 12 месяцев',
+  big:'+3,6 п.п.',lab:'прирост маржи среза за полгода работы с системой',
+  base:[12.8,12.6,12.5,12.3,12.2,12.0,11.8,11.6,11.5,11.4,11.3,11.2],
+  act:[12.8,12.6,12.5,12.3,12.2,12.9,13.6,14.3,15.0,15.6,16.1,16.4],
+  dec:1,gap:'+5,2 п.п.',
+  foot:[['Маржа до','12,2%','var(--steel)'],['Маржа через 6 мес','16,4%','var(--sage)'],['Убыточных SKU','−61%','var(--brass-soft)']]
+ },
+ loss:{
+  unit:'млн ₽',sub:'млн ₽ потерь в месяц · 12 месяцев наблюдения',
+  big:'−65%',lab:'снижение ежемесячных потерь после запуска системы',
+  base:[1.90,1.95,2.00,2.05,2.10,2.15,2.20,2.25,2.30,2.34,2.37,2.40],
+  act:[1.90,1.95,2.00,2.05,2.10,1.86,1.62,1.40,1.22,1.05,0.94,0.85],
+  dec:2,gap:'−1,55 млн',
+  foot:[['Потери до','2,10 млн','var(--brick)'],['Потери через 6 мес','0,85 млн','var(--sage)'],['Закрыто утечек','61%','var(--brass-soft)']]
+ }
+};
+var gMode='profit',gcBuilt=false;
+
+function renderGrowth(){
+  var m=GMODES[gMode];
+  id('gcVal').textContent=m.big;
+  id('gcLab').textContent=m.lab;
+  id('gcSub').textContent=m.sub;
+  id('gcFoot').innerHTML=m.foot.map(function(f){
+    return '<div class="gc-f"><div class="gc-fl">'+f[0]+'</div><div class="gc-fv" style="--fc:'+f[2]+'">'+f[1]+'</div></div>';
+  }).join('');
+
+  var W=460,H=250,L=42,Rp=14,T=18,B=36;
+  var all=m.base.concat(m.act);
+  var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all);
+  var pad=(hi-lo)*0.18||1;lo=Math.max(0,lo-pad);hi=hi+pad;
+  var px=function(i){return L+(W-L-Rp)*i/11};
+  var py=function(v){return T+(H-T-B)*(1-(v-lo)/(hi-lo))};
+  var g='';
+  var uid='g'+gMode;
+
+  g+='<defs><linearGradient id="'+uid+'" x1="0" y1="0" x2="0" y2="1">'+
+     '<stop offset="0%" stop-color="#C9A227" stop-opacity=".34"/>'+
+     '<stop offset="100%" stop-color="#C9A227" stop-opacity="0"/></linearGradient></defs>';
+
+  for(var k=0;k<=4;k++){
+    var v=lo+(hi-lo)*k/4,y=py(v);
+    g+='<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+(W-Rp)+'" y2="'+y.toFixed(1)+'" stroke="#272D37" stroke-width="1"/>';
+    g+='<text x="'+(L-7)+'" y="'+(y+3).toFixed(1)+'" text-anchor="end" fill="#7B7973" font-size="8.5" font-family="IBM Plex Mono, monospace">'+(m.dec?f1(v):f1(v))+'</text>';
+  }
+  MON.forEach(function(mn,i){
+    g+='<text x="'+px(i).toFixed(1)+'" y="'+(H-B+16)+'" text-anchor="middle" fill="'+(i===5?'#D9BC5E':'#7B7973')+'" font-size="8" font-family="IBM Plex Mono, monospace">'+mn+'</text>';
+  });
+
+  var areaPts=m.act.map(function(v,i){return px(i).toFixed(1)+','+py(v).toFixed(1)}).join(' ');
+  g+='<polygon class="gc-area" points="'+px(0).toFixed(1)+','+py(lo).toFixed(1)+' '+areaPts+' '+px(11).toFixed(1)+','+py(lo).toFixed(1)+'" fill="url(#'+uid+')"/>';
+
+  var basePath=m.base.map(function(v,i){return (i?'L':'M')+px(i).toFixed(1)+' '+py(v).toFixed(1)}).join(' ');
+  g+='<path class="gc-line gc-base" d="'+basePath+'"/>';
+
+  var actPath=m.act.map(function(v,i){return (i?'L':'M')+px(i).toFixed(1)+' '+py(v).toFixed(1)}).join(' ');
+  g+='<path class="gc-line gc-actual" id="gcPath" d="'+actPath+'"/>';
+
+  var lx=px(5);
+  g+='<line x1="'+lx.toFixed(1)+'" y1="'+T+'" x2="'+lx.toFixed(1)+'" y2="'+(H-B)+'" stroke="#C9A227" stroke-width="1" stroke-dasharray="4 4" opacity=".55"/>';
+  g+='<rect x="'+(lx-30).toFixed(1)+'" y="'+(T-13)+'" width="60" height="15" rx="4" fill="#1C2129" stroke="#C9A227" stroke-opacity=".45"/>';
+  g+='<text x="'+lx.toFixed(1)+'" y="'+(T-2.5)+'" text-anchor="middle" fill="#D9BC5E" font-size="8" font-family="IBM Plex Mono, monospace">ЗАПУСК</text>';
+
+  var yA=py(m.act[11]),yB=py(m.base[11]),xE=px(11);
+  g+='<line x1="'+xE.toFixed(1)+'" y1="'+yA.toFixed(1)+'" x2="'+xE.toFixed(1)+'" y2="'+yB.toFixed(1)+'" stroke="#6F9E6B" stroke-width="2.5" opacity=".85"/>';
+  g+='<line x1="'+(xE-5).toFixed(1)+'" y1="'+yA.toFixed(1)+'" x2="'+(xE+5).toFixed(1)+'" y2="'+yA.toFixed(1)+'" stroke="#6F9E6B" stroke-width="2"/>';
+  g+='<line x1="'+(xE-5).toFixed(1)+'" y1="'+yB.toFixed(1)+'" x2="'+(xE+5).toFixed(1)+'" y2="'+yB.toFixed(1)+'" stroke="#6F9E6B" stroke-width="2"/>';
+  g+='<text x="'+(xE-10).toFixed(1)+'" y="'+((yA+yB)/2+3).toFixed(1)+'" text-anchor="end" fill="#6F9E6B" font-size="9.5" font-weight="600" font-family="IBM Plex Mono, monospace">'+m.gap+'</text>';
+
+  m.act.forEach(function(v,i){
+    var cx=px(i),cy=py(v);
+    if(i===11)g+='<circle class="gc-pulse" cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="5" fill="none" stroke="#C9A227" stroke-width="1.5"/>';
+    g+='<circle class="gc-dot" cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(i===11?4.5:3)+'" fill="'+(i>=5?'#C9A227':'#6E7681')+'" stroke="#0E1116" stroke-width="1.5" style="animation-delay:'+(i*55+250)+'ms"/>';
+    g+='<circle class="gc-hit" cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="13" data-i="'+i+'"/>';
+  });
+
+  var chart=id('gcChart');
+  var tip=id('gcTip');
+  chart.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Динамика показателя до и после запуска системы">'+g+'</svg>';
+  chart.appendChild(tip);
+
+  var path=id('gcPath');
+  if(path&&!reduced){
+    try{
+      var len=path.getTotalLength();
+      path.style.strokeDasharray=len;
+      path.style.strokeDashoffset=len;
+      path.getBoundingClientRect();
+      path.style.transition='stroke-dashoffset 1.5s cubic-bezier(.25,.8,.3,1)';
+      requestAnimationFrame(function(){path.style.strokeDashoffset='0'});
+    }catch(e){}
+  }
+
+  $$('#gcChart .gc-hit').forEach(function(hit){
+    function show(ev){
+      var i=+hit.getAttribute('data-i');
+      var a=m.act[i],b=m.base[i],d=a-b;
+      var sign=d>=0?'+':'−';
+      tip.innerHTML='<b>'+MON[i]+'</b><br>с системой: <b>'+f2(a)+' '+m.unit+'</b><br><span class="r">без изменений: '+f2(b)+' '+m.unit+'</span><br><span style="color:'+(gMode==='loss'?(d<=0?'#6F9E6B':'#B4544C'):(d>=0?'#6F9E6B':'#B4544C'))+'">'+sign+f2(Math.abs(d))+' '+m.unit+'</span>';
+      tip.classList.add('show');
+      var box=chart.getBoundingClientRect();
+      var cx=parseFloat(hit.getAttribute('cx'))/W*box.width;
+      var cy=parseFloat(hit.getAttribute('cy'))/H*box.height;
+      var tw=tip.offsetWidth||150,th=tip.offsetHeight||60;
+      var x=cx+14;if(x+tw>box.width)x=cx-tw-14;
+      var y=cy-th-10;if(y<0)y=cy+16;
+      tip.style.left=Math.max(0,x)+'px';tip.style.top=y+'px';
+    }
+    hit.addEventListener('mouseenter',show);
+    hit.addEventListener('mousemove',show);
+    hit.addEventListener('mouseleave',function(){tip.classList.remove('show')});
+  });
+  gcBuilt=true;
+}
+
+/* ---------- демо ---------- */
 var DEMOS=[
  {k:'funnel',n:'Воронка продаж',f:'Воронка.html',c:'var(--slate)',g:'rgba(91,127,166,.12)',
   d:'Показы → визиты карточек → корзина → заказы по каждому SKU. Система выделяет живой спрос с просадкой выкупа и оценивает упущенную выручку.',
@@ -1332,11 +1460,20 @@ var DEMOS=[
   icon:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'},
  {k:'audit',n:'Аудит бренда Formaschool',f:'Formaschool-Audit.html',c:'var(--brass)',g:'rgba(201,162,39,.12)',real:true,
   d:'Разбор реального ассортимента по открытой выгрузке Ozon: 434 карточки, упущенная выручка в трёх оценках, переход на карточку товара.',
-  chips:[['434','карточки'],['2,28 млн','₽ упущено'],['24','модели']],
+  chips:[['434','карточки'],['2,28 млн','₽ за 28 дней'],['24','модели']],
   icon:'<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>'}
 ];
 var demoState={active:0,device:'phone'};
 
+function renderStats(){
+  var s=[{v:5,l:'работающих демо-отчётов',c:'var(--brass-soft)'},
+    {v:1000,l:'SKU в самом крупном срезе',c:'var(--plum)'},
+    {v:12000,suf:'+',l:'SKU под управлением в реальном контуре',c:'var(--teal)'},
+    {v:30,l:'секунд до вывода на экране директора',c:'var(--sage)'}];
+  id('demoStats').innerHTML=s.map(function(x){
+    return '<div class="dst" style="--dc:'+x.c+'"><div class="dstv num">'+fmt(x.v)+(x.suf||'')+'</div><div class="dstl">'+x.l+'</div></div>';
+  }).join('');
+}
 function renderDemoList(){
   id('demoList').innerHTML=DEMOS.map(function(d,i){
     return '<div class="dcard'+(i===demoState.active?' on':'')+'" style="--dc:'+d.c+';--dg:'+d.g+'" data-i="'+i+'">'+
@@ -1354,9 +1491,7 @@ function renderDemoList(){
     });
   });
 }
-
 function mockup(k){
-  var wide=demoState.device==='desk';
   if(k==='funnel'){
     var st=[['Показы','1 240 000',100,'#5B7FA6'],['Визиты карточек','84 300',6.8,'#3E8E8A'],['Корзина','9 600',11.4,'#C9A227'],['Заказы','3 100',32.3,'#6F9E6B']];
     return '<div class="mk-head"><span class="mk-t">Воронка · 900 SKU</span><span class="mk-b">ДЕМО</span></div>'+
@@ -1411,9 +1546,9 @@ function mockup(k){
     var cols=['#231A45','#3B2A6B','#5B3FA8','#8A6E9E','#C9A227','#6F9E6B'];
     var rows=['Антифриз','Радиатор','Амортизатор','Колодки','Колесный диск','Глушитель'];
     var h='<div class="mk-head"><span class="mk-t">Сезонность · 1000 SKU</span><span class="mk-b">ДЕМО</span></div>'+
-      '<div class="mk-kpis"><div class="mk-k"><div class="mk-kl">Сезонных</div><div class="mk-kv" style="--mc:var(--plum)">486</div></div>'+
-      '<div class="mk-k"><div class="mk-kl">В пике</div><div class="mk-kv" style="--mc:var(--sage)">112</div></div>'+
-      '<div class="mk-k"><div class="mk-kl">В яме</div><div class="mk-kv" style="--mc:var(--brick)">203</div></div>'+
+      '<div class="mk-kpis"><div class="mk-k"><div class="mk-kl">Сезонных</div><div class="mk-kv" style="--mc:var(--plum)">818</div></div>'+
+      '<div class="mk-k"><div class="mk-kl">В пике</div><div class="mk-kv" style="--mc:var(--sage)">192</div></div>'+
+      '<div class="mk-k"><div class="mk-kl">В яме</div><div class="mk-kv" style="--mc:var(--brick)">71</div></div>'+
       '<div class="mk-k"><div class="mk-kl">История</div><div class="mk-kv">17 мес</div></div></div>'+
       '<div class="mk-sec">Тепловая карта · % от пика</div><div class="mk-hl"><span>Янв</span><span>Июн</span><span>Дек</span></div>';
     rows.forEach(function(r,ri){
@@ -1427,21 +1562,19 @@ function mockup(k){
     h+='<div class="mk-note">Пик ≠ время закупки. Окно заказа — пик минус 6 недель.</div>';
     return h;
   }
-  var sig=[['Заказы встали при остатке','1 360 тыс','var(--brick)'],['Товар заканчивается','290 тыс','var(--amber)'],['Всплеск штрафов','210 тыс','var(--amber)'],['Реклама при дефиците','180 тыс','var(--plum)'],['Охват вырос, заказы нет','140 тыс','var(--slate)']];
+  var sig=[['Заказы встали при остатке','1 050 тыс','var(--brick)'],['Товар заканчивается','240 тыс','var(--amber)'],['Всплеск штрафов','175 тыс','var(--amber)'],['Реклама при дефиците','150 тыс','var(--plum)'],['Охват вырос, заказы нет','120 тыс','var(--slate)']];
   return '<div class="mk-head"><span class="mk-t">Аудит Formaschool · 434 SKU</span><span class="mk-b">РЕАЛЬНЫЕ</span></div>'+
     '<div class="mk-kpis"><div class="mk-k"><div class="mk-kl">База Ozon</div><div class="mk-kv" style="--mc:var(--slate)">1,15М</div></div>'+
     '<div class="mk-k"><div class="mk-kl">Калибровка</div><div class="mk-kv" style="--mc:var(--brass)">2,28М</div></div>'+
     '<div class="mk-k"><div class="mk-kl">Потолок</div><div class="mk-kv" style="--mc:var(--brick)">2,94М</div></div>'+
     '<div class="mk-k"><div class="mk-kl">Без стока</div><div class="mk-kv" style="--mc:var(--brick)">70</div></div></div>'+
-    '<div class="mk-sec">Сигналы по сумме</div>'+
-    sig.map(function(s,i){return '<div class="mk-row"><div class="mk-rh"><span>'+s[0]+'</span><b style="color:'+s[2]+'">'+s[1]+'</b></div><div class="mk-tr"><div class="mk-fl" data-w="'+[100,21,15,13,10][i]+'" style="background:'+s[2]+'"></div></div></div>'}).join('')+
+    '<div class="mk-sec">Потери за 28 дней</div>'+
+    sig.map(function(s,i){return '<div class="mk-row"><div class="mk-rh"><span>'+s[0]+'</span><b style="color:'+s[2]+'">'+s[1]+'</b></div><div class="mk-tr"><div class="mk-fl" data-w="'+[100,23,17,14,11][i]+'" style="background:'+s[2]+'"></div></div></div>'}).join('')+
     '<div class="mk-note">Клик по артикулу открывает карточку товара на Ozon.</div>';
 }
-
 function renderPreview(){
   var d=DEMOS[demoState.active];
-  var dev=id('device');
-  dev.className='device '+(demoState.device==='phone'?'phone-mode':'desk-mode');
+  id('device').className='device '+(demoState.device==='phone'?'phone-mode':'desk-mode');
   id('devUrl').textContent='shumelkin-audit.ru/'+d.f;
   id('devBody').innerHTML=mockup(d.k);
   id('pvTitle').textContent=d.n;
@@ -1449,47 +1582,45 @@ function renderPreview(){
   id('pvCap').textContent=demoState.device==='phone'
     ? 'Так отчёт выглядит на смартфоне: один столбец, крупные цифры, вердикт на первом экране.'
     : 'Так отчёт выглядит на компьютере: несколько колонок, полная таблица, фильтры и детали рядом.';
-  var open=id('pvOpen');open.href=d.f;
-  requestAnimationFrame(function(){
-    setTimeout(function(){
-      $$('#devBody .mk-fl').forEach(function(el){el.style.width=Math.max(2,+el.getAttribute('data-w'))+'%'});
-    },60);
-  });
+  id('pvOpen').href=d.f;
+  requestAnimationFrame(function(){setTimeout(function(){
+    $$('#devBody .mk-fl').forEach(function(el){el.style.width=Math.max(2,+el.getAttribute('data-w'))+'%'});
+  },60)});
 }
 
-/* ---------- сигналы ---------- */
-var SIGNALS=[
- {t:'Заказы встали при остатке',s:'Товар на складе есть, заказы остановились',w:1360000,c:'var(--brick)',
+/* ---------- список потерь ---------- */
+var LOSSES=[
+ {t:'Заказы встали при остатке',s:'Товар на складе есть, заказы остановились',w:1050000,c:'var(--brick)',
   act:'Проверить блокировку карточки, цену относительно конкурента и видимость в выдаче. Остаток есть — значит проблема не в наличии.',
   rows:[['Ozon','Столовые приборы №528','120 тыс','1 360 шт'],['WB','Набор посуды №56','95 тыс','820 шт'],['ЯМ','Набор посуды №610','75 тыс','540 шт']]},
- {t:'Товар заканчивается',s:'Покрытие меньше 7 дней при живом спросе',w:290000,c:'var(--amber)',
+ {t:'Товар заканчивается',s:'Покрытие меньше 7 дней при живом спросе',w:240000,c:'var(--amber)',
   act:'Срочная поставка по ходовым позициям. Продвижение остановить до подтверждённого наличия — иначе бюджет уйдёт в пустую карточку.',
-  rows:[['Ozon','Столовые приборы №528','120 тыс','4 дня'],['WB','Набор посуды №56','95 тыс','6 дней'],['ЯМ','Набор посуды №610','75 тыс','9 дней']]},
- {t:'Всплеск штрафов и удержаний',s:'Расходы выросли относительно прошлой недели',w:210000,c:'var(--amber)',
+  rows:[['Ozon','Столовые приборы №528','102 тыс','4 дня'],['WB','Набор посуды №56','81 тыс','6 дней'],['ЯМ','Набор посуды №610','57 тыс','9 дней']]},
+ {t:'Всплеск штрафов и удержаний',s:'Расходы выросли относительно прошлой недели',w:175000,c:'var(--amber)',
   act:'Разобрать структуру удержаний: логистика, хранение, штрафы за маркировку и габариты. Часто это ошибка в замерах карточки, а не рост тарифа.',
-  rows:[['Ozon','Логистика по объёму','86 тыс','+34%'],['WB','Штрафы за габариты','72 тыс','+58%'],['Ozon','Хранение сверх нормы','52 тыс','+21%']]},
- {t:'Реклама при дефиците',s:'Продвижение идёт на товары без стока',w:180000,c:'var(--plum)',
+  rows:[['Ozon','Логистика по объёму','74 тыс','+34%'],['WB','Штрафы за габариты','61 тыс','+58%'],['Ozon','Хранение сверх нормы','40 тыс','+21%']]},
+ {t:'Реклама при дефиците',s:'Продвижение идёт на товары без стока',w:150000,c:'var(--plum)',
   act:'Автоматическое правило: покрытие меньше 7 дней — кампания выключается. Возврат только после подтверждённой поставки, не по обещанию срока.',
-  rows:[['WB','Набор посуды №56','68 тыс','0 шт'],['Ozon','Столовые приборы №528','62 тыс','2 шт'],['ЯМ','Набор посуды №610','50 тыс','1 шт']]},
- {t:'Охват вырос, а заказы — нет',s:'Показы растут, конверсия в заказ падает',w:140000,c:'var(--slate)',
+  rows:[['WB','Набор посуды №56','57 тыс','0 шт'],['Ozon','Столовые приборы №528','52 тыс','2 шт'],['ЯМ','Набор посуды №610','41 тыс','1 шт']]},
+ {t:'Охват вырос, а заказы — нет',s:'Показы растут, конверсия в заказ падает',w:120000,c:'var(--slate)',
   act:'Проблема в карточке или цене, а не в трафике. Проверить главное фото, цену относительно конкурента и отзывы. Снижение ставки только уменьшит охват.',
-  rows:[['Ozon','Генератор в сборе','58 тыс','CTR 2,1%'],['WB','Амортизатор передний','46 тыс','CTR 1,8%'],['Ozon','Радиатор охлаждения','36 тыс','CTR 2,4%']]},
- {t:'Затоварка свыше 360 дней',s:'Остаток не распродать и за год',w:96000,c:'var(--steel)',
+  rows:[['Ozon','Генератор в сборе','50 тыс','CTR 2,1%'],['WB','Амортизатор передний','39 тыс','CTR 1,8%'],['Ozon','Радиатор охлаждения','31 тыс','CTR 2,4%']]},
+ {t:'Затоварка свыше 360 дней',s:'Остаток не распродать и за год',w:80000,c:'var(--steel)',
   act:'Распродажа или вывод. Деньги заморожены в товаре, который оплачивает хранение. Освободить оборотные средства под ходовые позиции.',
-  rows:[['Ozon','Комплект сцепления','42 тыс','612 дней'],['WB','Рейка рулевая','31 тыс','480 дней'],['Ozon','Карбюратор','23 тыс','395 дней']]}
+  rows:[['Ozon','Комплект сцепления','35 тыс','612 дней'],['WB','Рейка рулевая','26 тыс','480 дней'],['Ozon','Карбюратор','19 тыс','395 дней']]}
 ];
 var sigPeriod='week';
-function renderSignals(){
+function renderLosses(){
   var mult=sigPeriod==='week'?1:4.3;
-  var total=SIGNALS.reduce(function(a,s){return a+s.w},0)*mult;
-  var extra=390000*mult;
+  var total=LOSSES.reduce(function(a,s){return a+s.w},0)*mult;
+  var extra=320000*mult;
   id('sigKpis').innerHTML=[
-    {l:'Упущенная выручка',v:mln(total)+' млн ₽',s:'за '+(sigPeriod==='week'?'неделю':'месяц')+' · оценка системы',c:'var(--brick)'},
+    {l:'Недополученная выручка',v:mln(total)+' млн ₽',s:'за '+(sigPeriod==='week'?'неделю':'месяц')+' · оценка системы',c:'var(--brick)'},
     {l:'Лишние расходы',v:fmt(extra)+' ₽',s:'реклама впустую и штрафы',c:'var(--amber)'},
-    {l:'Найдено сигналов',v:String(SIGNALS.length*4),s:'показаны топ-'+SIGNALS.length+' по сумме',c:'var(--brass)'}
+    {l:'Найдено проблем',v:'25',s:'показаны топ-'+LOSSES.length+' по сумме',c:'var(--brass)'}
   ].map(function(x){return '<div class="sigk" style="--sc:'+x.c+'"><div class="sigkl">'+x.l+'</div><div class="sigkv">'+x.v+'</div><div class="sigks">'+x.s+'</div></div>'}).join('');
-  var max=SIGNALS[0].w*mult;
-  id('sigList').innerHTML=SIGNALS.map(function(s,i){
+  var max=LOSSES[0].w*mult;
+  id('sigList').innerHTML=LOSSES.map(function(s,i){
     var val=s.w*mult;
     return '<div class="sig" style="--sc:'+s.c+'" data-s="'+i+'">'+
       '<button class="sig-main" type="button"><span class="sig-n">'+(i+1)+'</span>'+
@@ -1510,42 +1641,82 @@ function renderSignals(){
   animateBars('#sigList');
 }
 function animateBars(scope){
-  requestAnimationFrame(function(){
-    setTimeout(function(){
-      $$(scope+' [data-w]').forEach(function(el){el.style.width=Math.max(1.5,+el.getAttribute('data-w'))+'%'});
-    },80);
-  });
+  requestAnimationFrame(function(){setTimeout(function(){
+    $$(scope+' [data-w]').forEach(function(el){el.style.width=Math.max(1.5,+el.getAttribute('data-w'))+'%'});
+  },80)});
 }
 
-/* ---------- конвейер ---------- */
-var steps=$$('#pipeTrack .pstep'),pipeRunning=false;
-var pipeMsgs=['Менеджер выгружает отчёт из кабинета…','Файл ушёл в рабочий чат…','Скрипт чистит данные и считает вердикты…','Публикация: ссылка обновлена…','Директор открывает отчёт с телефона'];
-function pipeReset(){steps.forEach(function(s){s.classList.remove('hot')});id('pipeTime').textContent='от выгрузки до экрана — 4 минуты'}
+/* ---------- режимы обновления ---------- */
+var MODES={
+ manual:{
+  cycle:'от выгрузки до экрана — 4 минуты',
+  msgs:['Менеджер выгружает отчёт из кабинета…','Файл ушёл в рабочий чат…','Скрипт чистит данные и считает вердикты…','Публикация: сайт обновлён…','Директор открывает отчёт с телефона'],
+  steps:[
+   {t:'Выгрузка',d:'Менеджер выгружает отчёт из кабинета Ozon / WB или 1С — как делал раньше.',w:'ваш менеджер',c:'var(--slate)',g:'rgba(91,127,166,.3)',i:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>'},
+   {t:'Передача',d:'Файл уходит в рабочий чат или на выделенный адрес. Формат не меняется.',w:'5 секунд',c:'var(--teal)',g:'rgba(62,142,138,.3)',i:'<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>'},
+   {t:'Обработка',d:'Скрипт чистит данные, сверяет справочники, считает метрики и вердикты.',w:'автоматически',c:'var(--brass)',g:'rgba(201,162,39,.3)',i:'<path d="M4 17l6-6-6-6"/><path d="M12 19h8"/>'},
+   {t:'Публикация',d:'Сайт обновлён. Ссылка та же, пароль тот же, история сохранена.',w:'2–4 минуты',c:'var(--sand)',g:'rgba(194,168,120,.3)',i:'<path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>'},
+   {t:'Решение',d:'Директор открывает ссылку и видит выводы. Менеджер — детали и Excel.',w:'30 секунд',c:'var(--sage)',g:'rgba(111,158,107,.3)',i:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>'}],
+  code:'<span class="c">:: update-report.bat — обработка присланной выгрузки</span>\n<span class="k">python</span> build_report.py --input <span class="s">"./inbox/ozon_28d.xlsx"</span> --client <span class="s">"brand"</span>\n<span class="k">python</span> encrypt.py --in report.html --out site/clients/report.html\n<span class="k">git</span> add . && <span class="k">git</span> commit -m <span class="s">"data refresh"</span> && <span class="k">git</span> push\n<span class="c">:: готово — ссылка обновлена, пароль не изменился</span>',
+  facts:[{l:'Что нужно от вас',v:'Присылать выгрузку',s:'по регламенту: раз в неделю или чаще'},
+    {l:'Свежесть данных',v:'На дату выгрузки',s:'зависит от того, когда прислали файл'},
+    {l:'Требования к IT',v:'Никаких',s:'ни ключей, ни доступов, ни серверов'}],
+  note:'<b>Что не требуется от вас:</b> менять формат выгрузок, ставить программы, давать доступ к 1С, выделять сервер, нанимать разработчика. Конвейер работает на моей стороне. Режим подходит для старта: не нужны интеграции и согласования с безопасностью.'
+ },
+ api:{
+  cycle:'ночной запуск — сайт готов к 06:15',
+  msgs:['Планировщик запускает скрипт в 06:00…','Запрос к API площадки за вчерашний день…','Пагинация, сверка справочников, расчёт…','Публикация до начала рабочего дня…','Директор открывает свежие цифры утром'],
+  steps:[
+   {t:'Ключи',d:'Вы генерируете API-ключ в кабинете площадки и передаёте по договору. Отзыв в любой момент.',w:'один раз',c:'var(--slate)',g:'rgba(91,127,166,.3)',i:'<rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'},
+   {t:'Забор данных',d:'Скрипт по расписанию сам запрашивает аналитику, остатки и справочник товаров.',w:'06:00 ежедневно',c:'var(--teal)',g:'rgba(62,142,138,.3)',i:'<path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>'},
+   {t:'Обработка',d:'Пагинация, сопоставление артикулов, расчёт метрик и списка потерь.',w:'автоматически',c:'var(--brass)',g:'rgba(201,162,39,.3)',i:'<path d="M4 17l6-6-6-6"/><path d="M12 19h8"/>'},
+   {t:'Публикация',d:'Сайт обновлён до начала рабочего дня. Ссылка и пароль не меняются.',w:'к 06:15',c:'var(--sand)',g:'rgba(194,168,120,.3)',i:'<path d="M12 2v6l4 2"/><circle cx="12" cy="12" r="9"/>'},
+   {t:'Решение',d:'Утром на планёрке — цифры за закрытый вчерашний день, без ожидания менеджера.',w:'30 секунд',c:'var(--sage)',g:'rgba(111,158,107,.3)',i:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>'}],
+  code:'<span class="c"># ozon_pull.py — ночной забор данных по API</span>\n<span class="k">import</span> requests, time\nHEAD = {<span class="s">"Client-Id"</span>: CFG[<span class="s">"client_id"</span>], <span class="s">"Api-Key"</span>: CFG[<span class="s">"api_key"</span>]}\nr = requests.post(<span class="s">"https://api-seller.ozon.ru/v1/analytics/data"</span>, headers=HEAD, json=body)\ntime.sleep(61)   <span class="c"># лимит аналитики: 1 запрос в минуту</span>\n<span class="c"># ключ хранится только в config.json на машине, не в коде страницы</span>',
+  facts:[{l:'Что нужно от вас',v:'API-ключ один раз',s:'дальше участие человека не требуется'},
+    {l:'Свежесть данных',v:'За вчерашний день',s:'аналитика площадок обновляется раз в сутки'},
+    {l:'Требования к IT',v:'Никаких',s:'скрипт на моей стороне, ключи не покидают контур'}],
+  note:'<b>Честно про «реальное время»:</b> аналитика Ozon и WB обновляется раз в сутки, сегодняшних цифр в API нет физически, а эндпоинт аналитики отдаёт один запрос в минуту. Поэтому режим Б — это <b>ежедневное обновление за закрытый вчерашний день</b>, а не онлайн-табло. Для утренней планёрки и заявки на закуп этого достаточно: решения принимаются по закрытому дню.'
+ }
+};
+var curMode='manual',pipeRunning=false;
+function renderPipe(){
+  var m=MODES[curMode];
+  id('pipeTrack').innerHTML='<div class="pipe-runner" id="pipeRunner"></div>'+m.steps.map(function(s){
+    return '<div class="pstep" style="--sc:'+s.c+';--sg:'+s.g+'"><div class="pnum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+s.i+'</svg></div><h5>'+s.t+'</h5><p>'+s.d+'</p><span class="pwho">'+s.w+'</span></div>';
+  }).join('');
+  id('pipeCode').innerHTML=m.code;
+  id('pipeTime').textContent=m.cycle;
+  id('modeFacts').innerHTML=m.facts.map(function(f){return '<div class="mf"><div class="mf-l">'+f.l+'</div><div class="mf-v">'+f.v+'</div><div class="mf-s">'+f.s+'</div></div>'}).join('');
+  id('pipeNote').innerHTML=m.note;
+}
 function pipePlay(){
-  if(pipeRunning)return;pipeRunning=true;pipeReset();
-  var run=id('pipeRunner');run.classList.remove('run');void run.offsetWidth;run.classList.add('run');
+  if(pipeRunning)return;pipeRunning=true;
+  var steps=$$('#pipeTrack .pstep'),m=MODES[curMode];
+  steps.forEach(function(s){s.classList.remove('hot')});
+  var run=id('pipeRunner');if(run){run.classList.remove('run');void run.offsetWidth;run.classList.add('run')}
   var i=0;
   function tick(){
-    if(i>0)steps[i-1].classList.remove('hot');
+    if(i>0&&steps[i-1])steps[i-1].classList.remove('hot');
     if(i>=steps.length){
       steps.forEach(function(s){s.classList.add('hot')});
       id('pipeTime').textContent='цикл завершён · отчёт на экране директора';
-      pipeRunning=false;setTimeout(function(){if(!pipeRunning)pipeReset()},2800);return;
+      pipeRunning=false;setTimeout(function(){if(!pipeRunning){steps.forEach(function(s){s.classList.remove('hot')});id('pipeTime').textContent=m.cycle}},2800);return;
     }
-    steps[i].classList.add('hot');id('pipeTime').textContent=pipeMsgs[i];i++;setTimeout(tick,900);
+    steps[i].classList.add('hot');id('pipeTime').textContent=m.msgs[i];i++;setTimeout(tick,900);
   }
   tick();
 }
 
 /* ---------- тарифы и калькулятор ---------- */
 var TIERS=[
- {n:'Данные',base:25000,setup:60000,dash:1,calls:0,auto:true,xls:false,reg:false,ai:false},
- {n:'Аналитика',base:45000,setup:110000,dash:3,calls:2,auto:true,xls:true,reg:false,ai:false},
+ {n:'Данные',base:25000,setup:60000,dash:1,calls:0,auto:false,xls:false,reg:false,ai:false},
+ {n:'Аналитика',base:45000,setup:110000,dash:3,calls:2,auto:false,xls:true,reg:false,ai:false},
  {n:'Направление',base:70000,setup:180000,dash:5,calls:4,auto:true,xls:true,reg:true,ai:true}
 ];
 var FREQ=[{n:'раз в месяц',m:0.82},{n:'раз в неделю',m:1},{n:'ежедневно',m:1.35}];
 var PLATN=['Ozon','Ozon + Wildberries','Ozon + Wildberries + Яндекс Маркет'];
-var S={tier:1,sku:2500,plat:1,dash:3,freq:1,calls:2,start:0,auto:true,xls:true,reg:false,ai:false,dom:false,year:false};
+var S={tier:1,sku:2500,plat:1,dash:3,freq:1,calls:2,start:0,auto:false,xls:true,reg:false,ai:false,dom:false,year:false};
 function trk(r){var p=(parseFloat(r.value)-parseFloat(r.min))/(parseFloat(r.max)-parseFloat(r.min))*100;r.style.setProperty('--p',p+'%')}
 function syncUI(){
   id('cSku').value=S.sku;id('cSkuN').value=S.sku;trk(id('cSku'));
@@ -1560,7 +1731,7 @@ function syncUI(){
 function calc(){
   var t=TIERS[S.tier];
   var platM=[1,1.4,1.7][S.plat-1];
-  var skuM=S.sku<=500?1:S.sku<=2000?1.15:S.sku<=5000?1.3:S.sku<=10000?1.45:1.6;
+  var skuM=S.sku<=500?1:S.sku<=2000?1.1:S.sku<=5000?1.22:S.sku<=10000?1.35:1.5;
   var freqM=FREQ[S.freq].m;
   var extraDash=Math.max(0,S.dash-t.dash),extraCall=Math.max(0,S.calls-t.calls);
   var scalePart=t.base*(platM*skuM*freqM-1);
@@ -1577,21 +1748,21 @@ function calc(){
       ['Масштаб: '+fmt(S.sku)+' SKU · '+PLATN[S.plat-1]+' · '+FREQ[S.freq].n,scalePart],
       ['Дашборды сверх тарифа · '+extraDash+' шт',dashPart],
       ['Созвоны сверх тарифа · '+extraCall+' шт',callPart],
-      ['Автообновление по API',autoPart],['Excel-модели для менеджеров',xlsPart],
+      ['Автообновление по API · режим Б',autoPart],['Excel-модели для менеджеров',xlsPart],
       ['Регламенты и обучение команды',regPart],['ИИ-проверка карточек',aiPart],['Свой домен клиента',domPart]]};
 }
 function inclList(){
   var t=TIERS[S.tier],L=[];
-  L.push(['Дашбордов в системе',S.dash+' шт']);L.push(['Площадки',PLATN[S.plat-1]]);
+  L.push(['Дашбордов на сайте',S.dash+' шт']);L.push(['Площадки',PLATN[S.plat-1]]);
   L.push(['Охват',fmt(S.sku)+' SKU']);L.push(['Обновление',FREQ[S.freq].n]);
+  L.push(['Режим обновления',S.auto?'Б · по API, автоматически':'А · по выгрузке от менеджера']);
   L.push(['Созвоны',S.calls+' в месяц']);L.push(['Срок запуска',S.start===1?'5 рабочих дней':'10 рабочих дней']);
-  L.push(['Страница «Сигналы»','по вашим правилам']);
+  L.push(['Список потерь в рублях','по вашим правилам']);
   L.push(['Доступ','ссылка + пароль, AES-256, SSL']);
-  if(S.auto)L.push(['Автообновление','по API, без выгрузок']);
   if(S.xls)L.push(['Excel-модели','живые формулы рядом с отчётом']);
   if(S.reg)L.push(['Регламенты','коридоры ДРР, стоп по стоку, обучение']);
   if(S.ai)L.push(['ИИ-проверка','фото, габариты, категории карточек']);
-  if(S.dom)L.push(['Домен','отчёт на адресе вашей компании']);
+  if(S.dom)L.push(['Домен','сайт на адресе вашей компании']);
   if(S.tier>=1){L.push(['Разбор','месячные выводы и приоритеты']);L.push(['Рекомендации','по цене и ассортименту'])}
   if(S.tier>=2){L.push(['Цикл','еженедельные задачи и контроль']);L.push(['Календарь','запуски и закупки под сезон'])}
   L.push(['Передача','код, файлы и документация при расторжении']);
@@ -1612,19 +1783,21 @@ function render(){
   if(c.disc>0)rows+='<tr class="disc"><td class="n">Скидка за годовую оплату · 15%</td><td class="v">−'+fmt(c.disc)+' ₽</td></tr>';
   rows+='<tr class="sum"><td>К оплате в месяц</td><td class="v">'+fmt(c.monthNet)+' ₽</td></tr>';
   id('rBreak').innerHTML=rows;
-  id('saveNum').textContent=fmt(Math.max(0,200000-c.monthNet))+' ₽/мес';
+  id('saveTier').textContent='«'+c.t.n+'»';
+  id('saveNum').innerHTML=fmt(Math.max(0,200000-c.t.base))+' ₽<small>в месяц</small>';
 }
 function kpText(){
   var c=calc(),L=[];
-  L.push('КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ · система отчётности по подписке');
+  L.push('КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ · сайт с аналитикой для бизнеса');
   L.push('Шумелкин Евгений Александрович · shumelkin-audit.ru · +7 928 967-41-45');L.push('');
   L.push('КОНФИГУРАЦИЯ');inclList().forEach(function(x){L.push('— '+x[0]+': '+x[1])});L.push('');
   L.push('СТОИМОСТЬ');
-  L.push('Сборка системы (разово): '+money(c.setup));
+  L.push('Сборка сайта (разово): '+money(c.setup));
   L.push('Подписка: '+money(c.month)+(c.disc>0?' − скидка 15% ('+money(c.disc)+') = '+money(c.monthNet):'')+' в месяц');
   L.push('Первый год итого: '+money(c.yearTotal));
   if(c.save>0)L.push('Экономия за год при годовой оплате: '+money(c.save));
-  L.push('Экономия против штатного аналитика: '+money(Math.max(0,200000-c.monthNet))+' в месяц');L.push('');
+  L.push('Экономия против штатного аналитика (базовый тариф): '+money(Math.max(0,200000-c.t.base))+' в месяц');
+  L.push('Для сравнения: BI-сервис на рынке — внедрение от 500 000 ₽ + от 100 000 ₽/мес');L.push('');
   L.push('УСЛОВИЯ');
   L.push('Минимальный срок подписки — 3 месяца. Оплата помесячно, предоплата за месяц.');
   L.push('Расторжение — уведомление за 30 дней, код и файлы передаются заказчику.');
@@ -1637,14 +1810,15 @@ function kpText(){
 
 /* ---------- FAQ ---------- */
 var FAQ=[
- ['Что я получу после внедрения?','Полную систему отчётности, настроенную под ваш бизнес: воронка, юнит-экономика, конкуренты, сезонность, остатки, страница «Сигналы» с утечками по убыванию суммы. Подключаю данные, сверяю с кабинетом, обучаю команду и вместе находим решения. <b>Первый экран собираю бесплатно</b> — до всякого договора.'],
- ['Чем вы отличаетесь от BI-сервисов за 40–60 тысяч?','Они строят систему на Power BI: лицензии вендора, ушедшего из РФ, инфраструктура, порог входа от 30–50 млн оборота. Я делаю <b>HTML-отчёты без лицензий</b>, которые открываются с телефона по ссылке и остаются у вас при расторжении. Дешевле в производстве — значит ниже порог входа при том же результате.'],
+ ['Что именно вы делаете?','Собираю вашей компании <b>отдельный сайт с аналитикой</b>: свои страницы отчётов по вашим данным, своя ссылка и пароль. Директор открывает её с телефона и за 30 секунд видит список потерь и что делать. Менеджер заходит в детали и выгружает Excel. Первый экран собираю бесплатно — до всякого договора.'],
+ ['Чем вы отличаетесь от BI-сервисов на рынке?','У них внедрение от 500 000 ₽ и обслуживание от 100 000 ₽ в месяц, потому что за этим стоит команда, инфраструктура и лицензии Power BI — вендора, ушедшего из РФ. Я делаю <b>HTML-отчёты без лицензий</b>, которые открываются с телефона по ссылке и остаются у вас при расторжении. Дешевле в производстве — значит ниже порог входа при том же результате.'],
+ ['Чем режим по API лучше выгрузки от менеджера?','Тем, что никто ничего не забывает прислать: скрипт сам забирает данные ночью, и к утру сайт свежий. <b>Начинать при этом можно с выгрузки</b> — без интеграций и согласований, а перейти на API, когда процесс обкатан. Ключ вы генерируете у себя и отзываете в любой момент.'],
  ['Данные обновляются в реальном времени?','Нет, и никто на рынке этого не делает: аналитика Ozon и WB обновляется раз в сутки, сегодняшних цифр в API нет физически. <b>Ежедневное обновление за вчерашний день</b> — то, что нужно для утренней планёрки и заявки на закуп. Решения принимаются по закрытому дню, а не по 14:37.'],
  ['Насколько точны данные и можно ли им доверять?','Итоги сверяются с вашим кабинетом <b>рубль в рубль</b>: выручка, заказы, удержания. Формулы открыты — любая цифра раскладывается до исходной строки. Расхождение с фактом я считаю нормальной частью работы: пересчитываем и корректируем вывод, а не спорим.'],
  ['Наши цифры будут на публичном сайте?','Нет. Публичное портфолио — на вымышленных данных. Ваш отчёт лежит отдельным зашифрованным файлом: без пароля страница не показывает ничего, в исходном коде только шифротекст. Хотите совсем без внешнего контура — размещаю на вашем сервере или отдаю файлы целиком.'],
- ['Что будет, если вы уйдёте или заболеете?','Код, шаблоны и документация передаются вам по договору. Конвейер описан и воспроизводим: любой аналитик с Excel продолжит вести систему по инструкции. При расторжении передаю все файлы, доступы и методику расчётов — <b>вы не остаётесь с пустой ссылкой</b>.'],
- ['Можно протестировать перед тем, как брать надолго?','Да. <b>Пилотный месяц за 35 000 ₽</b>: подключаю до 2 кабинетов, собираю один рабочий контур, провожу обучение и отдаю первый разбор точек роста. По итогам решаете, нужна ли система целиком. Стоимость пилота засчитывается в сборку при переходе на подписку.'],
- ['Сколько времени нужно от нашей команды?','На старте — образец выгрузки и 30 минут разговора. На внедрении — 2 часа на обучение и совместную настройку. Дальше — привычная выгрузка по регламенту, либо ничего, если подключено автообновление по API. Менять формат отчётов и ставить программы не нужно.'],
+ ['Что будет, если вы уйдёте или заболеете?','Код, шаблоны и документация передаются вам по договору. Конвейер описан и воспроизводим: любой аналитик с Excel продолжит вести систему по инструкции. В режиме Б обновления идут по расписанию без моего участия. При расторжении передаю все файлы, доступы и методику расчётов — <b>вы не остаётесь с пустой ссылкой</b>.'],
+ ['Можно протестировать перед тем, как брать надолго?','Да. <b>Пилотный месяц за 35 000 ₽</b>: подключаю до 2 кабинетов, собираю один рабочий контур, провожу обучение и отдаю первый список потерь. По итогам решаете, нужен ли сайт целиком. Стоимость пилота засчитывается в сборку при переходе на подписку.'],
+ ['Сколько времени нужно от нашей команды?','На старте — образец выгрузки и 30 минут разговора. На внедрении — 2 часа на обучение и совместную настройку. Дальше — привычная выгрузка по регламенту, либо ничего, если подключён режим Б по API. Менять формат отчётов и ставить программы не нужно.'],
  ['Как оформляется оплата и договор?','Самозанятый, НДС не облагается, чек через «Мой налог». Договор с перечнем работ и границами, NDA по запросу. Сборка — предоплата 50%, подписка — помесячно вперёд. Минимальный срок 3 месяца, расторжение с уведомлением за 30 дней.']
 ];
 
@@ -1657,13 +1831,14 @@ function dl(name,text){var b=new Blob(['\uFEFF'+text],{type:'text/plain;charset=
 function safe(fn,label){try{fn()}catch(e){if(window.console&&console.error)console.error('Блок «'+label+'»:',e)}}
 function countUp(el){
   var target=+el.getAttribute('data-count'),suffix=el.getAttribute('data-suffix')||'';
-  if(reduced){el.textContent=fmt(target)+suffix;return}
-  var dur=1400,t0=null;
+  el.textContent=fmt(target)+suffix;
+  if(reduced)return;
+  var dur=1300,t0=null;
   function frame(ts){
     if(!t0)t0=ts;
     var p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,3);
     el.textContent=fmt(target*e)+suffix;
-    if(p<1)requestAnimationFrame(frame);
+    if(p<1)requestAnimationFrame(frame);else el.textContent=fmt(target)+suffix;
   }
   requestAnimationFrame(frame);
 }
@@ -1671,10 +1846,19 @@ function countUp(el){
 /* ---------- init ---------- */
 function init(){
   id('year').textContent=String(new Date().getFullYear());
+  safe(renderGrowth,'диаграмма роста');
+  safe(renderStats,'счётчики демо');
   safe(renderDemoList,'список демо');safe(renderPreview,'превью');
-  safe(renderSignals,'сигналы');
+  safe(renderLosses,'список потерь');safe(renderPipe,'режимы обновления');
   id('faqList').innerHTML=FAQ.map(function(f,i){return '<div class="fq rv" data-f="'+i+'"><button class="fq-q" type="button"><span>'+f[0]+'</span><span class="fq-i">+</span></button><div class="fq-a"><div class="fq-a-in">'+f[1]+'</div></div></div>'}).join('');
 
+  $$('#gcSeg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      gMode=b.getAttribute('data-m');
+      $$('#gcSeg button').forEach(function(x){x.classList.toggle('on',x===b)});
+      renderGrowth();
+    });
+  });
   $$('.dev-toggle button').forEach(function(b){
     b.addEventListener('click',function(){
       demoState.device=b.getAttribute('data-d');
@@ -1686,22 +1870,18 @@ function init(){
     b.addEventListener('click',function(){
       sigPeriod=b.getAttribute('data-p');
       $$('#sigPeriod button').forEach(function(x){x.classList.toggle('on',x===b)});
-      renderSignals();
+      renderLosses();
+    });
+  });
+  $$('#modeTabs .mode-tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      curMode=b.getAttribute('data-m');
+      $$('#modeTabs .mode-tab').forEach(function(x){x.classList.toggle('on',x===b)});
+      renderPipe();
     });
   });
   id('pipePlay').addEventListener('click',pipePlay);
 
-  /* телефон в hero */
-  var ptabs=$$('.ptab'),pbodies=$$('.pbody');
-  ptabs.forEach(function(t,i){
-    t.addEventListener('click',function(){
-      ptabs.forEach(function(x,j){x.classList.toggle('on',j===i)});
-      pbodies.forEach(function(b,j){b.hidden=j!==i});
-      animateBars('.pbody[data-pb="'+i+'"]');
-    });
-  });
-
-  /* калькулятор */
   function bindRange(rid,nid,key,min,max){
     var r=id(rid),n=id(nid);
     r.addEventListener('input',function(){S[key]=+r.value;n.value=r.value;trk(r);render()});
@@ -1736,18 +1916,18 @@ function init(){
     });
   });
   id('cReset').addEventListener('click',function(){
-    S={tier:1,sku:2500,plat:1,dash:3,freq:1,calls:2,start:0,auto:true,xls:true,reg:false,ai:false,dom:false,year:false};
+    S={tier:1,sku:2500,plat:1,dash:3,freq:1,calls:2,start:0,auto:false,xls:true,reg:false,ai:false,dom:false,year:false};
     syncUI();render();toast('Конфигурация сброшена');
   });
   id('cRand').addEventListener('click',function(){
-    var s=[{tier:0,sku:400,plat:1,dash:1,freq:1,calls:0,start:0,auto:true,xls:false,reg:false,ai:false,dom:false,year:false},
+    var s=[{tier:0,sku:400,plat:1,dash:1,freq:1,calls:0,start:0,auto:false,xls:false,reg:false,ai:false,dom:false,year:false},
       {tier:1,sku:3200,plat:2,dash:3,freq:1,calls:2,start:1,auto:true,xls:true,reg:false,ai:true,dom:true,year:true},
       {tier:2,sku:12000,plat:3,dash:5,freq:2,calls:4,start:0,auto:true,xls:true,reg:true,ai:true,dom:true,year:true},
-      {tier:1,sku:900,plat:2,dash:2,freq:0,calls:1,start:0,auto:true,xls:true,reg:false,ai:false,dom:false,year:false}];
+      {tier:1,sku:900,plat:2,dash:2,freq:0,calls:1,start:0,auto:false,xls:true,reg:false,ai:false,dom:false,year:false}];
     S=Object.assign({},s[Math.floor(Math.random()*s.length)]);syncUI();render();toast('Пример конфигурации загружен');
   });
   id('rCopy').addEventListener('click',function(){copy(kpText(),'Коммерческое предложение скопировано')});
-  id('rTxt').addEventListener('click',function(){dl('kp-otchetnost-shumelkin.txt',kpText());toast('КП сохранено файлом')});
+  id('rTxt').addEventListener('click',function(){dl('kp-sayt-analitika-shumelkin.txt',kpText());toast('КП сохранено файлом')});
   id('rPrint').addEventListener('click',function(){window.print()});
   safe(function(){syncUI();render()},'калькулятор');
 
@@ -1759,8 +1939,7 @@ function init(){
     });
   });
 
-  /* навигация */
-  var header=id('header'),burger=id('burger'),mpanel=id('mpanel'),toTop=id('toTop'),prog=id('progress'),aurora=id('aurora'),phoneHold=id('phoneHold');
+  var header=id('header'),burger=id('burger'),mpanel=id('mpanel'),toTop=id('toTop'),prog=id('progress'),aurora=id('aurora');
   var links=$$('.links a[data-s]');
   var secs=links.map(function(a){return id(a.getAttribute('data-s'))});
   function closeMenu(){burger.classList.remove('open');mpanel.classList.remove('open')}
@@ -1779,10 +1958,7 @@ function init(){
       header.classList.toggle('scrolled',y>8);
       toTop.classList.toggle('show',y>700);
       prog.style.width=(h>0?Math.min(100,y/h*100):0)+'%';
-      if(!reduced){
-        if(aurora)aurora.style.transform='translate3d(0,'+(y*.05)+'px,0)';
-        if(phoneHold&&y<1200)phoneHold.style.transform='translate3d(0,'+(y*-.045)+'px,0)';
-      }
+      if(!reduced&&aurora)aurora.style.transform='translate3d(0,'+(y*.05)+'px,0)';
       var cur=null;
       secs.forEach(function(s){if(s&&s.offsetTop<=y+130)cur=s.id});
       links.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-s')===cur)});
@@ -1804,14 +1980,9 @@ function init(){
     $$('[data-count]').forEach(function(el){io.observe(el)});
     var pio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){pipePlay();pio.unobserve(en.target)}})},{threshold:.35});
     pio.observe(id('pipeTrack'));
-    var bio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){animateBars('.pbody[data-pb="0"]');bio.unobserve(en.target)}})},{threshold:.3});
-    bio.observe(id('phoneHold'));
   }else{
     $$('.rv').forEach(function(el){el.classList.add('in')});
-    $$('[data-count]').forEach(function(el){el.textContent=fmt(+el.getAttribute('data-count'))+(el.getAttribute('data-suffix')||'')});
-    animateBars('.pbody[data-pb="0"]');
   }
-  animateBars('.pbody[data-pb="0"]');
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
