@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Договоры и документы · Shumelkin Audit</title>
-<meta name="description" content="Договор оказания услуг, дополнительное соглашение и NDA: полные тексты в .docx, порядок подписания, ключевые условия и контакты. ИП Шумелкин Евгений Александрович.">
+<meta name="description" content="Договор оказания услуг и два приложения к нему: NDA и спецификация работ. Файлы .docx, порядок подписания, ключевые условия и контакты. ИП Шумелкин Евгений Александрович.">
 <meta property="og:title" content="Договоры и документы · Shumelkin Audit">
-<meta property="og:description" content="Три документа, на которых строится работа. Скачивайте, читайте до разговора, подписывайте через ЭДО.">
+<meta property="og:description" content="Базовый договор и два приложения. Скачивайте, читайте до разговора, подписывайте через ЭДО.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23E4C76A'/%3E%3Cstop offset='.55' stop-color='%23C9A227'/%3E%3Cstop offset='1' stop-color='%23A8801A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%230E1116'/%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='700' fill='%2312100A' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,6 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:3px}
 .wrap{max-width:1260px;margin:0 auto;padding:0 26px}
-.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
 .bg-aurora{position:fixed;inset:-15% 0 0 0;z-index:-3;pointer-events:none;overflow:hidden;will-change:transform}
 .au{position:absolute;border-radius:50%;filter:blur(92px);opacity:.3}
@@ -138,33 +137,26 @@ h3{font:600 17px/1.35 var(--serif);margin-bottom:8px}
 .bg2{color:var(--text);border-color:var(--line2);background:var(--surface)}
 .bg2:hover{border-color:var(--brass);color:var(--brass-soft);transform:translateY(-2px)}
 .sm{padding:8px 13px;font-size:12.5px;border-radius:7px}
-.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none!important}
 
-#hero{padding-top:52px;padding-bottom:56px}
+#hero{padding-top:52px;padding-bottom:52px}
 .backlink{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--mono);letter-spacing:.8px;color:var(--sand);border:1px solid var(--line2);border-radius:99px;padding:6px 14px;margin-bottom:18px;transition:.16s;text-transform:uppercase}
 .backlink:hover{border-color:var(--brass);color:var(--brass-hi);transform:translateX(-3px)}
 .backlink svg{width:13px;height:13px}
 .eyebrow{font:500 11px var(--mono);letter-spacing:1.7px;color:var(--brass);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--sage);box-shadow:0 0 10px var(--sage);animation:blip 2.4s infinite}
 @keyframes blip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
-.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
-.hs{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:14px 16px;position:relative;overflow:hidden}
-.hs::after{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:var(--hc,var(--brass));opacity:.8}
-.hs b{display:block;font:700 24px var(--mono);color:var(--hc,var(--brass-soft));line-height:1}
-.hs span{display:block;font-size:11px;color:var(--dim);margin-top:6px;line-height:1.4}
 .hact{display:flex;gap:11px;flex-wrap:wrap}
 
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:17px 19px;position:relative;margin-bottom:20px}
-.panel::before{content:"";position:absolute;top:0;left:19px;right:19px;height:1px;background:linear-gradient(90deg,transparent,var(--brass),var(--slate),var(--plum),transparent);opacity:.7}
-.pbar{display:grid;grid-template-columns:1.5fr auto;gap:14px;align-items:end}
-.search{position:relative;display:flex;align-items:center}
-.search svg{position:absolute;left:11px;width:15px;height:15px;color:var(--dim);pointer-events:none}
-.search input{width:100%;background:var(--ink2);border:1px solid var(--line2);border-radius:8px;padding:9px 92px 9px 34px;font-size:13px;color:var(--text)}
-.search input:focus{border-color:var(--brass);outline:none}
-.search .cnt{position:absolute;right:11px;font:600 10.5px var(--mono);color:var(--dim)}
-.plabel{display:block;font:600 9.5px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px 18px;position:relative;margin-bottom:18px}
+.panel::before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:linear-gradient(90deg,transparent,var(--brass),var(--slate),var(--plum),transparent);opacity:.7}
+.pbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.plabel{font:600 9.5px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-right:2px}
 .pacts{display:flex;gap:7px;flex-wrap:wrap}
-.fchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.seg{display:flex;gap:4px;margin-left:auto}
+.seg button{padding:7px 12px;font-size:11.5px;font-weight:700;border:1px solid var(--line2);border-radius:7px;background:var(--ink2);color:var(--dim);transition:.15s;white-space:nowrap}
+.seg button:hover{color:var(--muted)}
+.seg button.on{border-color:var(--brass);color:var(--brass-soft);background:rgba(201,162,39,.1)}
+.fchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
 .fchip{display:inline-flex;align-items:center;gap:8px;background:var(--ink2);border:1px solid var(--line2);border-radius:99px;padding:5px 12px;font:500 11px var(--mono);color:var(--muted)}
 .fchip i{width:7px;height:7px;border-radius:50%;background:var(--steel);flex:none;transition:.2s}
 .fchip.ok i{background:var(--sage);box-shadow:0 0 8px var(--sage)}
@@ -172,45 +164,35 @@ h3{font:600 17px/1.35 var(--serif);margin-bottom:8px}
 .fchip.ok{color:var(--sage);border-color:rgba(111,158,107,.35)}
 .fchip.miss{color:var(--amber);border-color:rgba(224,163,46,.35)}
 
-.doc{position:relative;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--dc);border-radius:14px;padding:0;margin-bottom:18px;overflow:hidden;transition:.24s}
-.doc::after{content:"";position:absolute;top:-90px;right:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,var(--dg),transparent 66%);pointer-events:none}
-.doc:hover{border-color:var(--line2);border-left-color:var(--dc);box-shadow:0 20px 48px rgba(0,0,0,.45)}
-.doc-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:0;position:relative}
-.doc-l{padding:26px 26px 24px;border-right:1px solid var(--line)}
-.doc-r{padding:26px 26px 24px;background:rgba(10,13,17,.35)}
-.doc-n{display:inline-flex;align-items:center;gap:9px;font:600 9.5px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--dc);margin-bottom:12px}
-.doc-n .num{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--dc);background:var(--dg);font:700 11px var(--mono)}
-.doc h3{font-size:22px;margin-bottom:9px}
-.doc-d{font-size:13.5px;color:var(--muted);line-height:1.65;margin-bottom:16px}
-.doc-meta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
-.mchip{font:500 10px var(--mono);border:1px solid var(--line2);border-radius:5px;padding:3px 8px;color:var(--dim);background:var(--ink2)}
-.mchip.hl{color:var(--dc);border-color:var(--dc);background:var(--dg)}
-.file{display:flex;align-items:center;gap:11px;background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
-.file-i{width:34px;height:34px;flex:none;border-radius:8px;display:grid;place-items:center;color:var(--dc);border:1px solid var(--dc);background:var(--dg)}
-.file-i svg{width:16px;height:16px}
-.file-t{min-width:0;flex:1}
-.file-t b{display:block;font:600 12.5px var(--sans);word-break:break-word;line-height:1.35}
-.file-t span{font:400 10.5px var(--mono);color:var(--dim)}
-.doc-acts{display:flex;gap:8px;flex-wrap:wrap}
-.dl{flex:1;min-width:170px;color:#12100A;background:linear-gradient(135deg,var(--dc),var(--dch));box-shadow:0 6px 20px var(--dg)}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dgrid.compact{grid-template-columns:1fr;gap:11px}
+.dcard{position:relative;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--dc);border-radius:13px;padding:22px;display:flex;flex-direction:column;overflow:hidden;transition:.22s}
+.dcard::after{content:"";position:absolute;top:-80px;right:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,var(--dg),transparent 66%);pointer-events:none}
+.dcard:hover{transform:translateY(-4px);border-color:var(--line2);border-top-color:var(--dc);box-shadow:0 18px 42px rgba(0,0,0,.45)}
+.dc-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;position:relative}
+.dc-n{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;border:1px solid var(--dc);background:var(--dg);color:var(--dc);font:700 11px var(--mono)}
+.dc-tag{font:600 9.5px var(--mono);letter-spacing:1.1px;text-transform:uppercase;color:var(--dc);line-height:1.3}
+.dcard h3{font-size:19px;margin-bottom:8px;position:relative}
+.dc-d{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:15px;position:relative;flex:1}
+.dc-file{display:flex;align-items:center;gap:11px;background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:13px;position:relative}
+.dc-file svg{width:17px;height:17px;color:var(--dc);flex:none}
+.dc-file b{display:block;font:600 12.5px var(--sans);word-break:break-word;line-height:1.35}
+.dc-file span{font:400 10.5px var(--mono);color:var(--dim)}
+.dc-acts{display:flex;gap:7px;flex-wrap:wrap;position:relative}
+.dl{flex:1;min-width:150px;color:#12100A;background:linear-gradient(135deg,var(--dc),var(--dch));box-shadow:0 6px 20px var(--dg)}
 .dl:hover{transform:translateY(-2px);box-shadow:0 12px 30px var(--dg)}
-.doc-rh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
-.doc-rh span{font:600 10px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--dc)}
-.doc-rh .tg{width:24px;height:24px;border:1px solid var(--line2);border-radius:6px;display:grid;place-items:center;color:var(--dim);font-size:12px;transition:.22s}
-.doc.closed .doc-rh .tg{transform:rotate(-90deg)}
-.clauses{list-style:none;display:grid;gap:9px;overflow:hidden;transition:max-height .35s ease,opacity .25s}
-.doc.closed .clauses{max-height:0!important;opacity:0}
-.clause{display:grid;grid-template-columns:22px 1fr;gap:11px;align-items:start}
-.clause .cn{font:600 10px var(--mono);color:var(--dc);text-align:right;padding-top:3px}
-.clause b{display:block;font-size:12.5px;font-weight:600;margin-bottom:2px;line-height:1.35}
-.clause p{font-size:12px;color:var(--muted);line-height:1.55}
-.clause.hide{display:none}
-mark{background:rgba(224,163,46,.34);color:inherit;border-radius:2px;padding:0 1px}
-.nomatch{font-size:12px;color:var(--dim);font-style:italic;padding:6px 0}
+.dgrid.compact .dcard{display:grid;grid-template-columns:auto 1fr 300px;gap:18px;align-items:center;padding:16px 20px}
+.dgrid.compact .dc-top{margin:0}
+.dgrid.compact .dc-body{min-width:0}
+.dgrid.compact h3{font-size:16px;margin-bottom:3px}
+.dgrid.compact .dc-d{margin:0;font-size:12.5px}
+.dgrid.compact .dc-file{margin:0 0 8px}
+.dgrid.compact .dc-right{display:flex;flex-direction:column;gap:0}
+.dgrid.compact .dc-tag{display:none}
 
 .order-grid{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}
 .timeline{position:relative;padding-left:36px}
-.timeline::before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--plum),var(--brass),var(--slate),var(--teal),var(--sage));opacity:.45}
+.timeline::before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--brass),var(--plum),var(--slate),var(--teal),var(--sage));opacity:.45}
 .tl{position:relative;padding-bottom:24px}
 .tl:last-child{padding-bottom:0}
 .tl-dot{position:absolute;left:-30px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--ink);border:2px solid var(--tc);box-shadow:0 0 0 4px var(--ink);transition:.3s}
@@ -219,6 +201,10 @@ mark{background:rgba(224,163,46,.34);color:inherit;border-radius:2px;padding:0 1
 .tl h4{font:600 15.5px var(--sans);margin-bottom:5px}
 .tl p{font-size:13px;color:var(--muted);line-height:1.6}
 .tl-tag{display:inline-block;margin-top:8px;font:500 9.5px var(--mono);padding:3px 9px;border-radius:4px;border:1px solid var(--line2);color:var(--dim)}
+.chain{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:var(--ink2);border:1px solid var(--line2);border-left:3px solid var(--brass);border-radius:10px;padding:13px 16px;margin-bottom:22px}
+.chain b{font:600 12px var(--sans);color:var(--brass-soft)}
+.chain .step{font:500 11.5px var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:3px 9px;background:var(--surface)}
+.chain .arw{color:var(--brass);font-size:13px}
 .side{position:sticky;top:calc(var(--nav) + 18px)}
 .sidecard{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:12px;padding:20px;margin-bottom:15px}
 .sidecard h4{font:600 15px var(--serif);color:var(--brass-soft);margin-bottom:11px}
@@ -226,15 +212,41 @@ mark{background:rgba(224,163,46,.34);color:inherit;border-radius:2px;padding:0 1
 .sidecard li{display:flex;gap:9px;font-size:12.5px;color:var(--muted);padding:6px 0;line-height:1.55;border-bottom:1px dashed var(--line)}
 .sidecard li:last-child{border-bottom:none}
 .sidecard li svg{width:13px;height:13px;flex:none;margin-top:3px;color:var(--sage)}
+.sidecard p{font-size:12.5px;color:var(--muted);line-height:1.6}
 
-.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.term{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--tc);border-radius:11px;padding:19px;transition:.22s;position:relative;overflow:hidden}
-.term:hover{transform:translateY(-4px);border-color:var(--line2);border-top-color:var(--tc);box-shadow:0 16px 36px rgba(0,0,0,.42)}
-.term-i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--tc);border:1px solid var(--tc);background:var(--tg);margin-bottom:12px}
-.term-i svg{width:17px;height:17px}
-.term h4{font:600 14.5px var(--sans);margin-bottom:6px}
-.term p{font-size:12.5px;color:var(--muted);line-height:1.6}
-.term .ref{display:inline-block;margin-top:10px;font:500 9.5px var(--mono);color:var(--dim);border:1px solid var(--line2);border-radius:4px;padding:2px 7px}
+.tfilter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tfilter button{padding:6px 12px;font:600 11px var(--sans);border:1px solid var(--line2);border-radius:99px;background:var(--ink2);color:var(--dim);transition:.15s}
+.tfilter button:hover{color:var(--muted)}
+.tfilter button.on{border-color:var(--brass);color:var(--brass-hi);background:rgba(201,162,39,.1)}
+.tfilter button .n{font-family:var(--mono);opacity:.65;margin-left:5px}
+.twrap{display:grid;grid-template-columns:1fr 400px;gap:18px;align-items:start}
+.tlist{display:grid;gap:7px}
+.titem{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden;transition:.18s}
+.titem:hover{border-color:var(--line2)}
+.titem.on{border-color:var(--tc);box-shadow:0 0 0 1px var(--tc),0 10px 26px rgba(0,0,0,.35)}
+.trow{width:100%;display:grid;grid-template-columns:32px 1fr 20px;gap:12px;align-items:center;padding:12px 14px;text-align:left}
+.trow-i{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--tc);border:1px solid var(--tc);background:var(--tg)}
+.trow-i svg{width:15px;height:15px}
+.trow-t b{display:block;font:600 13.5px var(--sans);line-height:1.3}
+.trow-t small{display:block;font:500 9.5px var(--mono);letter-spacing:.7px;text-transform:uppercase;color:var(--dim);margin-top:3px}
+.trow-c{color:var(--dim);font-size:15px;text-align:center;transition:.2s}
+.titem.on .trow-c{color:var(--tc);transform:translateX(2px)}
+.trow-d{display:none;padding:0 14px 15px;border-top:1px solid var(--line);margin:0 14px;padding-left:0;padding-right:0;padding-top:12px}
+.trow-d p{font-size:12.5px;color:var(--muted);line-height:1.65}
+.tdetail{position:sticky;top:calc(var(--nav) + 18px);background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-top:3px solid var(--tc,var(--brass));border-radius:13px;padding:24px;min-height:320px;position:relative;overflow:hidden}
+.tdetail::after{content:"";position:absolute;top:-90px;right:-80px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,var(--tg,rgba(201,162,39,.1)),transparent 66%);pointer-events:none}
+.td-g{display:inline-flex;align-items:center;gap:8px;font:600 9.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--tc);border:1px solid var(--tc);background:var(--tg);border-radius:5px;padding:3px 9px;margin-bottom:14px;position:relative}
+.td-i{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;color:var(--tc);border:1px solid var(--tc);background:var(--tg);margin-bottom:14px;position:relative}
+.td-i svg{width:21px;height:21px}
+.tdetail h3{font-size:21px;margin-bottom:11px;position:relative}
+.td-x{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:16px;position:relative}
+.td-p{background:var(--ink2);border-left:2px solid var(--tc);border-radius:0 8px 8px 0;padding:12px 14px;font-size:12.5px;color:var(--muted);line-height:1.6;position:relative;margin-bottom:14px}
+.td-p b{color:var(--text);display:block;margin-bottom:3px;font-size:11px;font-family:var(--mono);letter-spacing:.7px;text-transform:uppercase;color:var(--tc)}
+.td-r{display:inline-block;font:500 10px var(--mono);color:var(--dim);border:1px solid var(--line2);border-radius:5px;padding:3px 9px;position:relative}
+.td-nav{display:flex;gap:7px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);position:relative}
+.td-nav button{flex:1;padding:8px;border:1px solid var(--line2);border-radius:7px;font-size:11.5px;font-weight:600;color:var(--muted);transition:.15s}
+.td-nav button:hover{border-color:var(--brass);color:var(--brass-soft)}
+.td-count{font:500 10.5px var(--mono);color:var(--dim);text-align:center;padding:8px 4px}
 
 .faq{display:grid;gap:9px}
 .fq{background:var(--surface);border:1px solid var(--line);border-radius:9px;overflow:hidden;transition:border-color .2s}
@@ -244,7 +256,7 @@ mark{background:rgba(224,163,46,.34);color:inherit;border-radius:2px;padding:0 1
 .fq-i{width:22px;height:22px;flex:none;border:1px solid var(--line2);border-radius:5px;display:grid;place-items:center;color:var(--brass);font-size:15px;transition:.25s;margin-left:auto}
 .fq.open .fq-i{transform:rotate(45deg);border-color:var(--brass);background:rgba(201,162,39,.1)}
 .fq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
-.fq.open .fq-a{max-height:420px}
+.fq.open .fq-a{max-height:460px}
 .fq-a-in{padding:14px 0 18px;font-size:13.5px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);margin:0 19px}
 .fq-a-in b{color:var(--text);font-weight:600}
 
@@ -274,33 +286,35 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 #toTop svg{width:17px;height:17px}
 
 @media(max-width:1180px){
-  .doc-grid{grid-template-columns:1fr}
-  .doc-l{border-right:none;border-bottom:1px solid var(--line)}
+  .dgrid{grid-template-columns:1fr}
+  .dgrid.compact .dcard{grid-template-columns:auto 1fr;gap:14px}
+  .dgrid.compact .dc-right{grid-column:1/-1}
   .order-grid{grid-template-columns:1fr}
   .side{position:static}
-  .terms{grid-template-columns:1fr 1fr}
-  .hstats{grid-template-columns:1fr 1fr}
+  .twrap{grid-template-columns:1fr}
+  .tdetail{display:none}
+  .titem.on .trow-d{display:block}
   .contacts{grid-template-columns:1fr 1fr}
-  .pbar{grid-template-columns:1fr}
 }
 @media(max-width:1080px){.bs{display:none}.bn{font-size:14px}}
 @media(max-width:980px){
   .links,.navcta.desk{display:none}
   .burger{display:block}
   .bs{display:block}
-  .terms{grid-template-columns:1fr}
 }
 @media(max-width:640px){
   .wrap{padding:0 18px}
   section{padding:52px 0}
-  .hstats,.contacts{grid-template-columns:1fr}
+  .contacts{grid-template-columns:1fr}
   .cta{padding:24px 18px}
-  .doc-l,.doc-r{padding:20px 18px}
-  .doc h3{font-size:19px}
+  .dcard{padding:18px}
+  .dgrid.compact .dcard{grid-template-columns:1fr;padding:16px}
   .mark{width:34px;height:34px;font-size:17px;border-radius:10px}
   .bn{font-size:13px;letter-spacing:.2px}
   .bs{font-size:8px;letter-spacing:1.8px}
   .dl{min-width:100%}
+  .seg{margin-left:0;width:100%}
+  .seg button{flex:1}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -309,21 +323,21 @@ footer{border-top:1px solid var(--line);padding:24px 0}
   h1 em::after{transform:scaleX(1)}
 }
 @media print{
-  header,.ticker,.panel,.cta-acts,#toast,#toTop,.burger,.mpanel,.bg-aurora,.doc-acts,.backlink,.hact,.doc-rh .tg{display:none!important}
+  header,.ticker,.panel,.cta-acts,#toast,#toTop,.burger,.mpanel,.bg-aurora,.dc-acts,.backlink,.hact,.tfilter,.td-nav,.seg{display:none!important}
   body{background:#fff;color:#111}
   body::before,body::after{display:none}
   section{border-top:1px solid #ccc;padding:18px 0;break-inside:avoid}
-  .doc,.term,.sidecard,.cta,.cc,.hs,.fq{background:#fff!important;border-color:#ccc!important;color:#111!important}
+  .dcard,.sidecard,.cta,.cc,.fq,.titem,.tdetail{background:#fff!important;border-color:#ccc!important;color:#111!important}
   h1,h2,h3,h4{color:#111!important}
-  p,.lead,.note,.doc-d,.clause p,.term p,.tl p{color:#333!important}
-  .doc.closed .clauses{max-height:none!important;opacity:1!important}
-  .clause.hide{display:grid!important}
-  .doc-grid,.order-grid{grid-template-columns:1fr}
+  p,.lead,.note,.dc-d,.tl p,.td-x{color:#333!important}
+  .dgrid,.order-grid,.twrap{grid-template-columns:1fr}
+  .tdetail{display:block!important;position:static}
+  .trow-d{display:block!important}
 }
 </style>
 </head>
 <body>
-<noscript><div class="ns">Ссылки на скачивание работают и без JavaScript. Проверка наличия файлов и поиск по пунктам требуют JavaScript.</div></noscript>
+<noscript><div class="ns">Ссылки на скачивание работают и без JavaScript. Проверка наличия файлов и переключение условий требуют JavaScript.</div></noscript>
 <div class="bg-aurora" id="aurora" aria-hidden="true"><div class="au au1"></div><div class="au au2"></div><div class="au au3"></div><div class="au au4"></div></div>
 
 <header id="header">
@@ -365,15 +379,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       <a class="backlink" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>На главную</a>
       <div class="eyebrow"><i></i>Правовая база сотрудничества</div>
       <h1>Договоры и документы<br><em>открыты до разговора</em></h1>
-      <p class="lead">Три документа, на которых строится работа. Базовый договор подписывается один раз, дополнительное соглашение — под каждый контур работ, NDA можно подписать первым, чтобы законно передать выгрузки ещё на пилоте. Читайте заранее: на созвоне останутся только вопросы по существу.</p>
-
-      <div class="hstats">
-        <div class="hs" style="--hc:var(--brass-soft)"><b>3</b><span>документа в комплекте</span></div>
-        <div class="hs" style="--hc:var(--slate)"><b>30</b><span>разделов суммарно</span></div>
-        <div class="hs" style="--hc:var(--plum)"><b>.docx</b><span>формат для правок и ЭДО</span></div>
-        <div class="hs" style="--hc:var(--sage)"><b>0 ₽</b><span>стоимость просмотра и скачивания</span></div>
-      </div>
-
+      <p class="lead">Базовый договор и два приложения к нему. Договор подписывается первым и один раз, NDA идёт с ним в одном пакете до передачи данных, спецификация — под каждый контур работ. Скачивайте и читайте заранее: на созвоне останутся только вопросы по существу.</p>
       <div class="hact">
         <button class="btn bp" id="dlAllHero" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Скачать все три файла</button>
         <a class="btn bg2" href="#order">Порядок подписания</a>
@@ -389,36 +395,28 @@ footer{border-top:1px solid var(--line);padding:24px 0}
   <div class="wrap">
     <div class="head rv">
       <div class="snum" style="--sc:var(--slate)">01 · Комплект документов</div>
-      <h2>Что подписываем и что в каждом файле</h2>
-      <p class="lead">Ниже — состав каждого документа по разделам и прямые ссылки на файлы. Поиск ищет по названиям и содержанию пунктов сразу во всех трёх документах.</p>
+      <h2>Скачать и прочитать</h2>
+      <p class="lead">Договор и два приложения. Полные тексты — в файлах, здесь только назначение и порядок подписания.</p>
     </div>
 
     <div class="panel rv">
       <div class="pbar">
-        <div>
-          <label class="plabel" for="q">Поиск по пунктам договора, спецификации и NDA</label>
-          <div class="search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input id="q" type="search" placeholder="например: неустойка, ЭДО, права, расторжение" autocomplete="off">
-            <span class="cnt" id="qCnt">—</span>
-          </div>
+        <span class="plabel">Файлы</span>
+        <div class="pacts">
+          <button class="btn bg2 sm" id="check" type="button">Проверить наличие</button>
+          <button class="btn bg2 sm" id="dlAll" type="button">Скачать все</button>
+          <button class="btn bg2 sm" id="copyLinks" type="button">Копировать ссылки</button>
+          <button class="btn bg2 sm" id="print" type="button">Печать</button>
         </div>
-        <div>
-          <span class="plabel">Действия</span>
-          <div class="pacts">
-            <button class="btn bg2 sm" id="check" type="button">Проверить файлы</button>
-            <button class="btn bg2 sm" id="dlAll" type="button">Скачать все</button>
-            <button class="btn bg2 sm" id="copyLinks" type="button">Копировать ссылки</button>
-            <button class="btn bg2 sm" id="toggleAll" type="button">Свернуть пункты</button>
-            <button class="btn bg2 sm" id="reset" type="button">Сброс</button>
-            <button class="btn bg2 sm" id="print" type="button">Печать</button>
-          </div>
+        <div class="seg" id="viewSeg">
+          <button type="button" data-v="cards" class="on">Карточки</button>
+          <button type="button" data-v="compact">Компактно</button>
         </div>
       </div>
       <div class="fchips" id="chips"></div>
     </div>
 
-    <div id="docList"></div>
+    <div class="dgrid" id="docList"></div>
   </div>
 </section>
 
@@ -427,29 +425,44 @@ footer{border-top:1px solid var(--line);padding:24px 0}
   <div class="wrap">
     <div class="head rv">
       <div class="snum" style="--sc:var(--plum)">02 · Как проходит подписание</div>
-      <h2>Порядок: от NDA до первого отчёта</h2>
-      <p class="lead">Документы не блокируют старт. NDA закрывает передачу данных на пилоте, базовый договор фиксирует правила один раз, спецификация описывает конкретный объём работ и цену.</p>
+      <h2>Сначала договор, потом приложения</h2>
+      <p class="lead">NDA и спецификация — дополнительные соглашения, то есть приложения к основному договору. Без договора они не действуют, поэтому первым подписывается именно он.</p>
     </div>
+
+    <div class="chain rv">
+      <b>Цепочка:</b>
+      <span class="step">Договор</span><span class="arw">→</span>
+      <span class="step">+ NDA</span><span class="arw">→</span>
+      <span class="step">+ Спецификация</span><span class="arw">→</span>
+      <span class="step">Счёт и оплата</span><span class="arw">→</span>
+      <span class="step">Работа</span>
+    </div>
+
     <div class="order-grid">
       <div class="rv">
         <div class="timeline" id="timeline">
-          <div class="tl rv" style="--tc:var(--plum)"><div class="tl-dot"></div><div class="tl-s">Шаг 1 · по желанию</div><h4>NDA — до передачи любых данных</h4><p>Подписываем соглашение о неразглашении первым, если вы хотите передать выгрузки для пилота или демо ещё до основного договора. NDA прямо распространяется на информацию, переданную в ходе переговоров и пилотов.</p><span class="tl-tag">Доп.соглашение по NDA.docx</span></div>
-          <div class="tl rv" style="--tc:var(--brass)"><div class="tl-dot"></div><div class="tl-s">Шаг 2 · один раз</div><h4>Основной договор</h4><p>Рамочный документ: предмет, приёмка, деньги, права на результаты, конфиденциальность, ответственность, ЭДО и подсудность. Подписывается один раз и дальше не переписывается под каждую задачу.</p><span class="tl-tag">Договор основной.docx</span></div>
-          <div class="tl rv" style="--tc:var(--slate)"><div class="tl-dot"></div><div class="tl-s">Шаг 3 · на каждый контур</div><h4>Дополнительное соглашение</h4><p>Спецификация под конкретную работу: состав отчётов, источники данных, сроки сборки, стоимость, режим обновления, уровень защиты, SLA и минимальный срок. Новый контур — новое соглашение, договор остаётся прежним.</p><span class="tl-tag">Доп.соглашение.docx</span></div>
-          <div class="tl rv" style="--tc:var(--teal)"><div class="tl-dot"></div><div class="tl-s">Шаг 4 · счёт и предоплата</div><h4>Оплата по согласованному графику</h4><p>Сборка — 50% предоплата и 50% после передачи результата. Сопровождение — предоплата за предстоящий расчётный период. Счёт приходит в течение суток после согласования, закрывающие документы — через ЭДО.</p><span class="tl-tag">НДС не облагается · УСН</span></div>
+          <div class="tl rv" style="--tc:var(--brass)"><div class="tl-dot"></div><div class="tl-s">Шаг 1 · первым, один раз</div><h4>Основной договор</h4><p>Рамочный документ: предмет, приёмка, расчёты, права на результаты, конфиденциальность, ответственность, ЭДО и подсудность. Подписывается один раз и дальше не переписывается под каждую задачу. Всё остальное — приложения к нему.</p><span class="tl-tag">Договор основной.docx</span></div>
+          <div class="tl rv" style="--tc:var(--plum)"><div class="tl-dot"></div><div class="tl-s">Шаг 2 · в одном пакете с договором</div><h4>Приложение: NDA</h4><p>Соглашение о неразглашении как приложение к договору. Подписывается вместе с ним или сразу следом — до передачи любых выгрузок и ключей. С этого момента данные для пилота и демо передаются законно.</p><span class="tl-tag">Доп.соглашение по NDA.docx</span></div>
+          <div class="tl rv" style="--tc:var(--slate)"><div class="tl-dot"></div><div class="tl-s">Шаг 3 · на каждый контур работ</div><h4>Приложение: спецификация</h4><p>Состав отчётов, источники данных, сроки сборки, стоимость, режим обновления, уровень защиты, SLA и минимальный срок. Новый контур — новое приложение, договор остаётся прежним.</p><span class="tl-tag">Доп.соглашение.docx</span></div>
+          <div class="tl rv" style="--tc:var(--teal)"><div class="tl-dot"></div><div class="tl-s">Шаг 4 · счёт и предоплата</div><h4>Оплата по согласованному графику</h4><p>Сборка — 50% предоплата и 50% после передачи результата. Сопровождение — предоплата за предстоящий расчётный период. Счёт в течение суток после согласования, закрывающие документы через ЭДО.</p><span class="tl-tag">НДС не облагается · УСН</span></div>
           <div class="tl rv" style="--tc:var(--sage)"><div class="tl-dot"></div><div class="tl-s">Шаг 5 · работа</div><h4>Сборка, сверка, доступы</h4><p>Шаблоны выгрузок, сверка итогов с кабинетом рубль в рубль, ссылка и пароль, обучение команды, первый список потерь с приоритетами. Дальше — обновление по согласованному ритму.</p><span class="tl-tag">5–10 рабочих дней</span></div>
         </div>
       </div>
       <div class="side">
+        <div class="sidecard rv" style="border-top-color:var(--plum)">
+          <h4 style="color:var(--plum)">Почему такой порядок</h4>
+          <p>Дополнительное соглашение — часть договора, а не самостоятельная сделка. Оно ссылается на его номер и дату, наследует реквизиты, порядок расчётов, ЭДО и подсудность. Подписать приложение раньше договора — значит оставить его без основания.</p>
+          <p class="note" style="margin-top:11px">Поэтому пакет «договор + NDA» подписывается до передачи данных, а спецификация — когда согласованы объём и цена.</p>
+        </div>
         <div class="sidecard rv">
-          <h4>Что нужно от вас для подписания</h4>
+          <h4>Что нужно от вас</h4>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Реквизиты юридического лица или ИП: наименование, ИНН, ОГРН, адрес, банк</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Каналы ЭДО: рабочая почта и мессенджер, при наличии — оператор ЭДО</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Контактное лицо, уполномоченное передавать данные и принимать услуги</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Состав отчётов и желаемый режим обновления — для спецификации</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Каналы ЭДО: рабочая почта и мессенджер, при наличии — оператор</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Контактное лицо для передачи данных и приёмки услуг</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Состав отчётов и режим обновления — для спецификации</span></li>
           </ul>
-          <p class="note">Заказчики — <b>юридические лица и ИП</b>. С физическими лицами не работаю: другой правовой режим и другой продукт.</p>
+          <p class="note">Заказчики — <b>юридические лица и ИП</b>. С физическими лицами не работаю.</p>
         </div>
         <div class="sidecard rv" style="border-top-color:var(--teal)">
           <h4 style="color:var(--teal)">Подписание без бумаги</h4>
@@ -469,11 +482,15 @@ footer{border-top:1px solid var(--line);padding:24px 0}
   <div class="wrap">
     <div class="head rv">
       <div class="snum" style="--sc:var(--sage)">03 · Ключевые условия</div>
-      <h2>Девять пунктов, которые обычно спрашивают</h2>
-      <p class="lead">Вынесено на страницу, чтобы не искать по тексту. Формулировки соответствуют подписываемым редакциям; ссылка на раздел указана в каждом блоке.</p>
+      <h2>Выберите пункт — справа суть</h2>
+      <p class="lead">Короткий список слева, разбор и ссылка на раздел справа. Фильтр по темам сужает список до нужного блока.</p>
     </div>
-    <div class="terms" id="terms"></div>
-    <p class="note">Перечисленное — краткое изложение. Юридическую силу имеет только текст подписанного документа; при расхождении приоритет у договора и дополнительного соглашения.</p>
+    <div class="tfilter rv" id="tfilter"></div>
+    <div class="twrap rv">
+      <div class="tlist" id="tlist"></div>
+      <aside class="tdetail" id="tdetail"></aside>
+    </div>
+    <p class="note">Перечисленное — краткое изложение. Юридическую силу имеет только текст подписанного документа; при расхождении приоритет у договора и приложения к нему.</p>
   </div>
 </section>
 
@@ -490,7 +507,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
   <div class="wrap">
     <div class="cta rv">
       <h2>Остались вопросы по условиям?</h2>
-      <p>Напишите — разберём пункт, поправим формулировку под вашу юрслужбу или пришлю документы вручную, если скачивание не сработало. Первый экран отчёта на ваших данных собираю бесплатно, до всякого договора.</p>
+      <p>Напишите — разберём пункт, поправим формулировку под вашу юрслужбу или пришлю документы вручную, если скачивание не сработало. Первый экран отчёта на ваших данных собираю бесплатно.</p>
       <div class="cta-acts">
         <a class="btn bp" href="https://t.me/eshumelkin" target="_blank" rel="noopener">Написать в Telegram
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
@@ -524,118 +541,96 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 function E(id){return document.getElementById(id)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
-/* ===== ДОКУМЕНТЫ: точные имена файлов в корне репозитория ===== */
+/* ===== ДОКУМЕНТЫ: договор первым, два приложения следом ===== */
 var DOCS=[
- {
-  id:'dogovor',n:'01',tag:'Базовый · подписывается один раз',
+ {id:'dogovor',n:'01',tag:'Основной · подписывается первым',
   title:'Договор оказания услуг',
-  file:'Договор основной.docx',href:'Договор%20основной.docx',
-  sections:13,size:'рамочный договор',
+  file:'Договор основной.docx',href:'Договор%20основной.docx',sections:13,
   c:'var(--brass)',ch:'#F0D48A',g:'rgba(201,162,39,.12)',
-  d:'Определяет правила работы на весь срок сотрудничества: предмет и состав услуг, порядок приёмки, расчёты, интеллектуальные права, конфиденциальность, пределы ответственности, электронный документооборот и подсудность. Конкретный объём и цена вынесены в дополнительное соглашение.',
-  meta:['13 разделов','подписывается первым или вместе с NDA','заказчики — юрлица и ИП'],
-  cl:[
-   ['1','Предмет договора','Сбор, обработка и аналитическая обработка данных о продажах и остатках, формирование отчётов, доступ и сопровождение. Договор рамочный: без спецификации обязательств по услугам не возникает.'],
-   ['2','Дополнительные соглашения','Перечень услуг, состав отчётов, источники данных, режим обновления, сроки и цена определяются спецификацией. Новые соглашения расширяют объём, не отменяя прежние.'],
-   ['3','Порядок оказания услуг','Обязанности сторон, передача доступов, ответственность заказчика за достоверность исходных данных. Отчёты отражают последний доступный период, а не реальное время.'],
-   ['4','Стоимость и расчёты','Сборка — 50% предоплата и 50% после передачи результата. Сопровождение — 100% предоплата за предстоящий период. НДС не облагается в связи с УСН, с оговоркой на случай утраты права.'],
-   ['5','Приёмка услуг','Услуги считаются принятыми через 5 рабочих дней после направления отчёта при отсутствии мотивированных возражений. Акт подписывается по требованию заказчика, в том числе для его бухучёта.'],
-   ['6','Интеллектуальная собственность','Базовые инструменты, методики, шаблоны и код общего назначения остаются у исполнителя. Отчёты и инстанс сайта переходят заказчику после оплаты соответствующего периода.'],
-   ['7','Конфиденциальность и данные','Базовый режим до подписания NDA, обособленное хранение, возврат или уничтожение данных по требованию. Отдельный пункт — поручение на обработку персональных данных по 152-ФЗ.'],
-   ['8','Ответственность и гарантии','Выводы носят аналитический характер и не гарантируют коммерческий результат. Потолок ответственности — сумма за три последних расчётных периода. Договорная неустойка не устанавливается ни для одной стороны.'],
-   ['9','Срок и расторжение','Уведомление за 30 календарных дней, услуги до конца оплаченного периода, возврат неиспользованной предоплаты. Приостановка при просрочке оплаты свыше 5 рабочих дней.'],
-   ['10','Электронный документооборот','Почта, мессенджеры и оператор ЭДО признаются основным каналом. Документы, подписанные простой электронной подписью, равнозначны бумажным по соглашению сторон.'],
-   ['11','Разрешение споров','Обязательный претензионный порядок: ответ 10 рабочих дней, передача в суд не ранее 30 календарных дней с направления претензии. Арбитражный суд Ростовской области.'],
-   ['12','Прочие условия','Два экземпляра равной силы, в том числе в электронной форме. Применение законодательства РФ. Перечень неотъемлемых приложений.'],
-   ['13','Реквизиты и подписи','Реквизиты сторон с каналами ЭДО: почта, мессенджер, оператор. Подписи и отметка о печати при наличии.']
-  ]
- },
- {
-  id:'spec',n:'02',tag:'На каждый контур работ',
-  title:'Дополнительное соглашение',
-  file:'Доп.соглашение.docx',href:'Доп.соглашение.docx',
-  sections:10,size:'спецификация',
-  c:'var(--slate)',ch:'#8FB3D9',g:'rgba(91,127,166,.14)',
-  d:'Спецификация под конкретную задачу: какие отчёты собираем, из каких источников, за какой срок, за какие деньги и с какой частотой обновляем. Здесь же фиксируется уровень защиты данных, SLA по ошибкам и минимальный срок сопровождения.',
-  meta:['10 разделов','заполняется под клиента','приложение к договору'],
-  cl:[
-   ['1','Перечень услуг и состав отчётов','Таблица: сборка сайта-отчёта, сопровождение и обновление, консультации и разборы, иные услуги. По каждой строке — состав, результат и периодичность.'],
-   ['2','Источники данных и доступы','Выгрузки «Товары» и «Категории», остатки, реклама, API-ключи для автоматического режима, себестоимость и тарифы. Исполнитель выдаёт шаблоны выгрузок; отклонения от шаблона — предмет уведомления.'],
-   ['3','Сроки','Срок сборки в рабочих днях с даты получения данных и предоплаты. Период сопровождения с пролонгацией, если стороны не заявили иное.'],
-   ['4','Стоимость','Разовая стоимость сборки, абонентская плата за расчётный период, стоимость консультаций и итог за первый период. НДС не облагается.'],
-   ['5','Порядок оплаты','По умолчанию — пункт 4.2 договора; иное фиксируется прямо в тексте спецификации.'],
-   ['6','Уровень защиты данных','Один из трёх: публичный демо-контур, ссылка и пароль с шифрованием файла, либо контур заказчика с передачей кода инстанса и обязательным NDA.'],
-   ['7','SLA и уведомления','Допустимое отклонение частоты обновления, сроки устранения критичных и прочих ошибок, порядок уведомления о недоступности и плановых перерывах.'],
-   ['8','Минимальный срок сопровождения','По умолчанию три месяца. Условия досрочного выхода и судьба стоимости сборки при раннем расторжении прописаны отдельным пунктом.'],
-   ['9','Контактные лица и каналы','Почта, мессенджер и телефон ответственных с обеих сторон — те же каналы, что признаёт раздел 10 договора.'],
-   ['10','Иные условия','Свободный блок под специфику клиента: адрес размещения отчётов, особые регламенты, дополнительные ограничения.']
-  ]
- },
- {
-  id:'nda',n:'03',tag:'Можно подписать первым',
-  title:'Соглашение о неразглашении',
-  file:'Доп.соглашение по NDA.docx',href:'Доп.соглашение%20по%20NDA.docx',
-  sections:7,size:'NDA · отдельный лист',
+  d:'Правила работы на весь срок: предмет и приёмка, расчёты, права на результаты, конфиденциальность, пределы ответственности, ЭДО и подсудность. Подписывается один раз.'},
+ {id:'nda',n:'02',tag:'Приложение · до передачи данных',
+  title:'NDA — конфиденциальность',
+  file:'Доп.соглашение по NDA.docx',href:'Доп.соглашение%20по%20NDA.docx',sections:7,
   c:'var(--plum)',ch:'#B79ACB',g:'rgba(138,110,158,.14)',
-  d:'Что считается конфиденциальной информацией, как хранятся доступы и ключи, обособление данных клиента от других клиентов, срок обязательств и порядок возврата. Подписывается и до основного договора — тогда покрывает данные, переданные на переговорах, демо и пилоте.',
-  meta:['7 разделов','действует 5 лет после прекращения','двустороннее'],
-  cl:[
-   ['1','Термины','Конфиденциальная информация: продажи, остатки, цены, себестоимость, тарифы, контрагенты, отчётность, условия переговоров, ключи доступа и пароли. Цель — оценка сотрудничества, заключение и исполнение договора, демонстрации и пилоты.'],
-   ['2','Обязательства стороны','Использовать только для цели, не раскрывать третьим лицам, ограничить доступ кругом работников, хранить с уровнем защиты не ниже собственного, не копировать сверх необходимого.'],
-   ['3','Исключения','Публичная информация, ранее известная правомерно, полученная от третьего лица без обязанности конфиденциальности, разработанная независимо, раскрытие по требованию закона или суда.'],
-   ['4','Доступы и ключи','Ключи используются только для цели, хранятся обособленно и защищённо. Отзыв в любой момент; после отзыва копии удаляются в течение 3 рабочих дней.'],
-   ['5','Обособление данных','Данные клиента хранятся отдельно от других клиентов и не используются для их обслуживания. Публикация в портфолио и кейсах — только с отдельного письменного согласия.'],
-   ['6','Срок и возврат','Обязательства сохраняются 5 лет после прекращения взаимодействия. Возврат или уничтожение носителей с подтверждением — в течение 5 рабочих дней по требованию.'],
-   ['7','Прочее','Неустойка не устанавливается, ответственность по закону. Электронная форма документооборота, претензионный порядок и Арбитражный суд Ростовской области. Возможность подписать до основного договора.']
-  ]
- }
+  d:'Что считается конфиденциальным, как хранятся доступы и ключи, обособление данных от других клиентов, срок обязательств и порядок возврата. Идёт в пакете с договором.'},
+ {id:'spec',n:'03',tag:'Приложение · на каждый контур',
+  title:'Спецификация работ',
+  file:'Доп.соглашение.docx',href:'Доп.соглашение.docx',sections:10,
+  c:'var(--slate)',ch:'#8FB3D9',g:'rgba(91,127,166,.14)',
+  d:'Конкретный объём: состав отчётов, источники данных, сроки сборки, стоимость, режим обновления, уровень защиты и SLA. Своё приложение на каждый контур работ.'}
 ];
 
+/* ===== КЛЮЧЕВЫЕ УСЛОВИЯ ===== */
+var TGROUPS=[
+ {k:'all',n:'Все'},
+ {k:'money',n:'Деньги'},
+ {k:'liab',n:'Ответственность'},
+ {k:'ip',n:'Права'},
+ {k:'data',n:'Данные'},
+ {k:'form',n:'Формат'},
+ {k:'court',n:'Споры'}
+];
 var TERMS=[
- {t:'Заказчики — юрлица и ИП',x:'С физическими лицами не работаю. Это осознанное ограничение: другой правовой режим, другой продукт и другая ответственность.',r:'преамбула договора',c:'var(--brass)',g:'rgba(201,162,39,.1)',i:'<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>'},
- {t:'Неустойки нет в обе стороны',x:'Договорная неустойка не устанавливается ни для исполнителя, ни для заказчика. Ответственность — по правилам ГК РФ с учётом потолка.',r:'п. 8.4 договора',c:'var(--teal)',g:'rgba(62,142,138,.1)',i:'<path d="M12 3v18"/><path d="M5 8l7-5 7 5"/><path d="M3 12h6l-3 6-3-6z"/><path d="M15 12h6l-3 6-3-6z"/>'},
- {t:'Потолок ответственности',x:'Совокупная ответственность исполнителя ограничена суммой, фактически уплаченной за три последних расчётных периода. Исключение — умысел и обязательства по конфиденциальности.',r:'п. 8.3 договора',c:'var(--slate)',g:'rgba(91,127,166,.1)',i:'<path d="M12 2l8 4v6c0 5-3.4 9.4-8 10-4.6-.6-8-5-8-10V6z"/>'},
- {t:'Рекомендации — не гарантия',x:'Выводы и прогнозы носят аналитический характер. Управленческие решения принимает заказчик; упущенная выгода и действия площадок не возмещаются.',r:'п. 8.1–8.2 договора',c:'var(--amber)',g:'rgba(224,163,46,.1)',i:'<path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/>'},
- {t:'Движок мой, инстанс ваш',x:'Методики, шаблоны и код общего назначения остаются у исполнителя. Отчёты с вашими данными и инстанс сайта переходят к вам после оплаты периода и передаются при расторжении.',r:'раздел 6 договора',c:'var(--plum)',g:'rgba(138,110,158,.1)',i:'<rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'},
- {t:'Приёмка без зависания',x:'Услуги приняты через 5 рабочих дней после отчёта, если нет мотивированных возражений. Акт подписывается по требованию — для бухгалтерии заказчика.',r:'раздел 5 договора',c:'var(--sage)',g:'rgba(111,158,107,.1)',i:'<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>'},
- {t:'Подписание через ЭДО',x:'Почта, мессенджеры и оператор ЭДО — основной канал. Простая электронная подпись признана равнозначной собственноручной по соглашению сторон.',r:'раздел 10 договора',c:'var(--sand)',g:'rgba(194,168,120,.1)',i:'<path d="M4 17l6-6-6-6"/><path d="M12 19h8"/>'},
- {t:'Споры — сначала претензия',x:'Ответ на претензию 10 рабочих дней, в суд не ранее 30 календарных дней с её направления. Подсудность — Арбитражный суд Ростовской области.',r:'раздел 11 договора',c:'var(--brick)',g:'rgba(180,84,76,.1)',i:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>'},
- {t:'Выход за 30 дней',x:'Уведомление за 30 календарных дней, услуги до конца оплаченного периода, возврат неиспользованной предоплаты. Файлы, код инстанса и данные передаются вам.',r:'раздел 9 договора',c:'var(--steel)',g:'rgba(110,118,129,.12)',i:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>'}
+ {t:'Заказчики — юрлица и ИП',g:'form',r:'преамбула договора',c:'var(--brass)',tg:'rgba(201,162,39,.1)',
+  i:'<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>',
+  x:'С физическими лицами не работаю. Это осознанное ограничение: другой правовой режим, другой продукт и другая ответственность.',
+  p:'Договор с физлицом не заключаю. Продукт рассчитан на предпринимательские задачи, а не на потребительские.'},
+ {t:'Неустойки нет в обе стороны',g:'money',r:'п. 8.4 договора',c:'var(--teal)',tg:'rgba(62,142,138,.1)',
+  i:'<path d="M12 3v18"/><path d="M5 8l7-5 7 5"/><path d="M3 12h6l-3 6-3-6z"/><path d="M15 12h6l-3 6-3-6z"/>',
+  x:'Договорная неустойка не устанавливается ни для исполнителя, ни для заказчика. Ответственность — по правилам статей 15 и 393 ГК РФ с учётом потолка.',
+  p:'Пени не капают ни вам, ни мне. Просрочка оплаты решается приостановкой услуг, а не судебным взысканием.'},
+ {t:'Потолок ответственности',g:'liab',r:'п. 8.3 договора',c:'var(--slate)',tg:'rgba(91,127,166,.1)',
+  i:'<path d="M12 2l8 4v6c0 5-3.4 9.4-8 10-4.6-.6-8-5-8-10V6z"/>',
+  x:'Совокупная ответственность исполнителя ограничена суммой, фактически уплаченной за три последних расчётных периода по соответствующему приложению. Исключение — умысел и обязательства по конфиденциальности.',
+  p:'Максимум по обычным нарушениям — три последних платежа. По утечке данных потолок не применяется.'},
+ {t:'Рекомендации — не гарантия',g:'liab',r:'п. 8.1–8.2 договора',c:'var(--amber)',tg:'rgba(224,163,46,.1)',
+  i:'<path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/>',
+  x:'Выводы и прогнозы носят аналитический характер. Управленческие решения принимает заказчик. Упущенная выгода и действия площадок не возмещаются.',
+  p:'Я отвечаю за расчёт и вывод, вы — за решение. Обещания «плюс 30% к прибыли» в договоре нет.'},
+ {t:'Движок мой, инстанс ваш',g:'ip',r:'раздел 6 договора',c:'var(--plum)',tg:'rgba(138,110,158,.1)',
+  i:'<rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  x:'Методики расчётов, шаблоны и код общего назначения остаются у исполнителя. Отчёты с данными заказчика и инстанс сайта переходят к нему после оплаты соответствующего периода и передаются при расторжении.',
+  p:'Уходите — забираете свои отчёты, файлы и сайт. Мои методики остаются моими и работают у других клиентов.'},
+ {t:'Приёмка без зависания',g:'money',r:'раздел 5 договора',c:'var(--sage)',tg:'rgba(111,158,107,.1)',
+  i:'<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>',
+  x:'Услуги считаются принятыми через 5 рабочих дней после направления отчёта при отсутствии мотивированных возражений. Акт подписывается по требованию заказчика, в том числе для его бухучёта.',
+  p:'Молчание пять рабочих дней — принято. Бухгалтерия может запросить акт в любой момент, это не ломает срок.'},
+ {t:'Данные клиента обособлены',g:'data',r:'раздел 7 договора · NDA',c:'var(--teal)',tg:'rgba(62,142,138,.1)',
+  i:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>',
+  x:'Данные хранятся отдельно от данных других клиентов, не используются для их обслуживания. Публикация в портфолио и кейсах — только с отдельного письменного согласия. Ключи отзываются в любой момент.',
+  p:'Ваши цифры не смешиваются с чужими и не попадают в кейсы без вашего письменного «да».'},
+ {t:'Подписание через ЭДО',g:'form',r:'раздел 10 договора',c:'var(--sand)',tg:'rgba(194,168,120,.1)',
+  i:'<path d="M4 17l6-6-6-6"/><path d="M12 19h8"/>',
+  x:'Почта, мессенджеры и оператор ЭДО признаются основным каналом обмена. Документы, подписанные простой электронной подписью, равнозначны бумажным по соглашению сторон.',
+  p:'Скан в Telegram юридически равен бумаге. Курьеры и почтовые отправления не нужны.'},
+ {t:'Споры — сначала претензия',g:'court',r:'раздел 11 договора',c:'var(--brick)',tg:'rgba(180,84,76,.1)',
+  i:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  x:'Обязательный претензионный порядок: ответ 10 рабочих дней, передача в суд не ранее 30 календарных дней с направления претензии. Подсудность — Арбитражный суд Ростовской области.',
+  p:'Сначала письмо с претензией, потом суд. Судиться придётся в Ростове — это точка торга с крупной юрслужбой.'},
+ {t:'Выход за 30 дней',g:'form',r:'раздел 9 договора',c:'var(--steel)',tg:'rgba(110,118,129,.12)',
+  i:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
+  x:'Уведомление за 30 календарных дней, услуги до конца оплаченного периода, возврат неиспользованной предоплаты по требованию. Передаются файлы отчётов, а по приложению — код инстанса и документация.',
+  p:'Тридцать дней предупреждения, деньги за неотработанное возвращаю, файлы и доступы отдаю.'}
 ];
 
 var FAQ=[
- ['Можно посмотреть договор до созвона?','Да, для этого и сделана страница. Все три файла лежат открыто и скачиваются кнопками выше. Читать можно до любого разговора — на созвоне тогда обсуждаем только правки под вашу юрслужбу, а не пересказываем содержание.'],
- ['Кто может быть заказчиком?','<b>Юридические лица и индивидуальные предприниматели.</b> С физическими лицами не работаю: там включается Закон о защите прав потребителей, другой порядок отказа, другая подсудность и другие штрафы. Продукт рассчитан на предпринимательские задачи.'],
+ ['Можно посмотреть договор до созвона?','Да, для этого и сделана страница. Все три файла лежат открыто и скачиваются кнопками выше. Читать можно до любого разговора — на созвоне тогда обсуждаем только правки под вашу юрслужбу.'],
+ ['Почему NDA — это приложение, а не отдельный документ?','Потому что он оформлен как <b>дополнительное соглашение</b> к договору: ссылается на его номер и дату, наследует реквизиты, порядок расчётов, ЭДО и подсудность. Приложение не может существовать раньше договора — сначала подписываем договор, затем NDA в одном пакете с ним.'],
+ ['Нужно передать данные для пилота — как это оформить?','Подписать пакет <b>договор + NDA</b>. Этого достаточно, чтобы законно передать выгрузки и ключи для бесплатного первого экрана. Спецификацию подписываем позже, когда согласованы состав отчётов, сроки и цена.'],
+ ['Кто может быть заказчиком?','<b>Юридические лица и индивидуальные предприниматели.</b> С физическими лицами не работаю: там включается Закон о защите прав потребителей, другой порядок отказа, другая подсудность и другие штрафы.'],
  ['Как подписываем, если мы в разных городах?','Через оператора ЭДО с квалифицированной подписью либо обменом сканами по почте и в мессенджере. Раздел 10 договора прямо признаёт документы, подписанные простой электронной подписью, равнозначными бумажным. Оригиналы обмениваем по требованию любой стороны.'],
- ['Нужно передать данные ещё до договора — как это оформить?','Подписать <b>NDA первым</b>. Пункт 7.5 соглашения прямо распространяет его на информацию, переданную в ходе переговоров, демонстраций и пилотов. Это законное основание взять выгрузки для бесплатного первого экрана до основного договора.'],
  ['Есть ли штрафы за просрочку?','<b>Договорная неустойка не устанавливается ни для одной из сторон.</b> Ответственность определяется по законодательству с учётом потолка в три расчётных периода. Быстрый рычаг при неоплате другой: исполнитель вправе приостановить услуги при просрочке свыше 5 рабочих дней.'],
  ['Кому принадлежит код и отчёты?','Разделено. Методики расчётов, шаблоны и код общего назначения остаются у исполнителя — это его инструмент. Отчёты с вашими данными, инстанс сайта и переданные файлы принадлежат вам после оплаты соответствующего периода и передаются при расторжении.'],
- ['Что с НДС и налогами?','Стоимость <b>НДС не облагается</b> в связи с применением упрощённой системы налогообложения. В договоре есть оговорка: при утрате права на УСН или на освобождение от НДС соответствующая сумма предъявляется сверх согласованной цены, и это оформляется отдельным соглашением.'],
- ['Как расторгнуть и что я получу на выходе?','Уведомление за 30 календарных дней. Услуги оказываются до конца оплаченного периода, неиспользованная часть предоплаты возвращается по письменному требованию. Передаются файлы отчётов, а если это предусмотрено спецификацией — код инстанса и документация. Данные возвращаются или уничтожаются по требованию.'],
+ ['Что с НДС и налогами?','Стоимость <b>НДС не облагается</b> в связи с применением упрощённой системы налогообложения. В договоре есть оговорка: при утрате права на УСН или на освобождение от НДС соответствующая сумма предъявляется сверх согласованной цены и оформляется отдельным соглашением.'],
+ ['Как расторгнуть и что я получу на выходе?','Уведомление за 30 календарных дней. Услуги оказываются до конца оплаченного периода, неиспользованная часть предоплаты возвращается по письменному требованию. Передаются файлы отчётов, а если предусмотрено спецификацией — код инстанса и документация. Данные возвращаются или уничтожаются по требованию.'],
  ['Файл не скачивается — что делать?','Кнопка проверяет доступность и сообщает прямо. Если файл ещё не опубликован или браузер блокирует загрузку, нажмите «Открыть» — файл отдастся в новой вкладке. Либо напишите в Telegram: пришлю документы вручную в течение дня.']
 ];
 
-/* ===== СОСТОЯНИЕ ===== */
-var ST={q:'',closed:{},status:{}};
+var ST={view:'cards',status:{},tg:'all',ti:0};
 
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function hl(text){
-  var q=ST.q.trim();
-  var e=esc(text);
-  if(!q)return e;
-  var eq=esc(q),low=e.toLowerCase(),el=eq.toLowerCase();
-  if(!el)return e;
-  var out='',i=0,p;
-  while((p=low.indexOf(el,i))!==-1){out+=e.slice(i,p)+'<mark>'+e.slice(p,p+el.length)+'</mark>';i=p+el.length}
-  return out+e.slice(i);
-}
-function matches(c){
-  var q=ST.q.trim().toLowerCase();
-  if(!q)return true;
-  return (c[1]+' '+c[2]).toLowerCase().indexOf(q)>=0;
-}
-
+/* ===== ТОСТ ===== */
 var tT;
 function toast(msg,err){
   var t=E('toast');if(!t)return;
@@ -643,53 +638,33 @@ function toast(msg,err){
   clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('show')},err?4200:2600);
 }
 
-/* ===== РЕНДЕР ===== */
+/* ===== ДОКУМЕНТЫ ===== */
+function statusText(id){
+  var s=ST.status[id];
+  return s==='ok'?'файл опубликован':s==='miss'?'файл не найден':'наличие не проверено';
+}
 function renderDocs(){
   var host=E('docList');if(!host)return;
-  var total=0;
+  host.className='dgrid'+(ST.view==='compact'?' compact':'');
   host.innerHTML=DOCS.map(function(d){
-    var vis=d.cl.filter(matches);
-    total+=vis.length;
-    var st=ST.status[d.id];
-    var stTxt=st==='ok'?'файл опубликован':st==='miss'?'файл не найден':'наличие не проверено';
-    return '<article class="doc rv'+(ST.closed[d.id]?' closed':'')+'" id="'+d.id+'" style="--dc:'+d.c+';--dch:'+d.ch+';--dg:'+d.g+'">'+
-    '<div class="doc-grid">'+
-      '<div class="doc-l">'+
-        '<div class="doc-n"><span class="num">'+d.n+'</span>'+esc(d.tag)+'</div>'+
-        '<h3>'+esc(d.title)+'</h3>'+
-        '<p class="doc-d">'+esc(d.d)+'</p>'+
-        '<div class="doc-meta">'+d.meta.map(function(m,i){return '<span class="mchip'+(i===0?' hl':'')+'">'+esc(m)+'</span>'}).join('')+'</div>'+
-        '<div class="file"><span class="file-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h3"/></svg></span>'+
-        '<span class="file-t"><b>'+esc(d.file)+'</b><span>docx · '+d.sections+' разделов · '+esc(stTxt)+'</span></span></div>'+
-        '<div class="doc-acts">'+
-          '<a class="btn dl" href="'+d.href+'" download="'+esc(d.file)+'" data-dl="'+d.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Скачать .docx</a>'+
-          '<a class="btn bg2 sm" href="'+d.href+'" target="_blank" rel="noopener">Открыть</a>'+
-          '<button class="btn bg2 sm" type="button" data-copy="'+d.id+'">Ссылка</button>'+
-        '</div>'+
-      '</div>'+
-      '<div class="doc-r">'+
-        '<div class="doc-rh"><span>Состав по разделам</span><button class="tg" type="button" data-tg="'+d.id+'" aria-label="Свернуть или развернуть пункты">▾</button></div>'+
-        '<ul class="clauses" style="max-height:'+(ST.closed[d.id]?'0':'2600px')+'">'+
-          (vis.length?vis.map(function(c){
-            return '<li class="clause"><span class="cn">'+esc(c[0])+'</span><div><b>'+hl(c[1])+'</b><p>'+hl(c[2])+'</p></div></li>';
-          }).join(''):'<li class="nomatch">По запросу «'+esc(ST.q)+'» в этом документе пунктов не найдено.</li>')+
-        '</ul>'+
-      '</div>'+
-    '</div></article>';
+    var acts='<div class="dc-acts">'+
+      '<a class="btn dl" href="'+d.href+'" download="'+esc(d.file)+'" data-dl="'+d.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Скачать .docx</a>'+
+      '<a class="btn bg2 sm" href="'+d.href+'" target="_blank" rel="noopener">Открыть</a>'+
+      '<button class="btn bg2 sm" type="button" data-copy="'+d.id+'">Ссылка</button></div>';
+    var file='<div class="dc-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h3"/></svg>'+
+      '<span><b>'+esc(d.file)+'</b><span>docx · '+d.sections+' разделов · '+esc(statusText(d.id))+'</span></span></div>';
+    var top='<div class="dc-top"><span class="dc-n">'+d.n+'</span><span class="dc-tag">'+esc(d.tag)+'</span></div>';
+    var body='<h3>'+esc(d.title)+'</h3><p class="dc-d">'+esc(d.d)+'</p>';
+    var style='--dc:'+d.c+';--dch:'+d.ch+';--dg:'+d.g;
+    if(ST.view==='compact'){
+      return '<article class="dcard rv" id="'+d.id+'" style="'+style+'">'+top+
+        '<div class="dc-body">'+body+'</div><div class="dc-right">'+file+acts+'</div></article>';
+    }
+    return '<article class="dcard rv" id="'+d.id+'" style="'+style+'">'+top+body+file+acts+'</article>';
   }).join('');
-  var cnt=E('qCnt');
-  if(cnt)cnt.textContent=ST.q.trim()?(total+' совп.'):('30 пунктов');
-  bindDocs();
-  reveal();
+  bindDocs();reveal();
 }
 function bindDocs(){
-  $$('[data-tg]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var id=b.getAttribute('data-tg');
-      ST.closed[id]=!ST.closed[id];
-      renderDocs();
-    });
-  });
   $$('[data-copy]').forEach(function(b){
     b.addEventListener('click',function(){
       var d=byId(b.getAttribute('data-copy'));if(!d)return;
@@ -706,10 +681,7 @@ function bindDocs(){
 }
 function byId(id){var r=null;DOCS.forEach(function(d){if(d.id===id)r=d});return r}
 function absUrl(href){
-  try{
-    if(location.protocol==='file:')return href;
-    return new URL(href,location.href).href;
-  }catch(e){return href}
+  try{if(location.protocol==='file:')return href;return new URL(href,location.href).href}catch(e){return href}
 }
 function renderChips(){
   var host=E('chips');if(!host)return;
@@ -718,27 +690,6 @@ function renderChips(){
     var label=st==='ok'?'готов':st==='miss'?'не загружен':'не проверен';
     return '<span class="fchip '+st+'"><i></i>'+esc(d.file)+' · '+label+'</span>';
   }).join('');
-}
-function renderTerms(){
-  var host=E('terms');if(!host)return;
-  host.innerHTML=TERMS.map(function(t){
-    return '<div class="term rv" style="--tc:'+t.c+';--tg:'+t.g+'">'+
-    '<span class="term-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+t.i+'</svg></span>'+
-    '<h4>'+esc(t.t)+'</h4><p>'+esc(t.x)+'</p><span class="ref">'+esc(t.r)+'</span></div>';
-  }).join('');
-}
-function renderFaq(){
-  var host=E('faqList');if(!host)return;
-  host.innerHTML=FAQ.map(function(f,i){
-    return '<div class="fq rv"><button class="fq-q" type="button"><span>'+esc(f[0])+'</span><span class="fq-i">+</span></button><div class="fq-a"><div class="fq-a-in">'+f[1]+'</div></div></div>';
-  }).join('');
-  $$('.fq-q').forEach(function(b){
-    b.addEventListener('click',function(){
-      var p=b.parentElement,was=p.classList.contains('open');
-      $$('.fq').forEach(function(x){x.classList.remove('open')});
-      if(!was)p.classList.add('open');
-    });
-  });
 }
 
 /* ===== СКАЧИВАНИЕ ===== */
@@ -749,23 +700,21 @@ function saveBlob(blob,name){
   setTimeout(function(){URL.revokeObjectURL(u)},2000);
 }
 function download(d,silent){
-  var url=d.href;
   if(typeof fetch!=='function'||location.protocol==='file:'){
-    window.location.href=url;
-    return Promise.resolve(true);
+    window.location.href=d.href;return Promise.resolve(true);
   }
-  return fetch(url,{cache:'no-store'}).then(function(r){
+  return fetch(d.href,{cache:'no-store'}).then(function(r){
     if(!r.ok)throw new Error('HTTP '+r.status);
     return r.blob();
   }).then(function(b){
     if(b&&b.size<200)throw new Error('empty');
     saveBlob(b,d.file);
-    ST.status[d.id]='ok';renderChips();
+    ST.status[d.id]='ok';renderChips();renderDocs();
     if(!silent)toast('«'+d.file+'» скачан');
     return true;
   }).catch(function(){
-    ST.status[d.id]='miss';renderChips();
-    if(!silent)toast('Файл «'+d.file+'» недоступен. Откройте его в новой вкладке или напишите — пришлю вручную.',true);
+    ST.status[d.id]='miss';renderChips();renderDocs();
+    if(!silent)toast('Файл «'+d.file+'» недоступен. Откройте в новой вкладке или напишите — пришлю вручную.',true);
     return false;
   });
 }
@@ -795,7 +744,7 @@ function checkFiles(){
       done++;renderChips();
       if(done===DOCS.length){
         renderDocs();
-        toast(ok===3?'Все три файла опубликованы и готовы к скачиванию':('Опубликовано '+ok+' из 3. Остальные ещё не загружены в репозиторий.'),ok!==3);
+        toast(ok===3?'Все три файла опубликованы и готовы к скачиванию':('Опубликовано '+ok+' из 3. Остальные ещё не загружены.'),ok!==3);
       }
     });
   });
@@ -812,6 +761,93 @@ function fb(t,ok){
   document.body.removeChild(a);
 }
 
+/* ===== КЛЮЧЕВЫЕ УСЛОВИЯ: список + разбор ===== */
+function visibleTerms(){
+  var out=[];
+  TERMS.forEach(function(t,i){if(ST.tg==='all'||t.g===ST.tg)out.push({t:t,i:i})});
+  return out;
+}
+function groupName(k){var n=k;TGROUPS.forEach(function(g){if(g.k===k)n=g.n});return n}
+function renderFilter(){
+  var host=E('tfilter');if(!host)return;
+  host.innerHTML=TGROUPS.map(function(g){
+    var n=g.k==='all'?TERMS.length:TERMS.filter(function(t){return t.g===g.k}).length;
+    if(!n)return '';
+    return '<button type="button" data-g="'+g.k+'"'+(ST.tg===g.k?' class="on"':'')+'>'+esc(g.n)+'<span class="n">'+n+'</span></button>';
+  }).join('');
+  $$('#tfilter button').forEach(function(b){
+    b.addEventListener('click',function(){
+      ST.tg=b.getAttribute('data-g');
+      var v=visibleTerms();
+      ST.ti=v.length?v[0].i:0;
+      renderFilter();renderTerms();
+    });
+  });
+}
+function renderTerms(){
+  var list=E('tlist'),det=E('tdetail');if(!list)return;
+  var vis=visibleTerms();
+  if(!vis.some(function(x){return x.i===ST.ti})&&vis.length)ST.ti=vis[0].i;
+  list.innerHTML=vis.map(function(o){
+    var t=o.t,on=o.i===ST.ti;
+    return '<div class="titem'+(on?' on':'')+'" style="--tc:'+t.c+';--tg:'+t.tg+'">'+
+      '<button class="trow" type="button" data-t="'+o.i+'">'+
+        '<span class="trow-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+t.i+'</svg></span>'+
+        '<span class="trow-t"><b>'+esc(t.t)+'</b><small>'+esc(groupName(t.g))+' · '+esc(t.r)+'</small></span>'+
+        '<span class="trow-c">›</span>'+
+      '</button>'+
+      '<div class="trow-d"><p>'+esc(t.x)+'</p><div class="td-p" style="--tc:'+t.c+';margin-top:11px;margin-bottom:0"><b>Что это значит</b>'+esc(t.p)+'</div></div>'+
+    '</div>';
+  }).join('');
+  $$('#tlist .trow').forEach(function(b){
+    b.addEventListener('click',function(){ST.ti=+b.getAttribute('data-t');renderTerms()});
+  });
+  if(det){
+    var t=TERMS[ST.ti];
+    if(t){
+      det.style.setProperty('--tc',t.c);
+      det.style.setProperty('--tg',t.tg);
+      var pos=0;vis.forEach(function(o,k){if(o.i===ST.ti)pos=k});
+      det.innerHTML='<span class="td-g">'+esc(groupName(t.g))+'</span>'+
+        '<span class="td-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+t.i+'</svg></span>'+
+        '<h3>'+esc(t.t)+'</h3>'+
+        '<p class="td-x">'+esc(t.x)+'</p>'+
+        '<div class="td-p"><b>Что это значит</b>'+esc(t.p)+'</div>'+
+        '<span class="td-r">'+esc(t.r)+'</span>'+
+        '<div class="td-nav"><button type="button" id="tPrev">← Предыдущий</button><span class="td-count">'+(pos+1)+' / '+vis.length+'</span><button type="button" id="tNext">Следующий →</button></div>';
+      var pv=E('tPrev'),nx=E('tNext');
+      if(pv)pv.addEventListener('click',function(){move(-1)});
+      if(nx)nx.addEventListener('click',function(){move(1)});
+    }
+  }
+}
+function move(dir){
+  var vis=visibleTerms();if(!vis.length)return;
+  var pos=0;vis.forEach(function(o,k){if(o.i===ST.ti)pos=k});
+  pos=(pos+dir+vis.length)%vis.length;
+  ST.ti=vis[pos].i;renderTerms();
+  var el=E('tlist');
+  if(el&&window.innerWidth<=1180){
+    var row=el.querySelectorAll('.titem')[pos];
+    if(row)row.scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'});
+  }
+}
+
+/* ===== FAQ ===== */
+function renderFaq(){
+  var host=E('faqList');if(!host)return;
+  host.innerHTML=FAQ.map(function(f){
+    return '<div class="fq rv"><button class="fq-q" type="button"><span>'+esc(f[0])+'</span><span class="fq-i">+</span></button><div class="fq-a"><div class="fq-a-in">'+f[1]+'</div></div></div>';
+  }).join('');
+  $$('.fq-q').forEach(function(b){
+    b.addEventListener('click',function(){
+      var p=b.parentElement,was=p.classList.contains('open');
+      $$('.fq').forEach(function(x){x.classList.remove('open')});
+      if(!was)p.classList.add('open');
+    });
+  });
+}
+
 /* ===== ПРОЧЕЕ ===== */
 function reveal(){
   if(!('IntersectionObserver' in window)){$$('.rv').forEach(function(e){e.classList.add('in')});return}
@@ -820,38 +856,40 @@ function reveal(){
 }
 function init(){
   E('year').textContent=String(new Date().getFullYear());
-  var items=[['ДОКУМЕНТОВ','3',''],['РАЗДЕЛОВ','30',''],['ФОРМАТ','.DOCX','s'],
-   ['NDA','МОЖНО ПЕРВЫМ','p'],['НЕУСТОЙКА','НЕ УСТАНОВЛЕНА','g'],
-   ['ПОДПИСАНИЕ','ЧЕРЕЗ ЭДО','s'],['СПОРЫ','АС РОСТОВСКОЙ ОБЛАСТИ',''],['ЗАКАЗЧИКИ','ЮРЛИЦА И ИП','g']];
+  var items=[['ДОКУМЕНТОВ','3',''],['ПОРЯДОК','ДОГОВОР → ПРИЛОЖЕНИЯ','s'],
+   ['NDA','ДО ПЕРЕДАЧИ ДАННЫХ','p'],['ФОРМАТ','.DOCX',''],
+   ['НЕУСТОЙКА','НЕ УСТАНОВЛЕНА','g'],['ПОДПИСАНИЕ','ЧЕРЕЗ ЭДО','s'],
+   ['СПОРЫ','АС РОСТОВСКОЙ ОБЛАСТИ',''],['ЗАКАЗЧИКИ','ЮРЛИЦА И ИП','g']];
   var g='<div class="tkg">'+items.map(function(x){return '<span class="tk">'+x[0]+' <b class="'+(x[2]||'')+'">'+x[1]+'</b><span class="d">◆</span></span>'}).join('')+'</div>';
   E('tick').innerHTML=g+g;
 
-  renderDocs();renderChips();renderTerms();renderFaq();reveal();
+  renderDocs();renderChips();renderFilter();renderTerms();renderFaq();reveal();
 
-  var q=E('q'),qt;
-  q.addEventListener('input',function(){
-    clearTimeout(qt);
-    qt=setTimeout(function(){ST.q=q.value;renderDocs()},160);
+  $$('#viewSeg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      ST.view=b.getAttribute('data-v');
+      $$('#viewSeg button').forEach(function(x){x.classList.toggle('on',x===b)});
+      renderDocs();
+    });
   });
   E('check').addEventListener('click',checkFiles);
   E('dlAll').addEventListener('click',downloadAll);
   E('dlAllHero').addEventListener('click',downloadAll);
   E('copyLinks').addEventListener('click',function(){
-    var txt=DOCS.map(function(d){return d.title+' — '+absUrl(d.href)}).join('\n');
-    copyText(txt,'Ссылки на все три документа скопированы');
-  });
-  E('toggleAll').addEventListener('click',function(){
-    var anyOpen=DOCS.some(function(d){return !ST.closed[d.id]});
-    DOCS.forEach(function(d){ST.closed[d.id]=anyOpen});
-    E('toggleAll').textContent=anyOpen?'Развернуть пункты':'Свернуть пункты';
-    renderDocs();
-  });
-  E('reset').addEventListener('click',function(){
-    ST.q='';ST.closed={};q.value='';
-    E('toggleAll').textContent='Свернуть пункты';
-    renderDocs();toast('Поиск сброшен, пункты развёрнуты');
+    copyText(DOCS.map(function(d){return d.title+' — '+absUrl(d.href)}).join('\n'),'Ссылки на все три документа скопированы');
   });
   E('print').addEventListener('click',function(){window.print()});
+
+  document.addEventListener('keydown',function(e){
+    var tag=(e.target.tagName||'').toLowerCase();
+    if(tag==='input'||tag==='textarea')return;
+    var sec=E('terms');
+    if(!sec)return;
+    var r=sec.getBoundingClientRect();
+    if(r.top>window.innerHeight||r.bottom<0)return;
+    if(e.key==='ArrowDown'){e.preventDefault();move(1)}
+    if(e.key==='ArrowUp'){e.preventDefault();move(-1)}
+  });
 
   var burger=E('burger'),mpanel=E('mpanel');
   function closeMenu(){burger.classList.remove('open');mpanel.classList.remove('open')}
