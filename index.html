@@ -66,7 +66,6 @@ header.scrolled{border-bottom-color:var(--line2);box-shadow:0 10px 34px rgba(0,0
 .progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--sand),var(--brass),var(--teal));box-shadow:0 0 10px rgba(201,162,39,.6);transition:width .1s linear}
 .nav{height:var(--nav);display:flex;align-items:center;gap:14px}
 
-/* ===== ЛОГОТИП ===== */
 .brand{display:flex;align-items:center;gap:12px;color:var(--text);flex:none;position:relative}
 .mark{width:38px;height:38px;flex:none;border-radius:11px;
   background:linear-gradient(150deg,#E8CE79 0%,var(--brass) 55%,#A8801A 100%);
@@ -88,6 +87,8 @@ header.scrolled{border-bottom-color:var(--line2);box-shadow:0 10px 34px rgba(0,0
 .links a.on::after{content:"";position:absolute;left:10px;right:10px;bottom:1px;height:1px;background:var(--brass)}
 .links a.hot{color:var(--brass-hi);border:1px solid rgba(201,162,39,.34);background:rgba(201,162,39,.08)}
 .links a.hot::after{display:none}
+.links a.ext{color:var(--sand)}
+.links a.ext:hover{color:var(--brass-hi)}
 .navcta{flex:none;padding:8px 16px;border-radius:7px;font-size:12.5px;font-weight:700;color:#12100A;
   background:linear-gradient(135deg,var(--sand),var(--brass));transition:.16s;white-space:nowrap}
 .navcta:hover{box-shadow:0 6px 22px rgba(201,162,39,.4);transform:translateY(-1px)}
@@ -100,7 +101,8 @@ header.scrolled{border-bottom-color:var(--line2);box-shadow:0 10px 34px rgba(0,0
 .mpanel.open{display:flex}
 .mpanel a{padding:11px 9px;font-size:14.5px;font-weight:500;color:var(--muted);border-radius:7px}
 .mpanel a:hover{background:var(--surface2);color:var(--text)}
-.mpanel .navcta{margin-top:8px;text-align:center}
+.mpanel a.ext{color:var(--sand)}
+.mpanel .navcta{margin-top:8px;text-align:center;color:#12100A}
 
 .ticker{margin-top:var(--nav);border-bottom:1px solid var(--line);background:rgba(18,22,28,.7);overflow:hidden;position:relative}
 .ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:70px;z-index:2;pointer-events:none}
@@ -139,7 +141,6 @@ h3{font:600 17px/1.35 var(--serif);margin-bottom:8px}
 .bg:hover{border-color:var(--brass);color:var(--brass-soft);transform:translateY(-2px)}
 .sm{padding:8px 14px;font-size:12.5px;border-radius:7px}
 
-/* HERO */
 #hero{padding-top:52px;padding-bottom:70px}
 .hgrid{display:grid;grid-template-columns:1.04fr .96fr;gap:46px;align-items:center}
 .eyebrow{font:500 11px var(--mono);letter-spacing:1.7px;color:var(--brass);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
@@ -464,16 +465,12 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .step input{flex:1;text-align:center;font:600 13px var(--mono);background:var(--ink2);border:1px solid var(--line2);border-radius:7px;padding:6px;color:var(--text)}
 .step input:focus{border-color:var(--brass);outline:none}
 .cacts{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}
-.res-top{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
-.rc{background:var(--ink2);border:1px solid var(--line);border-radius:9px;padding:14px 15px;position:relative;overflow:hidden}
-.rc::after{content:"";position:absolute;top:0;left:14px;right:14px;height:1px;background:var(--rc,var(--brass));opacity:.75}
+.res-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.rc{background:var(--ink2);border:1px solid var(--line);border-radius:9px;padding:16px 17px;position:relative;overflow:hidden}
+.rc::after{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:var(--rc,var(--brass));opacity:.75}
 .rcl{font:500 10px var(--mono);letter-spacing:.7px;text-transform:uppercase;color:var(--dim)}
-.rcv{font:700 25px var(--mono);margin-top:6px;color:var(--rc,var(--text));transition:color .3s}
+.rcv{font:700 28px var(--mono);margin-top:6px;color:var(--rc,var(--text));transition:color .3s}
 .rcs{font-size:10.5px;color:var(--dim);margin-top:3px}
-.save{display:flex;align-items:center;gap:10px;padding:12px 15px;border-radius:9px;border:1px solid rgba(111,158,107,.4);background:rgba(111,158,107,.07);margin-bottom:16px}
-.save svg{width:18px;height:18px;color:var(--sage);flex:none}
-.save-t{font-size:13px;color:var(--muted)}
-.save-t b{color:var(--sage);font-family:var(--mono)}
 .incl{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
 .incl li{display:flex;gap:9px;font-size:12.5px;color:var(--muted);padding:5px 0;line-height:1.5;border-bottom:1px dashed var(--line)}
 .incl svg{width:13px;height:13px;flex:none;margin-top:3px;color:var(--sage)}
@@ -548,6 +545,29 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .fq-a-in{padding:14px 0 18px;font-size:13.5px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);margin:0 19px}
 .fq-a-in b{color:var(--text);font-weight:600}
 
+/* ===== ДОГОВОРЫ ===== */
+#docs{background:linear-gradient(180deg,rgba(91,127,166,.05),transparent 65%)}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+.doc{position:relative;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--dc);border-radius:12px;padding:22px;display:flex;flex-direction:column;overflow:hidden;transition:.22s}
+.doc::after{content:"";position:absolute;top:-70px;right:-60px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,var(--dg),transparent 66%);pointer-events:none}
+.doc:hover{transform:translateY(-4px);border-color:var(--line2);border-top-color:var(--dc);box-shadow:0 18px 42px rgba(0,0,0,.45)}
+.doc-n{font:600 9.5px var(--mono);letter-spacing:1.3px;text-transform:uppercase;color:var(--dc);margin-bottom:9px;position:relative}
+.doc h4{font:600 17px var(--serif);margin-bottom:8px;position:relative}
+.doc > p{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:13px;position:relative}
+.doc ul{list-style:none;margin-bottom:14px;position:relative;flex:1}
+.doc li{display:flex;gap:9px;font-size:12px;color:var(--muted);padding:4px 0;line-height:1.5}
+.doc li svg{width:12px;height:12px;flex:none;margin-top:4px;color:var(--dc)}
+.doc-m{font:500 10px var(--mono);color:var(--dim);padding-top:11px;border-top:1px dashed var(--line2);margin-bottom:14px;position:relative;line-height:1.6}
+.doc-btn{position:relative;width:100%;justify-content:center;padding:10px;border-radius:8px;font-size:12.5px;font-weight:700;border:1px solid var(--dc);color:var(--dc);display:inline-flex;align-items:center;gap:7px;transition:.16s}
+.doc-btn:hover{background:var(--dc);color:#12100A}
+.doc-btn svg{width:13px;height:13px}
+.docs-bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(201,162,39,.08),rgba(62,142,138,.05));border:1px solid rgba(201,162,39,.3);border-radius:12px;padding:20px 24px}
+.docs-bar .i{width:44px;height:44px;flex:none;border-radius:11px;display:grid;place-items:center;color:var(--brass);border:1px solid rgba(201,162,39,.45);background:rgba(201,162,39,.08)}
+.docs-bar .i svg{width:21px;height:21px}
+.docs-bar .t{flex:1;min-width:230px}
+.docs-bar .t b{display:block;font:600 15px var(--serif);margin-bottom:3px}
+.docs-bar .t span{font-size:12.5px;color:var(--muted);line-height:1.55}
+
 .cta{background:linear-gradient(150deg,rgba(201,162,39,.1),rgba(62,142,138,.05));border:1px solid rgba(201,162,39,.35);border-radius:14px;padding:34px;text-align:center;position:relative;overflow:hidden}
 .cta::before{content:"";position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:400px;height:300px;background:radial-gradient(circle,rgba(201,162,39,.13),transparent 66%);pointer-events:none}
 .cta h2{margin-bottom:12px}
@@ -577,9 +597,8 @@ footer{border-top:1px solid var(--line);padding:24px 0}
   .preview-col{position:static;max-width:420px;margin:0 auto}
   .calc{grid-template-columns:1fr}
   .cleft{position:static;max-height:none}
-  .tariffs,.pain,.sec-grid,.sol-grid,.read-guide{grid-template-columns:1fr}
+  .tariffs,.pain,.sec-grid,.sol-grid,.read-guide,.docs{grid-template-columns:1fr}
   .contacts{grid-template-columns:1fr 1fr}
-  .res-top{grid-template-columns:1fr 1fr}
   .incl{grid-template-columns:1fr}
   .sig-kpis,.mode-facts{grid-template-columns:1fr}
   .pipe-track{grid-template-columns:1fr 1fr;gap:20px}
@@ -601,7 +620,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 @media(max-width:640px){
   .wrap{padding:0 18px}
   section{padding:56px 0}
-  .contacts,.case-nums{grid-template-columns:1fr}
+  .contacts,.case-nums,.res-top{grid-template-columns:1fr}
   .cta{padding:24px 18px}
   .dcard{grid-template-columns:38px 1fr;gap:12px}
   .dgo{grid-column:1/-1;justify-content:center}
@@ -629,9 +648,9 @@ footer{border-top:1px solid var(--line);padding:24px 0}
   body{background:#fff;color:#111}
   body::before,body::after,.bg-aurora{display:none}
   section{border-top:1px solid #ccc;padding:20px 0;break-inside:avoid}
-  .card,.panel,.tar,.rc,.sec-card,.case,.cta,.cc,.pcard,.solution,.pipe,.pilot,.sig,.dcard,.rg,.mf,.growth,.gc-f{background:#fff!important;border-color:#ccc!important;color:#111!important}
+  .card,.panel,.tar,.rc,.sec-card,.case,.cta,.cc,.pcard,.solution,.pipe,.pilot,.sig,.dcard,.rg,.mf,.growth,.gc-f,.doc,.docs-bar{background:#fff!important;border-color:#ccc!important;color:#111!important}
   h1,h2,h3,h4,.rcv,.tar-v{color:#111!important}
-  p,.lead,.note,.tar-list li,.incl li{color:#333!important}
+  p,.lead,.note,.tar-list li,.incl li,.doc li{color:#333!important}
   .calc,.demo-grid,.hgrid{grid-template-columns:1fr}
 }
 </style>
@@ -658,6 +677,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       <a href="#security" data-s="security">Данные</a>
       <a href="#process" data-s="process">Внедрение</a>
       <a href="#faq" data-s="faq">Вопросы</a>
+      <a href="documents.html" class="ext">Договоры ↗</a>
     </nav>
     <a class="navcta desk" href="#cta">Обсудить запуск</a>
     <button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button>
@@ -668,6 +688,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
   <a href="#demo">Демо-версии отчётов</a><a href="#losses">Список потерь</a><a href="#pipe">Обновление данных</a>
   <a href="#tariffs">Тарифы</a><a href="#calc">Расчёт</a>
   <a href="#security">Данные</a><a href="#process">Внедрение</a><a href="#case">Кейс</a><a href="#faq">Вопросы</a>
+  <a href="documents.html" class="ext">Договоры и документы ↗</a>
   <a class="navcta" href="#cta">Обсудить запуск</a>
 </div>
 
@@ -907,7 +928,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
     <div class="head rv">
       <div class="snum">05 · Тарифы подписки</div>
       <h2>Три уровня: данные, аналитика, направление</h2>
-      <p class="lead">Разовая сборка сайта плюс ежемесячное сопровождение. Сборка оплачивается один раз, дальше — только подписка. Годовая оплата даёт скидку 15%. Расчёт под ваши параметры — в калькуляторе ниже.</p>
+      <p class="lead">Разовая сборка сайта плюс ежемесячное сопровождение. Сборка оплачивается один раз, дальше — только подписка. Оплата помесячно, при годовой оплате подписка дешевле на 15%. Расчёт под ваши параметры — в калькуляторе ниже.</p>
     </div>
     <div class="tariffs">
       <div class="tar rv" style="--tc:var(--slate)">
@@ -1005,7 +1026,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
           <div class="swrow"><span class="lb">Регламенты и обучение<small>коридоры ДРР, стоп по стоку, инструкции</small></span><span class="sw"><input type="checkbox" id="cReg"><span class="sl"></span></span></div>
           <div class="swrow"><span class="lb">ИИ-проверка карточек<small>фото, габариты, категории, названия</small></span><span class="sw"><input type="checkbox" id="cAi"><span class="sl"></span></span></div>
           <div class="swrow"><span class="lb">Свой домен клиента<small>сайт на адресе вашей компании</small></span><span class="sw"><input type="checkbox" id="cDom"><span class="sl"></span></span></div>
-          <div class="swrow"><span class="lb">Годовая оплата<small>скидка 15% на подписку</small></span><span class="sw"><input type="checkbox" id="cYear"><span class="sl"></span></span></div>
+          <div class="swrow"><span class="lb">Годовая оплата<small>скидка 15% на ежемесячный платёж</small></span><span class="sw"><input type="checkbox" id="cYear"><span class="sl"></span></span></div>
         </div>
         <div class="cacts">
           <button class="btn bg sm" id="cReset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Сброс</button>
@@ -1016,9 +1037,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         <div class="res-top">
           <div class="rc" style="--rc:var(--sand)"><div class="rcl">Сборка сайта · разово</div><div class="rcv" id="rSetup">—</div><div class="rcs" id="rSetupSub">—</div></div>
           <div class="rc" style="--rc:var(--brass)"><div class="rcl">Подписка · в месяц</div><div class="rcv" id="rMonth">—</div><div class="rcs" id="rMonthSub">—</div></div>
-          <div class="rc" style="--rc:var(--sage)"><div class="rcl">Первый год · итого</div><div class="rcv" id="rYear">—</div><div class="rcs" id="rYearSub">—</div></div>
         </div>
-        <div class="save" id="rSave" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div class="save-t">Годовая оплата: экономия <b id="rSaveVal">—</b> за 12 месяцев</div></div>
         <div class="gt" style="margin-top:4px">Что входит в конфигурацию</div>
         <ul class="incl" id="rIncl"></ul>
         <div class="gt" style="margin-top:20px">Из чего складывается цена</div>
@@ -1053,7 +1072,6 @@ footer{border-top:1px solid var(--line);padding:24px 0}
           <tr><td>Фильтры и сценарии «что если»</td><td class="p">частично</td><td class="p">частично</td><td class="own y">✓</td><td class="y">✓</td></tr>
           <tr class="money"><td>Внедрение · разово</td><td class="p">0 ₽</td><td class="p">0 ₽</td><td class="own y">от 60 000 ₽</td><td class="exp">от 500 000 ₽</td></tr>
           <tr class="money"><td>Обслуживание · в месяц</td><td class="p">лицензия Office</td><td class="p">тариф Workspace</td><td class="own y">от 25 000 ₽</td><td class="exp">от 100 000 ₽</td></tr>
-          <tr class="money"><td>Первый год владения</td><td class="p">лицензия Office</td><td class="p">тариф Workspace</td><td class="own y">от 360 000 ₽</td><td class="exp">от 1 700 000 ₽</td></tr>
           <tr><td>Лицензии на пользователей</td><td class="p">есть</td><td class="p">есть</td><td class="own y">нет</td><td class="exp">есть, на каждого</td></tr>
           <tr><td>Зависимость от ушедшего из РФ вендора</td><td class="p">частично</td><td class="p">да</td><td class="own y">нет</td><td class="n">да</td></tr>
           <tr><td>Запуск без IT-отдела и серверов</td><td class="y">✓</td><td class="y">✓</td><td class="own y">✓</td><td class="n">—</td></tr>
@@ -1062,7 +1080,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         </table>
       </div>
     </div>
-    <p class="note">Первый год владения: BI — 500 000 ₽ внедрение + 100 000 ₽ × 12 месяцев. Свой сайт — 60 000 ₽ сборка + 25 000 ₽ × 12 месяцев. Лицензии и работа IT-отдела в расчёт BI не включены: с ними разрыв больше.</p>
+    <p class="note">Стоимость внедрения и обслуживания BI указана по открытым прайсам сервисов аналитики. Лицензии на пользователей и работа IT-отдела в эти суммы не включены — с ними разрыв больше.</p>
   </div>
 </section>
 
@@ -1172,6 +1190,71 @@ footer{border-top:1px solid var(--line);padding:24px 0}
   </div>
 </section>
 
+<!-- ДОГОВОРЫ -->
+<section id="docs">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="snum">12 · Правовая база сотрудничества</div>
+      <h2>Договоры и документы</h2>
+      <p class="lead">Три документа, на которых строится работа. Базовый договор подписывается один раз, спецификация — под каждый контур работ, NDA можно подписать до договора, чтобы законно передать выгрузки на пилоте. Тексты открыты, файлы .docx скачиваются на странице документов.</p>
+    </div>
+
+    <div class="docs">
+      <div class="doc rv" style="--dc:var(--brass);--dg:rgba(201,162,39,.12)">
+        <div class="doc-n">Документ 01 · базовый</div>
+        <h4>Договор оказания услуг</h4>
+        <p>Определяет правила работы на весь срок сотрудничества: предмет, приёмку, интеллектуальные права, конфиденциальность, пределы ответственности.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Заказчики — юридические лица и ИП</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Оплата: предоплата сборки 50/50, подписка за период вперёд</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Ответственность ограничена тремя последними расчётными периодами</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Споры — в Арбитражном суде Ростовской области</span></li>
+        </ul>
+        <div class="doc-m">docx · 13 разделов · подписывается первым или вместе с NDA</div>
+        <a class="doc-btn" href="documents.html#dogovor">Открыть документ
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+
+      <div class="doc rv" style="--dc:var(--slate);--dg:rgba(91,127,166,.12)">
+        <div class="doc-n">Документ 02 · на каждую услугу</div>
+        <h4>Дополнительное соглашение</h4>
+        <p>Спецификация под конкретную задачу: состав отчётов, источники данных, сроки сборки, стоимость и режим обновления. Подписывается на каждый контур работ.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Состав отчётов и периодичность обновления</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Уровень защиты данных — один из трёх, с описанием в тексте</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>SLA по исправлению ошибок в отчётах</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Минимальный срок подписки — 3 месяца</span></li>
+        </ul>
+        <div class="doc-m">docx · 10 разделов · заполняется под клиента</div>
+        <a class="doc-btn" href="documents.html#spec">Открыть документ
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+
+      <div class="doc rv" style="--dc:var(--plum);--dg:rgba(138,110,158,.12)">
+        <div class="doc-n">Документ 03 · конфиденциальность</div>
+        <h4>Соглашение о неразглашении</h4>
+        <p>NDA: что считается конфиденциальной информацией, как хранятся доступы и ключи, обособление данных клиента, срок обязательств и порядок возврата.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Подписывается и до договора — покрывает данные на пилоте</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Ключи отзываются в любой момент, копии удаляются за 3 рабочих дня</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Данные клиента хранятся обособленно от других клиентов</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Обязательства действуют 5 лет после прекращения работы</span></li>
+        </ul>
+        <div class="doc-m">docx · 7 разделов · отдельный лист</div>
+        <a class="doc-btn" href="documents.html#nda">Открыть документ
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="docs-bar rv">
+      <span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h3"/></svg></span>
+      <div class="t"><b>Полные тексты и файлы для скачивания</b><span>На странице документов лежат все три документа целиком и файлы .docx. Читайте до разговора — так на созвоне останутся только вопросы по существу.</span></div>
+      <a class="btn bp" href="documents.html">Перейти к документам
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section id="cta">
   <div class="wrap">
@@ -1198,7 +1281,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> <b>Индивидуальный предприниматель Шумелкин Евгений Александрович</b></span>
-    <span>shumelkin-audit.ru · <a href="https://eshumelkin.ru" target="_blank" rel="noopener">портфолио</a> · <a href="Formaschool-Audit.html" target="_blank" rel="noopener">аудит бренда</a></span>
+    <span>shumelkin-audit.ru · <a href="documents.html">договоры</a> · <a href="https://eshumelkin.ru" target="_blank" rel="noopener">портфолио</a> · <a href="Formaschool-Audit.html" target="_blank" rel="noopener">аудит бренда</a></span>
   </div>
 </footer>
 
@@ -1646,7 +1729,7 @@ function calc(){
   var monthNet=month-disc;
   var setupM=(S.start===1?1.25:1)*(1+(platM-1)*0.5+(skuM-1)*0.6)+extraDash*0.12+(S.reg?0.15:0)+(S.ai?0.12:0)+(S.dom?0.08:0);
   var setup=R(t.setup*setupM/1000)*1000;
-  return{t:t,month:month,disc:disc,monthNet:monthNet,setup:setup,yearTotal:setup+monthNet*12,save:disc*12,
+  return{t:t,month:month,disc:disc,monthNet:monthNet,setup:setup,
     parts:[['Базовый тариф «'+t.n+'»',t.base],
       ['Масштаб: '+fmt(S.sku)+' SKU · '+PLATN[S.plat-1]+' · '+FREQ[S.freq].n,scalePart],
       ['Дашборды сверх тарифа · '+extraDash+' шт',dashPart],
@@ -1666,6 +1749,7 @@ function inclList(){
   if(S.reg)L.push(['Регламенты','коридоры ДРР, стоп по стоку, обучение']);
   if(S.ai)L.push(['ИИ-проверка','фото, габариты, категории карточек']);
   if(S.dom)L.push(['Домен','сайт на адресе вашей компании']);
+  if(S.year)L.push(['Оплата','годовая, скидка 15% на ежемесячный платёж']);
   if(S.tier>=1){L.push(['Разбор','месячные выводы и приоритеты']);L.push(['Рекомендации','по цене и ассортименту'])}
   if(S.tier>=2){L.push(['Цикл','еженедельные задачи и контроль']);L.push(['Календарь','запуски и закупки под сезон'])}
   L.push(['Передача','код, файлы и документация при расторжении']);
@@ -1677,9 +1761,6 @@ function render(){
   id('rSetupSub').textContent='₽ разово · '+(S.start===1?'ускоренный запуск':'стандартный запуск');
   id('rMonth').textContent=fmt(c.monthNet);
   id('rMonthSub').textContent=S.year?'₽/мес при годовой оплате':'₽ в месяц';
-  id('rYear').textContent=fmt(c.yearTotal);
-  id('rYearSub').textContent='₽ · сборка + 12 месяцев';
-  if(c.save>0){id('rSave').hidden=false;id('rSaveVal').textContent=money(c.save)}else id('rSave').hidden=true;
   id('rIncl').innerHTML=inclList().map(function(x){return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>'+x[0]+':</b> '+x[1]+'</span></li>'}).join('');
   var rows=c.parts.filter(function(p){return Math.abs(p[1])>0}).map(function(p){return '<tr><td class="n">'+p[0]+'</td><td class="v">'+fmt(p[1])+' ₽</td></tr>'}).join('');
   rows+='<tr class="sum"><td>Подписка до скидки</td><td class="v">'+fmt(c.month)+' ₽</td></tr>';
@@ -1695,13 +1776,13 @@ function kpText(){
   L.push('СТОИМОСТЬ');
   L.push('Сборка сайта (разово): '+money(c.setup));
   L.push('Подписка: '+money(c.month)+(c.disc>0?' − скидка 15% ('+money(c.disc)+') = '+money(c.monthNet):'')+' в месяц');
-  L.push('Первый год итого: '+money(c.yearTotal));
-  if(c.save>0)L.push('Экономия за год при годовой оплате: '+money(c.save));
   L.push('Для сравнения: BI-сервис на рынке — внедрение от 500 000 ₽ + от 100 000 ₽/мес');L.push('');
   L.push('УСЛОВИЯ');
   L.push('Минимальный срок подписки — 3 месяца. Оплата помесячно, предоплата за месяц.');
   L.push('Расторжение — уведомление за 30 дней, код и файлы передаются заказчику.');
   L.push('Индивидуальный предприниматель, НДС не облагается. Договор, счёт, закрывающие документы, NDA.');L.push('');
+  L.push('ДОКУМЕНТЫ');
+  L.push('Договор, дополнительное соглашение и NDA: https://shumelkin-audit.ru/documents.html');L.push('');
   L.push('ДЕМО-ОТЧЁТЫ');
   DEMOS.forEach(function(d){L.push('— '+d.n+': https://shumelkin-audit.ru/'+d.f)});
   L.push('');L.push('Расчёт ориентировочный, фиксируется после просмотра образца выгрузки.');
@@ -1718,6 +1799,7 @@ var FAQ=[
  ['Наши цифры будут на публичном сайте?','Нет. Публичное портфолио — на вымышленных данных. Ваш отчёт лежит отдельным зашифрованным файлом: без пароля страница не показывает ничего, в исходном коде только шифротекст. Хотите совсем без внешнего контура — размещаю на вашем сервере или отдаю файлы целиком.'],
  ['Что будет, если вы уйдёте или заболеете?','Код, шаблоны и документация передаются вам по договору. Процесс описан и воспроизводим: любой аналитик с Excel продолжит вести систему по инструкции. В автоматическом режиме обновления идут по расписанию без моего участия. При расторжении передаю все файлы, доступы и методику расчётов — <b>вы не остаётесь с пустой ссылкой</b>.'],
  ['Можно протестировать перед тем, как брать надолго?','Да. <b>Пилотный месяц за 35 000 ₽</b>: подключаю до 2 кабинетов, собираю один рабочий контур, провожу обучение и отдаю первый список потерь. По итогам решаете, нужен ли сайт целиком. Стоимость пилота засчитывается в сборку при переходе на подписку.'],
+ ['Где посмотреть договор до подписания?','Все три документа открыты: договор оказания услуг, дополнительное соглашение (спецификация под ваш контур) и NDA. Тексты и файлы .docx — на странице <a href="documents.html">документов</a>. NDA можно подписать первым, чтобы передать выгрузки на пилоте ещё до основного договора.'],
  ['Сколько времени нужно от нашей команды?','На старте — образец выгрузки и 30 минут разговора. На внедрении — 2 часа на обучение и совместную настройку. Дальше — привычная выгрузка по регламенту, либо ничего, если подключён автоматический режим. Менять формат отчётов и ставить программы не нужно.'],
  ['Как оформляется оплата и договор?','Работаю как <b>индивидуальный предприниматель</b>: договор с перечнем работ и границами, счёт, закрывающие документы, NDA по запросу. НДС не облагается. Сборка — предоплата 50%, подписка — помесячно вперёд. Минимальный срок 3 месяца, расторжение с уведомлением за 30 дней.']
 ];
