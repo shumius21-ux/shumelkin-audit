@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Сайт с аналитикой для вашего бизнеса · Ozon, WB, Яндекс Маркет · Shumelkin Audit</title>
-<meta name="description" content="Делаем сайт с аналитикой по вашим данным: директор открывает ссылку и за 30 секунд видит, где теряются деньги. Ozon, Wildberries, Яндекс Маркет и 1С на одном адресе. Подписка от 25 000 ₽/мес.">
+<meta name="description" content="Делаем сайт с аналитикой по вашим данным: директор открывает ссылку и за 30 секунд видит, где теряются деньги. Ozon, Wildberries и Яндекс Маркет на одном адресе. Подписка от 25 000 ₽/мес.">
 <meta property="og:title" content="Сайт с аналитикой для вашего бизнеса · Shumelkin Audit">
 <meta property="og:description" content="Директор открывает ссылку и за 30 секунд видит, где теряются деньги. Пять демо-отчётов работают прямо в браузере.">
 <meta property="og:type" content="website">
@@ -22,6 +22,11 @@
   --brass:#C9A227; --brass-soft:#D9BC5E; --brass-hi:#F0D48A; --sand:#C2A878;
   --teal:#3E8E8A; --slate:#5B7FA6; --sage:#6F9E6B;
   --brick:#B4544C; --amber:#E0A32E; --plum:#8A6E9E; --steel:#6E7681;
+  --oz:#005BFF; --oz-hi:#5C9BFF;
+  --wb:#CB11AB; --wb-hi:#F062D0;
+  --ym:#FFCC00; --ym-hi:#FFE066;
+  --tg:#29A9EB; --tg-hi:#7FD0F7;
+  --max:#8B5CF6; --max-hi:#C4B5FD;
   --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
   --sans:'Golos Text','Inter',-apple-system,'Segoe UI',Arial,sans-serif;
   --mono:'IBM Plex Mono',Consolas,'Courier New',monospace;
@@ -41,13 +46,14 @@ input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:3px}
 .wrap{max-width:1260px;margin:0 auto;padding:0 26px}
 .num{font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.sr-defs{position:absolute;width:0;height:0;overflow:hidden}
 
 .bg-aurora{position:fixed;inset:-15% 0 0 0;z-index:-3;pointer-events:none;overflow:hidden;will-change:transform}
 .au{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3}
 .au1{width:640px;height:640px;left:-200px;top:-180px;background:radial-gradient(circle,rgba(201,162,39,.32),transparent 66%);animation:drift1 34s ease-in-out infinite alternate}
 .au2{width:560px;height:560px;right:-190px;top:6%;background:radial-gradient(circle,rgba(62,142,138,.26),transparent 66%);animation:drift2 42s ease-in-out infinite alternate}
-.au3{width:500px;height:500px;left:28%;top:62%;background:radial-gradient(circle,rgba(138,110,158,.18),transparent 66%);animation:drift3 48s ease-in-out infinite alternate}
-.au4{width:420px;height:420px;right:16%;top:86%;background:radial-gradient(circle,rgba(194,168,120,.18),transparent 66%);animation:drift1 38s ease-in-out infinite alternate-reverse}
+.au3{width:500px;height:500px;left:28%;top:62%;background:radial-gradient(circle,rgba(139,92,246,.2),transparent 66%);animation:drift3 48s ease-in-out infinite alternate}
+.au4{width:420px;height:420px;right:16%;top:86%;background:radial-gradient(circle,rgba(41,169,235,.18),transparent 66%);animation:drift1 38s ease-in-out infinite alternate-reverse}
 @keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(110px,80px) scale(1.18)}}
 @keyframes drift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-130px,90px) scale(.92)}}
 @keyframes drift3{from{transform:translate(0,0) scale(.95)}to{transform:translate(90px,-110px) scale(1.15)}}
@@ -63,7 +69,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav);
   background:rgba(14,17,22,.93);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);
   border-bottom:1px solid var(--line);transition:box-shadow .25s,border-color .25s}
 header.scrolled{border-bottom-color:var(--line2);box-shadow:0 10px 34px rgba(0,0,0,.55)}
-.progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--sand),var(--brass),var(--teal));box-shadow:0 0 10px rgba(201,162,39,.6);transition:width .1s linear}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--sand),var(--brass),var(--tg),var(--max));box-shadow:0 0 10px rgba(201,162,39,.6);transition:width .1s linear}
 .nav{height:var(--nav);display:flex;align-items:center;gap:14px}
 
 .brand{display:flex;align-items:center;gap:12px;color:var(--text);flex:none;position:relative}
@@ -131,13 +137,17 @@ h3{font:600 17px/1.35 var(--serif);margin-bottom:8px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .note{font-size:12px;color:var(--dim);line-height:1.6;margin-top:12px}
 .note b{color:var(--muted)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:9px;font-size:14px;font-weight:700;transition:.16s;border:1px solid transparent;position:relative;overflow:hidden}
-.btn svg{width:16px;height:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:9px;font-size:14px;font-weight:700;transition:.16s;border:1px solid transparent;position:relative;overflow:hidden}
+.btn svg{width:16px;height:16px;flex:none}
 .bp{color:#12100A;background:linear-gradient(135deg,var(--sand),var(--brass) 65%,var(--amber));box-shadow:0 8px 26px rgba(201,162,39,.26)}
 .bp:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(201,162,39,.42)}
 .bp::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.4),transparent 65%);transform:translateX(-130%)}
 .bp:hover::after{animation:btnsheen .7s ease}
 @keyframes btnsheen{to{transform:translateX(130%)}}
+.btg{color:#06121A;background:linear-gradient(135deg,var(--tg-hi),var(--tg));box-shadow:0 8px 26px rgba(41,169,235,.3)}
+.btg:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(41,169,235,.46)}
+.bmax{color:#120A22;background:linear-gradient(135deg,var(--max-hi),var(--max));box-shadow:0 8px 26px rgba(139,92,246,.32)}
+.bmax:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(139,92,246,.48)}
 .bg{color:var(--text);border-color:var(--line2);background:var(--surface)}
 .bg:hover{border-color:var(--brass);color:var(--brass-soft);transform:translateY(-2px)}
 .sm{padding:8px 14px;font-size:12.5px;border-radius:7px}
@@ -154,12 +164,20 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:7px;b
 @keyframes underline{to{transform:scaleX(1)}}
 .hlead{color:var(--muted);font-size:15.5px;max-width:600px;margin-bottom:22px}
 .hlead b{color:var(--text);font-weight:600}
-.hbul{display:grid;gap:10px;margin-bottom:24px}
+.hbul{display:grid;gap:12px;margin-bottom:24px}
 .hb{display:flex;gap:12px;align-items:flex-start}
 .hb-i{width:30px;height:30px;flex:none;border-radius:8px;display:grid;place-items:center;color:var(--hc);border:1px solid var(--hc);background:var(--hg);margin-top:1px}
 .hb-i svg{width:15px;height:15px}
 .hb span{font-size:13.5px;color:var(--muted);line-height:1.55}
 .hb b{color:var(--text);font-weight:600}
+.mp-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:5px}
+.mpchip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:99px;
+  font:600 12px var(--sans);color:var(--mc);border:1px solid var(--mb);background:var(--mbg);transition:.18s;white-space:nowrap}
+.mpchip:hover{transform:translateY(-2px);box-shadow:0 6px 16px var(--mbg);border-color:var(--mc)}
+.mpchip svg{width:19px;height:19px;flex:none;display:block}
+.mp-oz{--mc:var(--oz-hi);--mb:rgba(0,91,255,.45);--mbg:rgba(0,91,255,.12)}
+.mp-wb{--mc:var(--wb-hi);--mb:rgba(203,17,171,.45);--mbg:rgba(203,17,171,.12)}
+.mp-ym{--mc:var(--ym-hi);--mb:rgba(255,204,0,.42);--mbg:rgba(255,204,0,.1)}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1px solid var(--line2);border-radius:99px;background:var(--surface);font-size:12.5px;color:var(--muted);transition:.2s}
 .pill:hover{border-color:var(--brass);color:var(--brass-soft);transform:translateY(-2px)}
@@ -233,7 +251,7 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:7px;b
 .dgo{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border:1px solid var(--dc);border-radius:8px;font-size:12px;font-weight:700;color:var(--dc);white-space:nowrap;transition:.16s}
 .dgo svg{width:12px;height:12px;transition:transform .18s}
 .dcard:hover .dgo{background:var(--dc);color:#12100A}
-.dcard:hover .dgo svg{transform:translate(2px,-2px)}
+.dcard:hover .dgo svg{transform:translateX(3px)}
 .dreal{position:absolute;top:0;right:0;font:600 8.5px var(--mono);letter-spacing:.8px;padding:3px 9px;border-radius:0 11px 0 8px;background:linear-gradient(135deg,var(--sand),var(--brass));color:#12100A}
 .preview-col{position:sticky;top:calc(var(--nav) + 18px)}
 .pv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
@@ -408,11 +426,13 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:7px;b
 .tar-contour{font-size:11.5px;color:var(--dim);line-height:1.5;margin-bottom:14px}
 .tar-contour b{color:var(--muted);font-weight:600}
 .tar-list{list-style:none;flex:1;margin-bottom:18px}
-.tar-list li{display:flex;gap:9px;font-size:12.5px;color:var(--muted);padding:5px 0;line-height:1.5}
+.tar-list li{display:flex;gap:9px;font-size:12.5px;color:var(--muted);padding:6px 0;line-height:1.5}
 .tar-list svg{width:13px;height:13px;flex:none;margin-top:3px;color:var(--tc)}
 .tar-list li.off{color:var(--dim)}
-.tar-list li.off svg{color:var(--brick);opacity:.8}
-.tar-list li.off em{font-style:normal;font:600 8.5px var(--mono);letter-spacing:.5px;border:1px solid var(--line2);border-radius:4px;padding:1px 5px;margin-left:6px;color:var(--dim);white-space:nowrap}
+.tar-list li.off svg{color:var(--brick);opacity:.85}
+.tar-list li.off .offw{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.tar-list li.off em{font-style:normal;font:600 8.5px var(--mono);letter-spacing:.6px;text-transform:uppercase;
+  border:1px solid rgba(180,84,76,.4);background:rgba(180,84,76,.09);color:#D08A82;border-radius:4px;padding:2px 7px;white-space:nowrap}
 .tar-list b{color:var(--text);font-weight:600}
 .tar-btn{width:100%;justify-content:center;padding:11px;border-radius:8px;font-size:13px;font-weight:700;border:1px solid var(--tc);color:var(--tc);transition:.16s;display:inline-flex;align-items:center;gap:7px}
 .tar-btn:hover{background:var(--tc);color:#12100A}
@@ -569,20 +589,27 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .docs-bar .t b{display:block;font:600 15px var(--serif);margin-bottom:3px}
 .docs-bar .t span{font-size:12.5px;color:var(--muted);line-height:1.55}
 
-.cta{background:linear-gradient(150deg,rgba(201,162,39,.1),rgba(62,142,138,.05));border:1px solid rgba(201,162,39,.35);border-radius:14px;padding:34px;text-align:center;position:relative;overflow:hidden}
-.cta::before{content:"";position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:400px;height:300px;background:radial-gradient(circle,rgba(201,162,39,.13),transparent 66%);pointer-events:none}
-.cta h2{margin-bottom:12px}
-.cta p{color:var(--muted);font-size:15px;max-width:640px;margin:0 auto 24px}
+.cta{background:linear-gradient(150deg,rgba(201,162,39,.09),rgba(139,92,246,.07) 55%,rgba(41,169,235,.06));border:1px solid rgba(201,162,39,.32);border-radius:14px;padding:34px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;top:-110px;left:28%;width:380px;height:300px;background:radial-gradient(circle,rgba(41,169,235,.16),transparent 66%);pointer-events:none}
+.cta::after{content:"";position:absolute;top:-90px;right:20%;width:340px;height:280px;background:radial-gradient(circle,rgba(139,92,246,.18),transparent 66%);pointer-events:none}
+.cta h2{margin-bottom:12px;position:relative}
+.cta p{color:var(--muted);font-size:15px;max-width:640px;margin:0 auto 24px;position:relative}
 .cta-acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
 .contacts{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:26px}
-.cc{position:relative;display:flex;flex-direction:column;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:17px;color:var(--text);transition:.2s}
-.cc:hover{border-color:var(--brass);transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.4)}
-.cc svg.i{width:19px;height:19px;color:var(--brass)}
-.ccl{font:500 9.5px var(--mono);letter-spacing:.8px;text-transform:uppercase;color:var(--dim)}
-.ccv{font-size:13px;font-weight:600;word-break:break-all}
+.cc{position:relative;display:flex;flex-direction:column;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:17px;color:var(--text);transition:.2s;overflow:hidden}
+.cc::after{content:"";position:absolute;top:-50px;right:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,var(--cg,rgba(201,162,39,.1)),transparent 66%);pointer-events:none;opacity:0;transition:opacity .25s}
+.cc:hover{border-color:var(--cca,var(--brass));transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.cc:hover::after{opacity:1}
+.cc svg.i{width:20px;height:20px;color:var(--cca,var(--brass));position:relative}
+.ccl{font:500 9.5px var(--mono);letter-spacing:.8px;text-transform:uppercase;color:var(--dim);position:relative}
+.ccv{font-size:13px;font-weight:600;word-break:break-all;position:relative}
+.cc.act .ccv{color:var(--cca)}
+.cc .go{position:absolute;right:14px;bottom:14px;width:14px;height:14px;color:var(--cca);opacity:.6;transition:.2s}
+.cc:hover .go{opacity:1;transform:translateX(3px)}
 footer{border-top:1px solid var(--line);padding:24px 0}
 .foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:11.5px;color:var(--dim);align-items:center}
 .foot a{color:var(--muted)}
+.foot a:hover{color:var(--brass-soft)}
 .foot b{color:var(--muted);font-weight:600}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);z-index:300;background:var(--surface3);border:1px solid var(--brass);border-radius:8px;padding:11px 20px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 12px 34px rgba(0,0,0,.5)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
@@ -626,6 +653,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
   #hero{padding-top:34px}
   .contacts,.case-nums,.res-top{grid-template-columns:1fr}
   .cta{padding:24px 18px}
+  .cta-acts .btn{width:100%}
   .dcard{grid-template-columns:38px 1fr;gap:12px}
   .dgo{grid-column:1/-1;justify-content:center}
   .dico{width:38px;height:38px}
@@ -662,6 +690,17 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 </head>
 <body>
 
+<svg class="sr-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="wbGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E4007F"/><stop offset="1" stop-color="#7B2FF7"/>
+    </linearGradient>
+    <linearGradient id="maxGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+</svg>
+
 <div class="bg-aurora" id="aurora" aria-hidden="true"><div class="au au1"></div><div class="au au2"></div><div class="au au3"></div><div class="au au4"></div></div>
 
 <header id="header">
@@ -674,7 +713,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       </span>
     </a>
     <nav class="links">
-      <a href="#demo" class="hot" data-s="demo">Демо ↗</a>
+      <a href="#demo" class="hot" data-s="demo">Демо</a>
       <a href="#losses" data-s="losses">Потери</a>
       <a href="#pipe" data-s="pipe">Обновление</a>
       <a href="#tariffs" data-s="tariffs">Тарифы</a>
@@ -683,7 +722,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       <a href="#process" data-s="process">Внедрение</a>
       <a href="#case" data-s="case">Кейс</a>
       <a href="#faq" data-s="faq">Вопросы</a>
-      <a href="documents.html" class="ext">Договоры ↗</a>
+      <a href="documents.html" class="ext">Договоры</a>
     </nav>
     <a class="navcta desk" href="#cta">Обсудить запуск</a>
     <button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button>
@@ -694,7 +733,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
   <a href="#demo">Демо-версии отчётов</a><a href="#losses">Список потерь</a><a href="#pipe">Обновление данных</a>
   <a href="#tariffs">Тарифы</a><a href="#calc">Расчёт</a>
   <a href="#security">Данные</a><a href="#process">Внедрение</a><a href="#case">Кейс</a><a href="#faq">Вопросы</a>
-  <a href="documents.html" class="ext">Договоры и документы ↗</a>
+  <a href="documents.html" class="ext">Договоры и документы</a>
   <a class="navcta" href="#cta">Обсудить запуск</a>
 </div>
 
@@ -705,7 +744,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 <section id="hero">
   <div class="wrap hgrid">
     <div class="rv in">
-      <div class="eyebrow"><i></i>Сайт под ваш бизнес · Ozon · Wildberries · Яндекс Маркет</div>
+      <div class="eyebrow"><i></i>Сайт под ваш бизнес · маркетплейсы</div>
       <h1>
         Делаем сайт с аналитикой<br>для вашего бизнеса
         <span class="h1-sub">Директор открывает его — и за <em>30 секунд</em> видит, где теряются деньги</span>
@@ -715,7 +754,15 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       <div class="hbul">
         <div class="hb" style="--hc:var(--brass);--hg:rgba(201,162,39,.09)">
           <span class="hb-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
-          <span><b>Ozon, Wildberries, Яндекс Маркет и 1С собираем на одном адресе.</b> Воронка, экономика, остатки и реклама связаны между собой, а не разложены по десяти файлам.</span>
+          <span>
+            <span class="mp-line">
+              <span class="mpchip mp-oz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#005BFF"/><circle cx="11.4" cy="12" r="5.2" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M16.6 6.6l3 3" stroke="#FF3E7A" stroke-width="2.6" stroke-linecap="round"/></svg>Ozon</span>
+              <span class="mpchip mp-wb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="url(#wbGrad)"/><path d="M5.4 8.2l2.7 7.6 3.9-5.6 3.9 5.6 2.7-7.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Wildberries</span>
+              <span class="mpchip mp-ym"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FFCC00"/><path d="M6.2 17.2V7.4l5.8 5.6 5.8-5.6v9.8" fill="none" stroke="#141414" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Яндекс Маркет</span>
+              <b>собираем на одном адресе.</b>
+            </span>
+            Воронка, экономика, остатки и реклама связаны между собой, а не разложены по десяти файлам.
+          </span>
         </div>
         <div class="hb" style="--hc:var(--sage);--hg:rgba(111,158,107,.09)">
           <span class="hb-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
@@ -781,7 +828,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
     </div>
 
     <div class="demo-top">
-      <div style="font-size:13px;color:var(--muted);max-width:560px">Выберите устройство — предпросмотр справа перестроится так же, как перестраивается настоящий отчёт. Затем откройте полную версию в новой вкладке.</div>
+      <div style="font-size:13px;color:var(--muted);max-width:560px">Выберите устройство — предпросмотр справа перестроится так же, как перестраивается настоящий отчёт. Затем откройте полную версию: она заменит эту страницу, вернуться можно кнопкой «Назад» в браузере.</div>
       <div class="dev-toggle rv" role="group" aria-label="Выбор устройства">
         <button type="button" data-d="phone" class="on">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>Смартфон</button>
@@ -806,8 +853,8 @@ footer{border-top:1px solid var(--line);padding:24px 0}
           <div class="dev-stand"></div>
         </div>
         <p class="pv-cap" id="pvCap">Так отчёт выглядит на смартфоне: один столбец, крупные цифры, вердикт на первом экране.</p>
-        <div class="pv-open"><a class="btn bp sm" id="pvOpen" href="Воронка.html" target="_blank" rel="noopener">Открыть в новой вкладке
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a></div>
+        <div class="pv-open"><a class="btn bp sm" id="pvOpen" href="Воронка.html">Открыть отчёт
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
     </div>
 
@@ -818,7 +865,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         <div style="display:flex;gap:11px"><span style="font:600 12px var(--mono);color:var(--teal);flex:none">02</span><div><b style="font-size:13px;display:block;margin-bottom:3px">Откройте ту же ссылку с телефона</b><span style="font-size:12.5px;color:var(--muted);line-height:1.55">Адрес не меняется. Выгрузка данных та же, меняется только вид отчёта: KPI и вердикты сверху, таблица уходит в горизонтальный скролл. Так директор смотрит бизнес в дороге.</span></div></div>
         <div style="display:flex;gap:11px"><span style="font:600 12px var(--mono);color:var(--teal);flex:none">03</span><div><b style="font-size:13px;display:block;margin-bottom:3px">Покрутите параметры</b><span style="font-size:12.5px;color:var(--muted);line-height:1.55">В калькуляторе юнит-экономики двигайте цену, выкуп и рекламу — маржа и точка безубыточности пересчитываются мгновенно. В сезонности меняйте режим тепловой карты.</span></div></div>
       </div>
-      <p class="note">Все демо работают на вымышленных данных и помечены плашкой «ДЕМО». Структура отчётов, пороги и логика выводов — из рабочего контура. Аудит бренда Formaschool построен на открытой выгрузке аналитики площадки.</p>
+      <p class="note">Все демо работают на вымышленных данных и помечены плашкой «ДЕМО». Структура отчётов, пороги и логика выводов — из рабочего контура. Аудит бренда Formaschool построен на открытой выгрузке аналитики площадки. Отчёты открываются в этой же вкладке.</p>
     </div>
   </div>
 </section>
@@ -949,8 +996,8 @@ footer{border-top:1px solid var(--line);padding:24px 0}
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Обработка выгрузки скриптом</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Доступ по паролю, SSL</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Список потерь в рублях по вашим правилам</span></li>
-          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Разбор с выводами<em>не входит</em></span></li>
-          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Ценовые рекомендации<em>не входит</em></span></li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span class="offw"><span>Разбор с выводами</span><em>не входит</em></span></li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span class="offw"><span>Ценовые рекомендации</span><em>не входит</em></span></li>
         </ul>
         <button class="tar-btn" data-tar="0" type="button">Рассчитать этот тариф</button>
       </div>
@@ -968,7 +1015,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Ценовые рекомендации по SKU</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Excel-модели для менеджеров</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>2 созвона</b> в месяц, чат поддержки</span></li>
-          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Регламенты и управление направлением<em>не входит</em></span></li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span class="offw"><span>Регламенты и управление направлением</span><em>не входит</em></span></li>
         </ul>
         <button class="tar-btn" data-tar="1" type="button">Рассчитать этот тариф</button>
       </div>
@@ -1177,8 +1224,8 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         <h3 style="font-size:20px">Что видно снаружи без доступа к кабинету</h3>
         <p style="color:var(--muted);font-size:13.5px;line-height:1.65">Основной источник потерь — отсутствие товара при живом спросе, а не цена и не реклама. Колонка упущенной выручки площадки занижает картину: часть карточек имеет дни без стока и нулевую оценку. Три сценария расчёта переключаются, цифры и графики пересчитываются.</p>
         <div class="case-k"><span class="ck"><b>434</b> карточки</span><span class="ck"><b>24</b> модели</span><span class="ck"><b>28</b> дней</span><span class="ck"><b>70</b> без оценки площадки</span></div>
-        <a class="btn bp" href="Formaschool-Audit.html" target="_blank" rel="noopener">Открыть разбор
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+        <a class="btn bp" href="Formaschool-Audit.html">Открыть разбор
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <p class="note">Внутри: таблица выводов по всем 434 SKU с переходом на карточку товара, калькулятор юнит-экономики с поправкой на выкуп, регламент рекламного бюджета и план работ 30/60/90.</p>
       </div>
       <div class="case-nums">
@@ -1251,17 +1298,28 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       <h2>Начнём с одного экрана на ваших данных</h2>
       <p>Пришлите обычную выгрузку из кабинета — соберу первый экран бесплатно, чтобы вы увидели свой ассортимент в этом формате до всякого договора. Дальше решаете, нужен ли сайт целиком.</p>
       <div class="cta-acts">
-        <a class="btn bp" href="https://t.me/eshumelkin" target="_blank" rel="noopener">Написать в Telegram
+        <a class="btn btg" href="https://t.me/eshumelkin" target="_blank" rel="noopener">Написать в Telegram
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
+        <a class="btn bmax" href="https://max.ru/u/f9LHodD0cOIizzkNhjfJLysa5zk-ArDQZLKNidsNir-jQ0Nqka00VqnQEH0" target="_blank" rel="noopener">Написать в MAX
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></a>
         <a class="btn bg" href="tel:+79289674145">+7 928 967-41-45</a>
         <a class="btn bg" href="mailto:super_shume@mail.ru?subject=Сайт%20с%20аналитикой%20для%20бизнеса">Написать на почту</a>
       </div>
     </div>
     <div class="contacts">
-      <a class="cc rv" href="mailto:super_shume@mail.ru"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg><span class="ccl">Почта</span><span class="ccv">super_shume@mail.ru</span></a>
-      <a class="cc rv" href="https://t.me/eshumelkin" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span class="ccl">Telegram</span><span class="ccv">@eshumelkin</span></a>
-      <a class="cc rv" href="https://max.ru/u/f9LHodD0cOIizzkNhjfJLysa5zk-ArDQZLKNidsNir-jQ0Nqka00VqnQEH0" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg><span class="ccl">MAX</span><span class="ccv">+7 928 967-41-45</span></a>
-      <a class="cc rv" href="https://eshumelkin.ru" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span class="ccl">Портфолио</span><span class="ccv">eshumelkin.ru</span></a>
+      <a class="cc rv" href="mailto:super_shume@mail.ru" style="--cca:var(--brass);--cg:rgba(201,162,39,.14)">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+        <span class="ccl">Почта</span><span class="ccv">super_shume@mail.ru</span></a>
+      <a class="cc rv" href="https://t.me/eshumelkin" target="_blank" rel="noopener" style="--cca:var(--tg);--cg:rgba(41,169,235,.16)">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        <span class="ccl">Telegram</span><span class="ccv">@eshumelkin</span></a>
+      <a class="cc rv" href="tel:+79289674145" style="--cca:var(--sand);--cg:rgba(194,168,120,.14)">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span class="ccl">Телефон</span><span class="ccv">+7 928 967-41-45</span></a>
+      <a class="cc act rv" href="https://max.ru/u/f9LHodD0cOIizzkNhjfJLysa5zk-ArDQZLKNidsNir-jQ0Nqka00VqnQEH0" target="_blank" rel="noopener" style="--cca:var(--max-hi);--cg:rgba(139,92,246,.2)">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+        <span class="ccl">MAX · мессенджер</span><span class="ccv">Написать в MAX</span>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -1270,7 +1328,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> <b>Индивидуальный предприниматель Шумелкин Евгений Александрович</b></span>
-    <span>shumelkin-audit.ru · <a href="documents.html">договоры</a> · <a href="https://eshumelkin.ru" target="_blank" rel="noopener">портфолио</a> · <a href="Formaschool-Audit.html" target="_blank" rel="noopener">аудит бренда</a></span>
+    <span>shumelkin-audit.ru · <a href="documents.html">договоры</a> · <a href="Formaschool-Audit.html">аудит бренда</a> · <a href="https://t.me/eshumelkin" target="_blank" rel="noopener">Telegram</a> · <a href="https://max.ru/u/f9LHodD0cOIizzkNhjfJLysa5zk-ArDQZLKNidsNir-jQ0Nqka00VqnQEH0" target="_blank" rel="noopener">MAX</a></span>
   </div>
 </footer>
 
@@ -1292,6 +1350,7 @@ function money(n){return fmt(n)+' ₽'}
 var R=Math.round;
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var MON=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 (function(){
   var items=[['ЗАПУСК','5–10 ДНЕЙ',''],['ЛИЦЕНЗИИ','0 ₽','g'],['ДЕМО-ОТЧЁТОВ','5','t'],
@@ -1459,7 +1518,7 @@ function renderDemoList(){
       '<span class="dico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d.icon+'</svg></span>'+
       '<span class="dtxt"><span class="dname">'+d.n+'</span><span class="ddesc">'+d.d+'</span>'+
       '<span class="dchips">'+d.chips.map(function(c){return '<span class="dchip"><b>'+c[0]+'</b> '+c[1]+'</span>'}).join('')+'</span></span>'+
-      '<a class="dgo" href="'+d.f+'" target="_blank" rel="noopener">Открыть<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a></div>';
+      '<a class="dgo" href="'+d.f+'">Открыть'+ARROW+'</a></div>';
   }).join('');
   $$('#demoList .dcard').forEach(function(el){
     el.addEventListener('click',function(e){
@@ -1776,7 +1835,8 @@ function render(){
 function kpText(){
   var c=calc(),L=[];
   L.push('КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ · сайт с аналитикой для бизнеса');
-  L.push('ИП Шумелкин Евгений Александрович · shumelkin-audit.ru · +7 928 967-41-45');L.push('');
+  L.push('ИП Шумелкин Евгений Александрович · shumelkin-audit.ru · +7 928 967-41-45');
+  L.push('Telegram @eshumelkin · MAX +7 928 967-41-45');L.push('');
   L.push('КОНФИГУРАЦИЯ');inclList().forEach(function(x){L.push('— '+x[0]+': '+x[1])});L.push('');
   L.push('СТОИМОСТЬ');
   L.push('Сборка сайта (разово): '+money(c.setup));
