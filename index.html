@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Сайт с аналитикой для вашего бизнеса · Ozon, WB, Яндекс Маркет · Shumelkin Audit</title>
-<meta name="description" content="Делаем сайт с аналитикой по вашим данным: директор открывает ссылку и за 30 секунд видит, где теряются деньги. Ozon, Wildberries и Яндекс Маркет на одном адресе. Подписка от 25 000 ₽/мес, первый месяц — скидка 30%.">
+<meta name="description" content="Делаем сайт с аналитикой на вашем домене: директор открывает ссылку и за 30 секунд видит, где теряются деньги. Ozon, Wildberries и Яндекс Маркет на одном адресе. Подписка от 25 000 ₽/мес, первый месяц — скидка 30%.">
 <meta property="og:title" content="Сайт с аналитикой для вашего бизнеса · Shumelkin Audit">
 <meta property="og:description" content="Директор открывает ссылку и за 30 секунд видит, где теряются деньги. Пять демо-отчётов работают прямо в браузере.">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
   --line:#272D37; --line2:#343C4A;
   --text:#E9E7E2; --muted:#A6A39C; --dim:#7B7973;
   --brass:#C9A227; --brass-soft:#D9BC5E; --brass-hi:#F0D48A; --sand:#C2A878;
-  --teal:#3E8E8A; --slate:#5B7FA6; --sage:#6F9E6B; --sage-hi:#9FD497;
+  --teal:#3E8E8A; --teal-hi:#6FC7C2; --slate:#5B7FA6; --sage:#6F9E6B; --sage-hi:#9FD497;
   --brick:#B4544C; --amber:#E0A32E; --plum:#8A6E9E; --steel:#6E7681;
   --oz:#005BFF; --oz-hi:#5C9BFF;
   --wb:#CB11AB; --wb-hi:#F062D0;
@@ -121,7 +121,7 @@ main{padding-top:0}
 @keyframes tick{to{transform:translateX(-50%)}}
 .tkg{display:flex}
 .tk{display:inline-flex;align-items:center;gap:9px;padding:9px 20px;font:500 11px var(--mono);letter-spacing:1px;color:var(--muted);white-space:nowrap}
-.tk b{color:var(--brass-soft)}.tk .g{color:var(--sage-hi)}.tk .r{color:var(--brick)}.tk .t{color:var(--teal)}
+.tk b{color:var(--brass-soft)}.tk .g{color:var(--sage-hi)}.tk .r{color:var(--brick)}.tk .t{color:var(--teal-hi)}
 .tk .s{color:var(--brass);opacity:.7}
 
 section{padding:76px 0;scroll-margin-top:calc(var(--nav) + 14px);border-top:1px solid var(--line);position:relative}
@@ -153,6 +153,9 @@ h3{font:600 17px/1.35 var(--serif);margin-bottom:8px}
 .bg{color:var(--text);border-color:var(--line2);background:var(--surface)}
 .bg:hover{border-color:var(--brass);color:var(--brass-soft);transform:translateY(-2px)}
 .sm{padding:8px 14px;font-size:12.5px;border-radius:7px}
+.btn.is-soon{color:var(--dim);background:var(--surface2);border-color:var(--line2);box-shadow:none;cursor:default}
+.btn.is-soon:hover{transform:none;box-shadow:none}
+.btn.is-soon::after{display:none}
 
 #hero{padding-top:52px;padding-bottom:70px}
 .hgrid{display:grid;grid-template-columns:1.04fr .96fr;gap:46px;align-items:center}
@@ -244,6 +247,7 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:7px;b
 .dcard:hover::before{opacity:1}
 .dcard.on{border-color:var(--dc);background:var(--surface2);box-shadow:0 0 0 1px var(--dc),0 10px 30px rgba(0,0,0,.4)}
 .dcard.on::before{opacity:1}
+.dcard.soon{border-left-style:dashed}
 .dico{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;color:var(--dc);border:1px solid var(--dc);background:var(--dg);position:relative;z-index:1}
 .dico svg{width:21px;height:21px}
 .dtxt{position:relative;z-index:1;min-width:0}
@@ -256,7 +260,11 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:7px;b
 .dgo svg{width:12px;height:12px;transition:transform .18s}
 .dcard:hover .dgo{background:var(--dc);color:#12100A}
 .dcard:hover .dgo svg{transform:translateX(3px)}
+.dgo.soon{border-color:var(--line2);color:var(--dim);background:var(--ink2);cursor:default}
+.dcard:hover .dgo.soon{background:var(--ink2);color:var(--muted);border-color:var(--steel)}
+.dcard:hover .dgo.soon svg{transform:none}
 .dreal{position:absolute;top:0;right:0;font:600 8.5px var(--mono);letter-spacing:.8px;padding:3px 9px;border-radius:0 11px 0 8px;background:linear-gradient(135deg,var(--sand),var(--brass));color:#12100A}
+.dsoon{position:absolute;top:0;right:0;font:600 8.5px var(--mono);letter-spacing:.8px;padding:3px 9px;border-radius:0 11px 0 8px;background:linear-gradient(135deg,var(--teal-hi),var(--teal));color:#08191A}
 .preview-col{position:sticky;top:calc(var(--nav) + 18px)}
 .pv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .pv-title{font:500 10.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--brass)}
@@ -290,6 +298,7 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:7px;b
 .mk-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;padding-bottom:7px;border-bottom:1px solid var(--line)}
 .mk-t{font:600 11px var(--sans)}
 .mk-b{font:500 8px var(--mono);color:var(--brass);border:1px solid rgba(201,162,39,.4);border-radius:3px;padding:2px 6px}
+.mk-b.soon{color:var(--teal-hi);border-color:rgba(62,142,138,.5)}
 .mk-kpis{display:grid;gap:6px;margin-bottom:10px}
 .phone-mode .mk-kpis{grid-template-columns:1fr 1fr}
 .desk-mode .mk-kpis{grid-template-columns:repeat(4,1fr)}
@@ -321,6 +330,7 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:7px;b
 .mk-tbl td{padding:3px 4px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono)}
 .mk-tbl td:first-child{text-align:left;font-family:var(--sans);color:var(--muted)}
 .mk-note{font-size:8px;color:var(--dim);margin-top:8px;line-height:1.4}
+.mk-soon{margin-top:9px;border:1px dashed rgba(62,142,138,.5);background:rgba(62,142,138,.08);border-radius:6px;padding:7px 9px;font-size:8.5px;color:var(--teal-hi);line-height:1.45}
 
 .pain{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
 .pcard{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--pc);border-radius:10px;padding:20px;transition:.22s}
@@ -419,6 +429,8 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:7px;b
 .tar-list{list-style:none;flex:1;margin-bottom:18px}
 .tar-list li{display:flex;gap:9px;font-size:12.5px;color:var(--muted);padding:6px 0;line-height:1.5}
 .tar-list svg{width:13px;height:13px;flex:none;margin-top:3px;color:var(--tc)}
+.tar-list li.hl{color:var(--text)}
+.tar-list li.hl svg{color:var(--brass-soft)}
 .tar-list li.off{color:var(--dim)}
 .tar-list li.off svg{color:var(--brick);opacity:.85}
 .tar-list li.off .offw{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
@@ -464,6 +476,11 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .swrow .lb i{font-style:normal;font:600 8.5px var(--mono);border:1px solid rgba(111,158,107,.4);color:var(--sage);border-radius:4px;padding:1px 5px;margin-left:6px}
 .swrow.hl{background:linear-gradient(120deg,rgba(111,158,107,.1),rgba(201,162,39,.05));border:1px solid rgba(111,158,107,.32);border-radius:9px;padding:10px 12px;margin:12px 0}
 .swrow.hl .lb{color:var(--text);font-weight:600}
+.baseopt{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(120deg,rgba(201,162,39,.09),rgba(194,168,120,.05));border:1px solid rgba(201,162,39,.32);border-radius:9px;padding:11px 13px;margin:12px 0}
+.baseopt svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--brass-soft)}
+.baseopt div{font-size:12.5px;color:var(--text);line-height:1.4}
+.baseopt small{display:block;font:400 10px var(--mono);color:var(--dim);margin-top:2px}
+.baseopt em{font-style:normal;font:600 8.5px var(--mono);border:1px solid rgba(201,162,39,.45);color:var(--brass-soft);border-radius:4px;padding:1px 5px;margin-left:6px}
 .sw{position:relative;width:38px;height:21px;flex:none}
 .sw input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;z-index:1}
 .sl{position:absolute;inset:0;background:var(--line2);border-radius:99px;transition:.2s}
@@ -471,11 +488,6 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .sw input:checked + .sl{background:var(--brass)}
 .sw input:checked + .sl::before{transform:translateX(17px);background:var(--ink)}
 .sw.green input:checked + .sl{background:linear-gradient(90deg,var(--sage),var(--brass))}
-.step{display:flex;gap:7px;align-items:center}
-.step button{width:30px;height:30px;flex:none;border:1px solid var(--line2);border-radius:7px;background:var(--ink2);font-size:15px;color:var(--muted);display:grid;place-items:center}
-.step button:hover{border-color:var(--brass);color:var(--brass-soft)}
-.step input{flex:1;text-align:center;font:600 13px var(--mono);background:var(--ink2);border:1px solid var(--line2);border-radius:7px;padding:6px;color:var(--text)}
-.step input:focus{border-color:var(--brass);outline:none}
 .cacts{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}
 .res-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
 .rc{background:var(--ink2);border:1px solid var(--line);border-radius:9px;padding:16px 17px;position:relative;overflow:hidden}
@@ -510,7 +522,7 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 
 .cmp-wrap{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--surface)}
 .cmp-scroll{overflow-x:auto}
-.cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+.cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:780px}
 .cmp th,.cmp td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:center}
 .cmp th{background:var(--surface2);font-size:12px;font-weight:700;color:var(--muted)}
 .cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--muted)}
@@ -613,7 +625,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 .foot a{color:var(--muted)}
 .foot a:hover{color:var(--brass-soft)}
 .foot b{color:var(--muted);font-weight:600}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);z-index:300;background:var(--surface3);border:1px solid var(--brass);border-radius:8px;padding:11px 20px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);z-index:300;background:var(--surface3);border:1px solid var(--brass);border-radius:8px;padding:11px 20px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 12px 34px rgba(0,0,0,.5);max-width:calc(100vw - 36px);text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #toTop{position:fixed;right:22px;bottom:22px;z-index:90;width:42px;height:42px;border:1px solid var(--line2);border-radius:11px;background:var(--surface);color:var(--muted);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.25s}
 #toTop.show{opacity:1;pointer-events:auto}
@@ -687,7 +699,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
   body::before,body::after,.bg-aurora{display:none}
   main{padding-top:0}
   section{border-top:1px solid #ccc;padding:20px 0;break-inside:avoid}
-  .card,.panel,.tar,.rc,.sec-card,.case,.cta,.cc,.pcard,.solution,.pipe,.dcard,.mf,.growth,.gc-f,.doc,.docs-bar,.disc-bar,.firstbar,.legal,.hcard,.help-out{background:#fff!important;border-color:#ccc!important;color:#111!important}
+  .card,.panel,.tar,.rc,.sec-card,.case,.cta,.cc,.pcard,.solution,.pipe,.dcard,.mf,.growth,.gc-f,.doc,.docs-bar,.disc-bar,.firstbar,.legal,.hcard,.help-out,.baseopt{background:#fff!important;border-color:#ccc!important;color:#111!important}
   h1,h2,h3,h4,.rcv,.tar-v{color:#111!important}
   p,.lead,.note,.tar-list li,.incl li,.doc p,.legal p,.hcard p{color:#333!important}
   .calc,.demo-grid,.hgrid{grid-template-columns:1fr}
@@ -752,7 +764,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         Делаем сайт с аналитикой<br>для вашего бизнеса
         <span class="h1-sub">Директор открывает его — и за <em>30 секунд</em> видит, где теряются деньги</span>
       </h1>
-      <p class="hlead">Не файл в почте и не вкладка в Google Sheets. <b>Отдельный сайт с отчётами по вашим данным</b>: своя ссылка, свой пароль, открывается со смартфона без установки, лицензий и доступа к 1С.</p>
+      <p class="hlead">Не файл в почте и не вкладка в Google Sheets. <b>Отдельный сайт с отчётами по вашим данным на вашем домене</b>: свой адрес, свой пароль, открывается со смартфона без установки, лицензий и доступа к 1С.</p>
 
       <div class="hbul">
         <div class="hb" style="--hc:var(--brass);--hg:rgba(201,162,39,.09)">
@@ -772,15 +784,15 @@ footer{border-top:1px solid var(--line);padding:24px 0}
           <span><b>Находим утечки и переводим их в рубли и задачи.</b> Первый список потерь с приоритетами отдаём в первый месяц — дальше видно, что чинить и сколько это вернёт.</span>
         </div>
         <div class="hb" style="--hc:var(--teal);--hg:rgba(62,142,138,.09)">
-          <span class="hb-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg></span>
-          <span><b>Перестраиваем расчёты под вашу методологию.</b> Ваша формула маржи, ваши пороги ДРР и покрытия, ваши категории и правила вывода.</span>
+          <span class="hb-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg></span>
+          <span><b>Сайт живёт на вашем домене.</b> Аналитика выглядит как ваш собственный продукт: analytics.ваша-компания.ru, ваш логотип и цвета. Домен входит во все тарифы.</span>
         </div>
       </div>
 
       <div class="pills">
         <span class="pill hot"><i style="background:var(--sage-hi)"></i>Первый месяц −30%</span>
-        <span class="pill"><i style="background:var(--brass)"></i>Запуск за 5–10 дней</span>
-        <span class="pill"><i style="background:var(--teal)"></i>Работает с телефона</span>
+        <span class="pill"><i style="background:var(--brass)"></i>Свой домен в каждом тарифе</span>
+        <span class="pill"><i style="background:var(--teal)"></i>Запуск за 5–10 дней</span>
         <span class="pill"><i style="background:var(--slate)"></i>Данные под паролем</span>
       </div>
       <div class="hact">
@@ -827,7 +839,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
     <div class="head rv">
       <div class="snum">01 · Посмотрите до разговора</div>
       <h2>Демо-версии отчётов</h2>
-      <p class="lead">Каждый отчёт — отдельная страница с фильтрами, сортировкой и расчётами. Откройте на телефоне и на компьютере по одной ссылке: на смартфоне получите экран директора, на большом экране — полную таблицу с деталями.</p>
+      <p class="lead">Пять отчётов работают прямо сейчас, шестой — склад и логистика — в разработке. Каждый отчёт — отдельная страница с фильтрами, сортировкой и расчётами. На смартфоне получите экран директора, на большом экране — полную таблицу с деталями.</p>
     </div>
 
     <div class="demo-top">
@@ -869,7 +881,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         <div style="display:flex;gap:11px"><span style="font:600 12px var(--mono);color:var(--teal);flex:none">02</span><div><b style="font-size:13px;display:block;margin-bottom:3px">Откройте ту же ссылку с телефона</b><span style="font-size:12.5px;color:var(--muted);line-height:1.55">Адрес не меняется. Выгрузка данных та же, меняется только вид отчёта: KPI и вердикты сверху, таблица уходит в горизонтальный скролл. Так директор смотрит бизнес в дороге.</span></div></div>
         <div style="display:flex;gap:11px"><span style="font:600 12px var(--mono);color:var(--teal);flex:none">03</span><div><b style="font-size:13px;display:block;margin-bottom:3px">Покрутите параметры</b><span style="font-size:12.5px;color:var(--muted);line-height:1.55">В калькуляторе юнит-экономики двигайте цену, выкуп и рекламу — маржа и точка безубыточности пересчитываются мгновенно. В сезонности меняйте режим тепловой карты.</span></div></div>
       </div>
-      <p class="note">Все демо работают на вымышленных данных и помечены плашкой «ДЕМО». Структура отчётов, пороги и логика выводов — из рабочего контура. Аудит бренда Formaschool построен на открытой выгрузке аналитики площадки. Отчёты открываются в этой же вкладке.</p>
+      <p class="note">Все демо работают на вымышленных данных и помечены плашкой «ДЕМО». Структура отчётов, пороги и логика выводов — из рабочего контура. Аудит бренда Formaschool построен на открытой выгрузке аналитики площадки. Отчёты открываются в этой же вкладке. Блок «Склад и логистика» появится отдельной страницей <b>Склад.html</b> — макет уже виден в предпросмотре.</p>
     </div>
   </div>
 </section>
@@ -949,7 +961,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
     <div class="help-out rv">
       <div class="ho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg><div><b>Меньше ручной работы</b><span>Никто не сводит десять выгрузок по ночам. Данные собираются и считаются автоматически.</span></div></div>
       <div class="ho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg><div><b>Решения по цифрам</b><span>Цену, сток и рекламу двигают по расчёту, а не по ощущениям и не «как в прошлый раз».</span></div></div>
-      <div class="ho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><div><b>Всё в одном месте</b><span>Воронка, экономика, остатки и реклама связаны между собой и открываются по одной ссылке.</span></div></div>
+      <div class="ho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><div><b>Всё в одном месте</b><span>Воронка, экономика, склад и реклама связаны между собой и открываются по одной ссылке.</span></div></div>
     </div>
   </div>
 </section>
@@ -993,7 +1005,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
     <div class="head rv">
       <div class="snum">05 · Тарифы подписки</div>
       <h2>Три уровня: данные, аналитика, направление</h2>
-      <p class="lead">Разовая сборка сайта плюс ежемесячное сопровождение. Базовая цена — за типовой контур, всё сверх него считается в калькуляторе построчно. <b>Первый месяц подписки — со скидкой 30%</b> при заключении договора. Оплата помесячно, при годовой оплате подписка дешевле на 15%.</p>
+      <p class="lead">Разовая сборка сайта плюс ежемесячное сопровождение. <b>Свой домен входит в каждый тариф</b> — сайт живёт на адресе вашей компании. Базовая цена за типовой контур, всё сверх него считается в калькуляторе построчно. Первый месяц подписки — со скидкой 30% при заключении договора.</p>
     </div>
 
     <div class="disc-bar rv">
@@ -1012,10 +1024,12 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         <p class="tar-contour"><b>Типовой контур в базовой цене:</b> до 2 500 SKU, 1 площадка, обновление раз в неделю.</p>
         <ul class="tar-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>1 дашборд</b> на ваших данных</span></li>
+          <li class="hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Свой домен</b> — сайт на адресе вашей компании</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Обновление <b>раз в неделю</b></span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Обработка выгрузки скриптом</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Доступ по паролю, SSL</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Список потерь в рублях по вашим правилам</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Чат поддержки</b></span></li>
           <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span class="offw"><span>Разбор с выводами</span><em>не входит</em></span></li>
           <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span class="offw"><span>Ценовые рекомендации</span><em>не входит</em></span></li>
         </ul>
@@ -1031,11 +1045,12 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         <p class="tar-contour"><b>Типовой контур в базовой цене:</b> до 2 500 SKU, 1 площадка, обновление раз в неделю.</p>
         <ul class="tar-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>3 связанных дашборда</b>: воронка, юнит-экономика, конкуренты</span></li>
+          <li class="hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Свой домен</b> — сайт на адресе вашей компании</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Обновление <b>раз в неделю</b> + срочное по запросу</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Месячный разбор</b> с выводами и приоритетами</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Месячный разбор в отчёте</b>: выводы и приоритеты</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Ценовые рекомендации по SKU</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Excel-модели для менеджеров</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>2 созвона</b> в месяц, чат поддержки</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Чат поддержки</b></span></li>
           <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span class="offw"><span>Регламенты и управление направлением</span><em>не входит</em></span></li>
         </ul>
         <button class="tar-btn" data-tar="1" type="button">Рассчитать этот тариф</button>
@@ -1048,18 +1063,19 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         <div class="tar-setup">Сборка сайта: от 180 000 ₽ разово</div>
         <p class="tar-contour"><b>Типовой контур в базовой цене:</b> до 2 500 SKU, 1 площадка, обновление ежедневно по API.</p>
         <ul class="tar-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Все дашборды</b> + сезонность + оптовый канал из 1С</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Все дашборды</b> + сезонность + склад и логистика + оптовый канал из 1С</span></li>
+          <li class="hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Свой домен</b> — сайт на адресе вашей компании</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Обновление <b>ежедневно по API</b></span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Еженедельный цикл</b>: приоритеты, задачи, контроль</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Регламенты: коридоры ДРР, стоп по стоку</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Календарь запусков и закупок под сезон</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Проверка карточек: фото, габариты, категория, бренд</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>4 созвона</b>, приоритетный чат, обучение команды</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Приоритетный чат</b> и обучение команды</span></li>
         </ul>
         <button class="tar-btn" data-tar="2" type="button">Рассчитать этот тариф</button>
       </div>
     </div>
-    <p class="note">Минимальный срок подписки — 3 месяца: за первый месяц сайт собирается и обкатывается, эффект виден со второго. Оплата помесячно, предоплата за месяц вперёд. <b>Скидка 30% на первый месяц подписки действует при заключении договора и фиксируется в Спецификации (Доп. соглашении).</b> Скидка на первый месяц и скидка за годовую оплату не суммируются: в первый месяц применяется 30%, со второго — 15% при годовой оплате. Расторжение — уведомление за 30 дней, все файлы, код и доступы передаются вам.</p>
+    <p class="note">Минимальный срок подписки — 3 месяца: за первый месяц сайт собирается и обкатывается, эффект виден со второго. Оплата помесячно, предоплата за месяц вперёд. Сопровождение идёт в чате: вопросы, правки и разборы — письменно, с историей и без ожидания созвона. <b>Скидка 30% на первый месяц подписки действует при заключении договора и фиксируется в Спецификации (Доп. соглашении).</b> Скидка на первый месяц и скидка за годовую оплату не суммируются: в первый месяц применяется 30%, со второго — 15% при годовой оплате. Расторжение — уведомление за 30 дней, все файлы, код и доступы передаются вам.</p>
   </div>
 </section>
 
@@ -1086,16 +1102,25 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         <div class="grp">
           <div class="gt">Ритм работы</div>
           <div class="ctl"><div class="ch"><label>Частота обновления</label></div><div class="cseg" id="cFreq"><button type="button" data-v="0">Раз в месяц</button><button type="button" data-v="1" class="on">Раз в неделю</button><button type="button" data-v="2">Ежедневно</button></div></div>
-          <div class="ctl"><div class="ch"><label>Созвонов в месяц</label></div><div class="step"><button type="button" id="cCallMinus" aria-label="Меньше">−</button><input id="cCallN" type="number" min="0" max="8" step="1" inputmode="numeric"><button type="button" id="cCallPlus" aria-label="Больше">+</button></div></div>
           <div class="ctl"><div class="ch"><label for="cStart">Срок запуска</label></div><select class="sel" id="cStart"><option value="0">Стандартный · 10 рабочих дней</option><option value="1">Ускоренный · 5 рабочих дней</option></select></div>
         </div>
         <div class="grp">
-          <div class="gt">Опции</div>
+          <div class="gt">Входит всегда</div>
+          <div class="baseopt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg>
+            <div>Свой домен клиента<em>база</em><small>сайт на адресе вашей компании · во всех тарифах, без доплаты</small></div>
+          </div>
+          <div class="baseopt" style="background:linear-gradient(120deg,rgba(91,127,166,.1),rgba(62,142,138,.05));border-color:rgba(91,127,166,.32)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color:var(--slate)"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+            <div id="cChatBase">Чат поддержки<em style="border-color:rgba(91,127,166,.45);color:var(--slate)">база</em><small>вопросы и правки письменно, с историей</small></div>
+          </div>
+        </div>
+        <div class="grp">
+          <div class="gt">Опции сверх тарифа</div>
           <div class="swrow"><span class="lb" id="lbAuto">Автообновление по API<small>режим Б: скрипт забирает данные сам</small></span><span class="sw"><input type="checkbox" id="cAuto"><span class="sl"></span></span></div>
           <div class="swrow"><span class="lb" id="lbXls">Excel-модели для менеджеров<small>живые файлы с формулами рядом с дашбордом</small></span><span class="sw"><input type="checkbox" id="cXls" checked><span class="sl"></span></span></div>
           <div class="swrow"><span class="lb" id="lbReg">Регламенты и обучение<small>коридоры ДРР, стоп по стоку, инструкции</small></span><span class="sw"><input type="checkbox" id="cReg"><span class="sl"></span></span></div>
           <div class="swrow"><span class="lb" id="lbCard">Проверка карточек<small>фото, габариты, категория, бренд</small></span><span class="sw"><input type="checkbox" id="cCard"><span class="sl"></span></span></div>
-          <div class="swrow"><span class="lb">Свой домен клиента<small>сайт на адресе вашей компании</small></span><span class="sw"><input type="checkbox" id="cDom"><span class="sl"></span></span></div>
         </div>
         <div class="grp">
           <div class="gt">Скидки</div>
@@ -1122,7 +1147,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         <table class="breakdown"><tbody id="rBreak"></tbody></table>
         <div class="legal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/></svg>
-          <p><b>Скидка 30% на первый месяц подписки действует при заключении договора и фиксируется в Спецификации (Доп. соглашении).</b> Скидка применяется только к абонентской плате за первый расчётный период; разовая стоимость сборки сайта не изменяется. Скидка на первый месяц и скидка за годовую оплату не суммируются: в первый месяц применяется 30%, со второго — 15% при годовой оплате.</p>
+          <p><b>Скидка 30% на первый месяц подписки действует при заключении договора и фиксируется в Спецификации (Доп. соглашении).</b> Скидка применяется только к абонентской плате за первый расчётный период; разовая стоимость сборки сайта не изменяется. Скидка на первый месяц и скидка за годовую оплату не суммируются: в первый месяц применяется 30%, со второго — 15% при годовой оплате. Свой домен и чат поддержки входят в базовую стоимость всех тарифов.</p>
         </div>
         <div class="cacts">
           <button class="btn bp sm" id="rCopy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Скопировать КП</button>
@@ -1147,6 +1172,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       <div class="cmp-scroll">
         <table class="cmp">
           <tr><th>Возможность</th><th>Excel в почте</th><th>Google Sheets</th><th class="own">Свой сайт с аналитикой</th><th>BI-платформа</th></tr>
+          <tr class="plus"><td>Свой личный сайт с аналитикой на домене вашей компании</td><td class="n">—</td><td class="n">—</td><td class="own y">✓</td><td class="n">—</td></tr>
           <tr><td>Открывается по ссылке без установки</td><td class="n">—</td><td class="y">✓</td><td class="own y">✓</td><td class="y">✓</td></tr>
           <tr><td>Читается с телефона за 30 секунд</td><td class="n">—</td><td class="n">—</td><td class="own y">✓</td><td class="p">частично</td></tr>
           <tr><td>Готовые выводы, а не только цифры</td><td class="n">—</td><td class="n">—</td><td class="own y">✓</td><td class="p">нужна настройка</td></tr>
@@ -1162,7 +1188,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         </table>
       </div>
     </div>
-    <p class="note">В строке обслуживания для Excel и Google указана зарплата аналитика, который сводит и пересчитывает отчёты руками: сами файлы этого не делают. Стоимость внедрения и обслуживания BI указана по открытым прайсам сервисов аналитики; работа IT-отдела в эту сумму не включена.</p>
+    <p class="note">В строке обслуживания для Excel и Google указана зарплата аналитика, который сводит и пересчитывает отчёты руками: сами файлы этого не делают. Стоимость внедрения и обслуживания BI указана по открытым прайсам сервисов аналитики; работа IT-отдела в эту сумму не включена. Свой домен и оформление под компанию входят в базовую стоимость всех наших тарифов.</p>
   </div>
 </section>
 
@@ -1183,9 +1209,9 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       </div>
       <div class="sec-card rv" style="--sc:var(--brass)">
         <div class="sec-lvl">Уровень 2 · рабочий</div>
-        <h4>Ссылка и пароль</h4>
-        <p>Ваш отчёт лежит отдельным зашифрованным файлом. Без пароля страница не показывает ничего — в исходном коде только шифротекст.</p>
-        <ul><li>Пароль уникальный на компанию</li><li>Смена пароля по запросу</li><li>Пароль не хранится на сервере</li><li>Других клиентов в файле нет физически</li></ul>
+        <h4>Ваш домен, ссылка и пароль</h4>
+        <p>Отчёт лежит отдельным зашифрованным файлом на вашем домене. Без пароля страница не показывает ничего — в исходном коде только шифротекст.</p>
+        <ul><li>Домен и SSL вашей компании</li><li>Пароль уникальный на компанию</li><li>Пароль не хранится на сервере</li><li>Других клиентов в файле нет физически</li></ul>
       </div>
       <div class="sec-card rv" style="--sc:var(--teal)">
         <div class="sec-lvl">Уровень 3 · максимальный</div>
@@ -1212,7 +1238,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
           <div class="tl rv" style="--tc:var(--slate)"><div class="tl-dot"></div><div class="tl-day">День 1</div><h4>Образец выгрузки и разговор</h4><p>Смотрим вашу выгрузку из кабинета или 1С. Обсуждаем, какие решения вы принимаете по цифрам и где сейчас проблема. Собираем первый экран бесплатно — вы видите свой ассортимент в этом формате до договора.</p><span class="tl-who">от вас: файл + 30 минут</span></div>
           <div class="tl rv" style="--tc:var(--teal)"><div class="tl-dot"></div><div class="tl-day">Дни 2–3</div><h4>Модель расчётов и справочники</h4><p>Сводим артикулы, комиссии, логистику, себестоимость. Фиксируем формулы и пороги: что считать убытком, где коридор ДРР, при каком покрытии останавливать рекламу.</p><span class="tl-who">от вас: себестоимость и тарифы</span></div>
           <div class="tl rv" style="--tc:var(--brass)"><div class="tl-dot"></div><div class="tl-day">Дни 4–6</div><h4>Сборка сайта и сверка</h4><p>Собираем дашборды и список потерь в рублях. Сверяем итоги с вашим кабинетом рубль в рубль: выручка, заказы, удержания. Расхождения разбираем до публикации, а не после.</p><span class="tl-who">от вас: выгрузка для сверки</span></div>
-          <div class="tl rv" style="--tc:var(--sand)"><div class="tl-dot"></div><div class="tl-day">Дни 7–8</div><h4>Пароль, доступы, обучение</h4><p>Шифруем отчёт, выдаём ссылку и пароль. Проводим созвон с командой: что где смотреть, как читать вердикты, как выгружать Excel для своих расчётов. Записываем инструкции.</p><span class="tl-who">от вас: 2 часа команды</span></div>
+          <div class="tl rv" style="--tc:var(--sand)"><div class="tl-dot"></div><div class="tl-day">Дни 7–8</div><h4>Домен, пароль, обучение</h4><p>Подключаем ваш домен и SSL, шифруем отчёт, выдаём ссылку и пароль. Показываем команде, что где смотреть, как читать вердикты и выгружать Excel. Записываем видеоинструкции, вопросы и правки — в чате.</p><span class="tl-who">от вас: доступ к домену + 2 часа команды</span></div>
           <div class="tl rv" style="--tc:var(--sage)"><div class="tl-dot"></div><div class="tl-day">Дни 9–10</div><h4>Первый разбор и регламент</h4><p>Отдаём первый список потерь с суммами и приоритетами. Фиксируем ритм: кто присылает выгрузку или подключает API, когда обновляем, кто отвечает за исполнение по каждой строке.</p><span class="tl-who">итог: сайт работает</span></div>
         </div>
       </div>
@@ -1223,6 +1249,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
             <li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px;color:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2.4" stroke-linecap="round" style="width:14px;height:14px;flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"/></svg><span>Обычная выгрузка из кабинета площадки — в том виде, в котором уже делается</span></li>
             <li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px;color:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2.4" stroke-linecap="round" style="width:14px;height:14px;flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"/></svg><span>Себестоимость по SKU или правило её расчёта</span></li>
             <li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px;color:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2.4" stroke-linecap="round" style="width:14px;height:14px;flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"/></svg><span>Фактические тарифы: комиссия, логистика, хранение</span></li>
+            <li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px;color:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2.4" stroke-linecap="round" style="width:14px;height:14px;flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"/></svg><span>Доступ к настройкам домена — подключаем адрес и SSL сами</span></li>
             <li style="display:flex;gap:10px;padding:7px 0;font-size:13px;color:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2.4" stroke-linecap="round" style="width:14px;height:14px;flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"/></svg><span>2 часа команды на обучение и совместную настройку</span></li>
           </ul>
           <p class="note"><b>Не требуется:</b> менять формат выгрузок, ставить программы, давать доступ к 1С, выделять сервер, нанимать разработчика. Для режима Б дополнительно нужен только API-ключ из кабинета площадки.</p>
@@ -1301,7 +1328,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       <div class="doc rv" style="--dc:var(--slate)">
         <div class="doc-n">03 · приложение</div>
         <h4>Спецификация работ</h4>
-        <p>Состав отчётов, источники данных, сроки сборки, стоимость, режим обновления, уровень защиты и SLA. Здесь же фиксируется скидка 30% на первый месяц подписки.</p>
+        <p>Состав отчётов, источники данных, сроки сборки, стоимость, режим обновления, домен, уровень защиты и SLA. Здесь же фиксируется скидка 30% на первый месяц подписки.</p>
         <div class="doc-f">Доп.соглашение.docx · 10 разделов</div>
         <a class="doc-btn" href="documents.html#spec">Открыть документ
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1310,7 +1337,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 
     <div class="docs-bar rv">
       <span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h3"/></svg></span>
-      <div class="t"><b>Полные тексты и файлы для скачивания</b><span>Читайте до разговора — так на созвоне останутся только вопросы по существу. Порядок подписания и ключевые условия разобраны на той же странице.</span></div>
+      <div class="t"><b>Полные тексты и файлы для скачивания</b><span>Читайте до разговора — так в переписке останутся только вопросы по существу. Порядок подписания и ключевые условия разобраны на той же странице.</span></div>
       <a class="btn bp" href="documents.html">Перейти к документам
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
@@ -1376,11 +1403,12 @@ var R=Math.round;
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var MON=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
 var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+var CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 var FIRST_RATE=0.30, YEAR_RATE=0.15;
 
 (function(){
-  var items=[['ЗАПУСК','5–10 ДНЕЙ',''],['ПЕРВЫЙ МЕСЯЦ','−30%','g'],['ЛИЦЕНЗИИ','0 ₽','g'],['ДЕМО-ОТЧЁТОВ','5','t'],
-   ['ОБНОВЛЕНИЕ','ПО ВЫГРУЗКЕ ИЛИ ПО API',''],['SKU ПОД УПРАВЛЕНИЕМ','12 000+','t'],
+  var items=[['ЗАПУСК','5–10 ДНЕЙ',''],['ПЕРВЫЙ МЕСЯЦ','−30%','g'],['СВОЙ ДОМЕН','ВО ВСЕХ ТАРИФАХ','g'],['ДЕМО-ОТЧЁТОВ','5 ГОТОВЫХ','t'],
+   ['СКЛАД · FBO/FBS','СКОРО',''],['ОБНОВЛЕНИЕ','ПО ВЫГРУЗКЕ ИЛИ ПО API',''],['SKU ПОД УПРАВЛЕНИЕМ','12 000+','t'],
     ['BI-ВНЕДРЕНИЕ НА РЫНКЕ','ОТ 500 000 ₽','r'],['ПОДПИСКА ОТ','25 000 ₽/МЕС',''],
     ['ДАННЫЕ','ПОД ПАРОЛЕМ AES-256','g'],['ФИНАЛ = СПИСОК ДЕЙСТВИЙ','']];
   var g='<div class="tkg">'+items.map(function(x){return '<span class="tk">'+x[0]+(x[1]?' <b class="'+(x[2]||'')+'">'+x[1]+'</b>':'')+'<span class="s">◆</span></span>'}).join('')+'</div>';
@@ -1530,6 +1558,10 @@ var DEMOS=[
   d:'Тепловая карта по 1000 SKU и 17 месяцам: пики, ямы, календарь закупок и прогноз. Отделяет сезонный спад от реальной потери спроса.',
   chips:[['1000','SKU'],['17','месяцев'],['6','профилей']],
   icon:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'},
+ {k:'stock',n:'Склад и логистика',f:'Склад.html',c:'var(--teal)',g:'rgba(62,142,138,.14)',soon:true,
+  d:'Остатки по кластерам и складам, покрытие в днях, дефицит и затоварка. Схемы FBO / FBS / realFBS, стоимость логистики на единицу и куда везти товар.',
+  chips:[['FBO/FBS','схемы'],['34 дн','покрытие'],['157','затоварка']],
+  icon:'<path d="M3 21V9l9-6 9 6v12"/><path d="M2 21h20"/><rect x="8.5" y="13" width="7" height="8"/><path d="M8.5 17h7"/>'},
  {k:'audit',n:'Аудит бренда Formaschool',f:'Formaschool-Audit.html',c:'var(--brass)',g:'rgba(201,162,39,.12)',real:true,
   d:'Разбор реального ассортимента по открытой выгрузке Ozon: 434 карточки, упущенная выручка в трёх оценках, переход на карточку товара.',
   chips:[['434','карточки'],['2,28 млн','₽ за 28 дней'],['24','модели']],
@@ -1539,18 +1571,30 @@ var demoState={active:0,device:'phone'};
 
 function renderDemoList(){
   id('demoList').innerHTML=DEMOS.map(function(d,i){
-    return '<div class="dcard'+(i===demoState.active?' on':'')+'" style="--dc:'+d.c+';--dg:'+d.g+'" data-i="'+i+'">'+
-      (d.real?'<span class="dreal">РЕАЛЬНЫЕ ДАННЫЕ</span>':'')+
+    var badge=d.real?'<span class="dreal">РЕАЛЬНЫЕ ДАННЫЕ</span>':(d.soon?'<span class="dsoon">В РАЗРАБОТКЕ</span>':'');
+    var act=d.soon
+      ? '<button class="dgo soon" type="button" data-soon="'+i+'">Скоро'+CLOCK+'</button>'
+      : '<a class="dgo" href="'+d.f+'">Открыть'+ARROW+'</a>';
+    return '<div class="dcard'+(i===demoState.active?' on':'')+(d.soon?' soon':'')+'" style="--dc:'+d.c+';--dg:'+d.g+'" data-i="'+i+'">'+
+      badge+
       '<span class="dico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d.icon+'</svg></span>'+
       '<span class="dtxt"><span class="dname">'+d.n+'</span><span class="ddesc">'+d.d+'</span>'+
       '<span class="dchips">'+d.chips.map(function(c){return '<span class="dchip"><b>'+c[0]+'</b> '+c[1]+'</span>'}).join('')+'</span></span>'+
-      '<a class="dgo" href="'+d.f+'">Открыть'+ARROW+'</a></div>';
+      act+'</div>';
   }).join('');
   $$('#demoList .dcard').forEach(function(el){
     el.addEventListener('click',function(e){
-      if(e.target.closest('a'))return;
+      if(e.target.closest('a')||e.target.closest('[data-soon]'))return;
       demoState.active=+el.getAttribute('data-i');
       renderDemoList();renderPreview();
+    });
+  });
+  $$('#demoList [data-soon]').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      demoState.active=+b.getAttribute('data-soon');
+      renderDemoList();renderPreview();
+      toast('«Склад и логистика» в разработке — макет уже виден в предпросмотре');
     });
   });
 }
@@ -1625,6 +1669,26 @@ function mockup(k){
     h+='<div class="mk-note">Пик ≠ время закупки. Окно заказа — пик минус 6 недель.</div>';
     return h;
   }
+  if(k==='stock'){
+    var sch=[['FBO · склад площадки','62%',62,'#3E8E8A'],['FBS · свой склад','28%',28,'#5B7FA6'],['realFBS · доставка卖家','10%',10,'#8A6E9E']];
+    var cl=[['Центр','42%','#C9A227',42],['Юг','21%','#3E8E8A',21],['Урал','18%','#5B7FA6',18],['Сибирь','12%','#8A6E9E',12],['СЗ','7%','#6E7681',7]];
+    return '<div class="mk-head"><span class="mk-t">Склад и логистика</span><span class="mk-b soon">СКОРО</span></div>'+
+      '<div class="mk-kpis"><div class="mk-k"><div class="mk-kl">Покрытие</div><div class="mk-kv" style="--mc:var(--sage)">34 дн</div></div>'+
+      '<div class="mk-k"><div class="mk-kl">Без стока</div><div class="mk-kv" style="--mc:var(--brick)">70</div></div>'+
+      '<div class="mk-k"><div class="mk-kl">Затоварка</div><div class="mk-kv" style="--mc:var(--amber)">157</div></div>'+
+      '<div class="mk-k"><div class="mk-kl">Логистика</div><div class="mk-kv">8,4%</div></div></div>'+
+      '<div class="mk-cols"><div><div class="mk-sec">Схемы работы</div>'+
+      sch.map(function(s){return '<div class="mk-row"><div class="mk-rh"><span>'+s[0]+'</span><b>'+s[1]+'</b></div><div class="mk-tr"><div class="mk-fl" data-w="'+s[2]+'" style="background:'+s[3]+'"></div></div></div>'}).join('')+
+      '<div class="mk-note">Логистика на единицу: FBO 78 ₽ · FBS 121 ₽ · realFBS 164 ₽.</div>'+
+      '</div><div><div class="mk-sec">Остатки по кластерам</div>'+
+      cl.map(function(p){return '<div class="mk-row"><div class="mk-rh"><span>'+p[0]+'</span><b style="color:'+p[2]+'">'+p[1]+'</b></div><div class="mk-tr"><div class="mk-fl" data-w="'+p[3]+'" style="background:'+p[2]+'"></div></div></div>'}).join('')+
+      '</div></div>'+
+      '<div class="mk-sec">Что делать в первую очередь</div><div class="mk-list">'+
+      '<div class="mk-li"><i style="background:var(--brick)"></i>Дефицит на Юге<span class="v" style="color:var(--brick)">везти</span></div>'+
+      '<div class="mk-li"><i style="background:var(--amber)"></i>Затоварка Урал<span class="v" style="color:var(--amber)">распродать</span></div>'+
+      '<div class="mk-li"><i style="background:var(--sage)"></i>Центр в норме<span class="v" style="color:var(--sage)">держать</span></div></div>'+
+      '<div class="mk-soon">Отчёт в разработке. Файл будет называться Склад.html: покрытие в днях, дефицит и затоварка по кластерам, сравнение FBO / FBS / realFBS по стоимости логистики, план перемещений между складами.</div>';
+  }
   var sig=[['Заказы встали при остатке','1 050 тыс','var(--brick)'],['Товар заканчивается','240 тыс','var(--amber)'],['Всплеск штрафов','175 тыс','var(--amber)'],['Реклама при дефиците','150 тыс','var(--plum)'],['Охват вырос, заказы нет','120 тыс','var(--slate)']];
   return '<div class="mk-head"><span class="mk-t">Аудит Formaschool · 434 SKU</span><span class="mk-b">РЕАЛЬНЫЕ</span></div>'+
     '<div class="mk-kpis"><div class="mk-k"><div class="mk-kl">База Ozon</div><div class="mk-kv" style="--mc:var(--slate)">1,15М</div></div>'+
@@ -1638,14 +1702,24 @@ function mockup(k){
 function renderPreview(){
   var d=DEMOS[demoState.active];
   id('device').className='device '+(demoState.device==='phone'?'phone-mode':'desk-mode');
-  id('devUrl').textContent='shumelkin-audit.ru/'+d.f;
+  id('devUrl').textContent=(d.soon?'ваш-домен.ru/':'shumelkin-audit.ru/')+d.f;
   id('devBody').innerHTML=mockup(d.k);
   id('pvTitle').textContent=d.n;
   id('pvSize').textContent=demoState.device==='phone'?'390 × 844':'1440 × 900';
-  id('pvCap').textContent=demoState.device==='phone'
+  var base=demoState.device==='phone'
     ? 'Так отчёт выглядит на смартфоне: один столбец, крупные цифры, вердикт на первом экране.'
     : 'Так отчёт выглядит на компьютере: несколько колонок, полная таблица, фильтры и детали рядом.';
-  id('pvOpen').href=d.f;
+  id('pvCap').textContent=d.soon?'Макет будущего отчёта «Склад и логистика». Страница Склад.html появится позже — сейчас показываем структуру.':base;
+  var open=id('pvOpen');
+  if(d.soon){
+    open.classList.add('is-soon');
+    open.setAttribute('href','#demo');
+    open.innerHTML='Отчёт в разработке'+CLOCK;
+  }else{
+    open.classList.remove('is-soon');
+    open.setAttribute('href',d.f);
+    open.innerHTML='Открыть отчёт'+ARROW;
+  }
   requestAnimationFrame(function(){setTimeout(function(){
     $$('#devBody .mk-fl').forEach(function(el){el.style.width=Math.max(2,+el.getAttribute('data-w'))+'%'});
   },60)});
@@ -1660,7 +1734,7 @@ var MODES={
    {t:'Выгрузка',d:'Менеджер выгружает отчёт из кабинета Ozon / WB или 1С — как делал раньше.',w:'ваш менеджер',c:'var(--slate)',g:'rgba(91,127,166,.3)',i:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>'},
    {t:'Передача',d:'Файл уходит в рабочий чат или на выделенный адрес. Формат не меняется.',w:'5 секунд',c:'var(--teal)',g:'rgba(62,142,138,.3)',i:'<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>'},
    {t:'Обработка',d:'Скрипт чистит данные, сверяет справочники, считает метрики и вердикты.',w:'автоматически',c:'var(--brass)',g:'rgba(201,162,39,.3)',i:'<path d="M4 17l6-6-6-6"/><path d="M12 19h8"/>'},
-   {t:'Публикация',d:'Сайт обновлён. Ссылка та же, пароль тот же, история сохранена.',w:'2–4 минуты',c:'var(--sand)',g:'rgba(194,168,120,.3)',i:'<path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>'},
+   {t:'Публикация',d:'Сайт на вашем домене обновлён. Ссылка та же, пароль тот же, история сохранена.',w:'2–4 минуты',c:'var(--sand)',g:'rgba(194,168,120,.3)',i:'<path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>'},
    {t:'Решение',d:'Директор открывает ссылку и видит выводы. Менеджер — детали и Excel.',w:'30 секунд',c:'var(--sage)',g:'rgba(111,158,107,.3)',i:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>'}],
   facts:[{l:'Что нужно от вас',v:'Присылать выгрузку',s:'по регламенту: раз в неделю или чаще'},
     {l:'Свежесть данных',v:'На дату выгрузки',s:'зависит от того, когда прислали файл'},
@@ -1674,7 +1748,7 @@ var MODES={
    {t:'Ключи',d:'Вы генерируете ключ доступа в кабинете площадки и передаёте по договору. Отзыв в любой момент.',w:'один раз',c:'var(--slate)',g:'rgba(91,127,166,.3)',i:'<rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'},
    {t:'Забор данных',d:'Система по расписанию сама запрашивает аналитику, остатки и справочник товаров.',w:'06:00 ежедневно',c:'var(--teal)',g:'rgba(62,142,138,.3)',i:'<path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>'},
    {t:'Обработка',d:'Сопоставление артикулов, расчёт метрик и списка потерь в рублях.',w:'автоматически',c:'var(--brass)',g:'rgba(201,162,39,.3)',i:'<path d="M4 17l6-6-6-6"/><path d="M12 19h8"/>'},
-   {t:'Публикация',d:'Сайт обновлён до начала рабочего дня. Ссылка и пароль не меняются.',w:'к 06:15',c:'var(--sand)',g:'rgba(194,168,120,.3)',i:'<path d="M12 2v6l4 2"/><circle cx="12" cy="12" r="9"/>'},
+   {t:'Публикация',d:'Сайт на вашем домене обновлён до начала рабочего дня. Ссылка и пароль не меняются.',w:'к 06:15',c:'var(--sand)',g:'rgba(194,168,120,.3)',i:'<path d="M12 2v6l4 2"/><circle cx="12" cy="12" r="9"/>'},
    {t:'Решение',d:'Утром на планёрке — цифры за закрытый вчерашний день, без ожидания менеджера.',w:'30 секунд',c:'var(--sage)',g:'rgba(111,158,107,.3)',i:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>'}],
   facts:[{l:'Что нужно от вас',v:'Ключ доступа один раз',s:'дальше участие человека не требуется'},
     {l:'Свежесть данных',v:'За вчерашний день',s:'аналитика площадок обновляется раз в сутки'},
@@ -1712,9 +1786,9 @@ function pipePlay(){
 
 /* ---------- тарифы и калькулятор ---------- */
 var TIERS=[
- {n:'Данные',base:25000,setup:60000,dash:1,calls:0,freq:1,auto:false,xls:false,reg:false,card:false},
- {n:'Аналитика',base:45000,setup:110000,dash:3,calls:2,freq:1,auto:false,xls:true,reg:false,card:false},
- {n:'Направление',base:70000,setup:180000,dash:5,calls:4,freq:2,auto:true,xls:true,reg:true,card:true}
+ {n:'Данные',base:25000,setup:60000,dash:1,freq:1,auto:false,xls:false,reg:false,card:false,chat:'Чат поддержки'},
+ {n:'Аналитика',base:45000,setup:110000,dash:3,freq:1,auto:false,xls:true,reg:false,card:false,chat:'Чат поддержки + месячный разбор в отчёте'},
+ {n:'Направление',base:70000,setup:180000,dash:5,freq:2,auto:true,xls:true,reg:true,card:true,chat:'Приоритетный чат + обучение команды'}
 ];
 var FREQ=[{n:'раз в месяц',m:0.82},{n:'раз в неделю',m:1},{n:'ежедневно',m:1.35}];
 var PLATN=['Ozon','Ozon + Wildberries','Ozon + Wildberries + Яндекс Маркет'];
@@ -1724,19 +1798,20 @@ var OPTS=[
  {k:'reg',el:'lbReg',t:'Регламенты и обучение',s:'коридоры ДРР, стоп по стоку, инструкции',price:8000},
  {k:'card',el:'lbCard',t:'Проверка карточек',s:'фото, габариты, категория, бренд',price:6000}
 ];
-var DEF={tier:1,sku:2500,plat:1,dash:3,freq:1,calls:2,start:0,auto:false,xls:true,reg:false,card:false,dom:false,first:true,year:false};
+var DEF={tier:1,sku:2500,plat:1,dash:3,freq:1,start:0,auto:false,xls:true,reg:false,card:false,first:true,year:false};
 var S=Object.assign({},DEF);
 function trk(r){var p=(parseFloat(r.value)-parseFloat(r.min))/(parseFloat(r.max)-parseFloat(r.min))*100;r.style.setProperty('--p',p+'%')}
 function syncUI(){
   var t=TIERS[S.tier];
   id('cSku').value=S.sku;id('cSkuN').value=S.sku;trk(id('cSku'));
   id('cDash').value=S.dash;id('cDashN').value=S.dash;trk(id('cDash'));
-  id('cCallN').value=S.calls;id('cStart').value=String(S.start);
-  ['auto','xls','reg','card','dom','first','year'].forEach(function(k){id('c'+k.charAt(0).toUpperCase()+k.slice(1)).checked=S[k]});
+  id('cStart').value=String(S.start);
+  ['auto','xls','reg','card','first','year'].forEach(function(k){id('c'+k.charAt(0).toUpperCase()+k.slice(1)).checked=S[k]});
   $$('#cTier button').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-v')===S.tier)});
   $$('#cPlat button').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-v')===S.plat)});
   $$('#cFreq button').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-v')===S.freq)});
   id('cPlatName').textContent=PLATN[S.plat-1];
+  id('cChatBase').innerHTML=t.chat+'<em style="border-color:rgba(91,127,166,.45);color:var(--slate)">база</em><small>вопросы и правки письменно, с историей</small>';
   OPTS.forEach(function(o){
     var el=id(o.el);if(!el)return;
     el.innerHTML=o.t+(t[o.k]?'<i>в тарифе</i>':'')+'<small>'+o.s+(t[o.k]?'':' · +'+fmt(o.price)+' ₽')+'</small>';
@@ -1747,44 +1822,42 @@ function calc(){
   var platM=[1,1.4,1.7][S.plat-1];
   var skuM=S.sku<=2500?1:S.sku<=5000?1.18:S.sku<=10000?1.32:1.45;
   var freqM=FREQ[S.freq].m/FREQ[t.freq].m;
-  var extraDash=Math.max(0,S.dash-t.dash),extraCall=Math.max(0,S.calls-t.calls);
+  var extraDash=Math.max(0,S.dash-t.dash);
   var scalePart=t.base*(platM*skuM*freqM-1);
-  var dashPart=extraDash*6000,callPart=extraCall*3500;
+  var dashPart=extraDash*6000;
   var optParts=OPTS.map(function(o){return [o.t+' · сверх тарифа',(S[o.k]&&!t[o.k])?o.price:0]});
   var optSum=0;optParts.forEach(function(p){optSum+=p[1]});
-  var domPart=S.dom?3000:0;
-  var monthRaw=Math.max(t.base,t.base+scalePart+dashPart+callPart+optSum+domPart);
+  var monthRaw=Math.max(t.base,t.base+scalePart+dashPart+optSum);
   var month=R(monthRaw/500)*500;
   var discYear=S.year?R(month*YEAR_RATE/100)*100:0;
   var monthNet=month-discYear;
   var discFirst=S.first?R(month*FIRST_RATE/100)*100:0;
   var monthFirst=S.first?(month-discFirst):monthNet;
   var setupM=(S.start===1?1.25:1)*(1+(platM-1)*0.5+(skuM-1)*0.6)+extraDash*0.12+
-    ((S.reg&&!t.reg)?0.15:0)+((S.card&&!t.card)?0.10:0)+(S.dom?0.08:0);
+    ((S.reg&&!t.reg)?0.15:0)+((S.card&&!t.card)?0.10:0);
   var setup=R(t.setup*setupM/1000)*1000;
-  var parts=[['Базовый тариф «'+t.n+'» · типовой контур',t.base],
+  var parts=[['Базовый тариф «'+t.n+'» · домен и чат включены',t.base],
     ['Масштаб: '+fmt(S.sku)+' SKU · '+PLATN[S.plat-1]+' · '+FREQ[S.freq].n,scalePart],
-    ['Дашборды сверх тарифа · '+extraDash+' шт',dashPart],
-    ['Созвоны сверх тарифа · '+extraCall+' шт',callPart]];
+    ['Дашборды сверх тарифа · '+extraDash+' шт',dashPart]];
   optParts.forEach(function(p){parts.push(p)});
-  parts.push(['Свой домен клиента',domPart]);
   return{t:t,month:month,discYear:discYear,monthNet:monthNet,discFirst:discFirst,monthFirst:monthFirst,setup:setup,parts:parts};
 }
 function inclList(){
   var t=TIERS[S.tier],L=[];
   L.push(['Дашбордов на сайте',S.dash+' шт']);L.push(['Площадки',PLATN[S.plat-1]]);
   L.push(['Охват',fmt(S.sku)+' SKU']);L.push(['Обновление',FREQ[S.freq].n]);
+  L.push(['Домен','сайт на адресе вашей компании · включён']);
+  L.push(['Поддержка',t.chat]);
   L.push(['Режим обновления',S.auto?'Б · автоматически, без участия менеджера':'А · по выгрузке от менеджера']);
-  L.push(['Созвоны',S.calls+' в месяц']);L.push(['Срок запуска',S.start===1?'5 рабочих дней':'10 рабочих дней']);
+  L.push(['Срок запуска',S.start===1?'5 рабочих дней':'10 рабочих дней']);
   L.push(['Список потерь в рублях','по вашим правилам']);
   L.push(['Доступ','ссылка + пароль, AES-256, SSL']);
   if(S.xls)L.push(['Excel-модели','живые формулы рядом с отчётом']);
   if(S.reg)L.push(['Регламенты','коридоры ДРР, стоп по стоку, обучение']);
   if(S.card)L.push(['Проверка карточек','фото, габариты, категория, бренд']);
-  if(S.dom)L.push(['Домен','сайт на адресе вашей компании']);
   if(S.first)L.push(['Первый месяц','скидка 30% на абонентскую плату']);
   if(S.year)L.push(['Оплата','годовая, скидка 15% со 2-го месяца']);
-  if(S.tier>=1){L.push(['Разбор','месячные выводы и приоритеты']);L.push(['Рекомендации','по цене и ассортименту'])}
+  if(S.tier>=1){L.push(['Разбор','месячные выводы и приоритеты в отчёте']);L.push(['Рекомендации','по цене и ассортименту'])}
   if(S.tier>=2){L.push(['Цикл','еженедельные задачи и контроль']);L.push(['Календарь','запуски и закупки под сезон'])}
   L.push(['Передача','код, файлы и документация при расторжении']);
   return L;
@@ -1838,6 +1911,7 @@ function kpText(){
   }
   L.push('Для сравнения: BI-сервис на рынке — внедрение от 500 000 ₽ + от 100 000 ₽/мес');L.push('');
   L.push('УСЛОВИЯ');
+  L.push('Свой домен и чат поддержки входят в базовую стоимость всех тарифов.');
   L.push('Минимальный срок подписки — 3 месяца. Оплата помесячно, предоплата за месяц.');
   if(S.first){
     L.push('Скидка 30% на первый месяц подписки действует при заключении договора и фиксируется в Спецификации (Доп. соглашении).');
@@ -1849,31 +1923,32 @@ function kpText(){
   L.push('ДОКУМЕНТЫ');
   L.push('Договор и два приложения (NDA, спецификация): https://shumelkin-audit.ru/documents.html');L.push('');
   L.push('ДЕМО-ОТЧЁТЫ');
-  DEMOS.forEach(function(d){L.push('— '+d.n+': https://shumelkin-audit.ru/'+d.f)});
+  DEMOS.forEach(function(d){L.push('— '+d.n+(d.soon?' (в разработке)':'')+': https://shumelkin-audit.ru/'+d.f)});
   L.push('');L.push('Расчёт ориентировочный, фиксируется после просмотра образца выгрузки.');
   return L.join('\n');
 }
 
 /* ---------- FAQ ---------- */
 var FAQ=[
- ['Что именно вы делаете?','Собираем вашей компании <b>отдельный сайт с аналитикой</b>: свои страницы отчётов по вашим данным, своя ссылка и пароль. Директор открывает её с телефона и за 30 секунд видит список потерь и что делать. Менеджер заходит в детали и выгружает Excel. Первый экран собираем бесплатно — до всякого договора.'],
+ ['Что именно вы делаете?','Собираем вашей компании <b>отдельный сайт с аналитикой на вашем домене</b>: свои страницы отчётов по вашим данным, свой адрес и пароль. Директор открывает его с телефона и за 30 секунд видит список потерь и что делать. Менеджер заходит в детали и выгружает Excel. Первый экран собираем бесплатно — до всякого договора.'],
+ ['Свой домен — это доплата?','Нет. <b>Домен входит в базовую стоимость всех трёх тарифов.</b> Мы подключаем адрес вашей компании и SSL сами, от вас нужен только доступ к настройкам домена. Если домена нет — подскажем, где зарегистрировать, и настроим его на сайт.'],
+ ['Почему нет созвонов, только чат?','Так быстрее и полезнее для вас. В чате остаётся история: что спросили, что ответили, какая правка согласована. Не нужно ловить свободный час в календаре и пересказывать контекст заново. Разборы и выводы приходят письменно прямо в отчёт — их можно переслать команде.'],
  ['Как работает скидка на первый месяц?','<b>Скидка 30% применяется только к абонентской плате за первый расчётный период подписки.</b> Разовая стоимость сборки сайта не изменяется. Скидка действует при заключении договора и фиксируется в Спецификации (Доп. соглашении). Со второго месяца применяется обычный тариф — либо 15% при годовой оплате.'],
  ['Скидки суммируются?','Нет. Скидка на первый месяц (30%) и скидка за годовую оплату (15%) не суммируются: в первый месяц применяется 30%, со второго — 15% при годовой оплате. В калькуляторе это видно построчно: отдельная строка «К оплате в месяц со 2-го месяца» и отдельная «К оплате за первый месяц».'],
- ['Чем вы отличаетесь от BI-сервисов на рынке?','У них внедрение от 500 000 ₽ и обслуживание от 100 000 ₽ в месяц, потому что за этим стоит команда, инфраструктура и лицензии Power BI — вендора, ушедшего из РФ. Мы делаем <b>HTML-отчёты без лицензий</b>, которые открываются с телефона по ссылке и остаются у вас при расторжении. Дешевле в производстве — значит ниже порог входа при том же результате.'],
- ['Почему цена в калькуляторе может быть выше базовой?','Базовая цена — за типовой контур: до 2 500 SKU, одна площадка, частота обновления по тарифу. Доплата появляется только за масштаб сверх этого и за опции, которых в тарифе нет. То, что в тариф уже входит, повторно не считается — в разложении цены видно каждую строку.'],
- ['Чем автоматический режим лучше выгрузки от менеджера?','Тем, что никто ничего не забывает прислать: система сама забирает данные ночью, и к утру сайт свежий. <b>Начинать при этом можно с выгрузки</b> — без интеграций и согласований, а перейти на автоматический режим, когда процесс обкатан. Ключ доступа вы генерируете у себя и отзываете в любой момент.'],
+ ['Чем вы отличаетесь от BI-сервисов на рынке?','У них внедрение от 500 000 ₽ и обслуживание от 100 000 ₽ в месяц, потому что за этим стоит команда, инфраструктура и лицензии Power BI — вендора, ушедшего из РФ. Мы делаем <b>HTML-отчёты без лицензий</b>, которые открываются с телефона по ссылке на вашем домене и остаются у вас при расторжении.'],
+ ['Почему цена в калькуляторе может быть выше базовой?','Базовая цена — за типовой контур: до 2 500 SKU, одна площадка, частота обновления по тарифу. Доплата появляется только за масштаб сверх этого и за опции, которых в тарифе нет. Домен, чат и то, что в тариф уже входит, повторно не считаются — в разложении цены видно каждую строку.'],
+ ['Что за отчёт «Склад и логистика»?','Шестой блок, сейчас в разработке. Будет показывать остатки по кластерам и складам, покрытие в днях, дефицит и затоварку, сравнение схем <b>FBO / FBS / realFBS</b> по стоимости логистики на единицу и план перемещений между складами. Макет уже виден в предпросмотре, страница будет называться Склад.html.'],
  ['Данные обновляются в реальном времени?','Нет, и никто на рынке этого не делает: аналитика Ozon и WB обновляется раз в сутки, сегодняшних цифр в выгрузке нет физически. <b>Ежедневное обновление за вчерашний день</b> — то, что нужно для утренней планёрки и заявки на закуп. Решения принимаются по закрытому дню, а не по 14:37.'],
  ['Насколько точны данные и можно ли им доверять?','Итоги сверяются с вашим кабинетом <b>рубль в рубль</b>: выручка, заказы, удержания. Формулы открыты — любая цифра раскладывается до исходной строки. Расхождение с фактом мы считаем нормальной частью работы: пересчитываем и корректируем вывод, а не спорим.'],
- ['Наши цифры будут на публичном сайте?','Нет. Публичные демо — на вымышленных данных. Ваш отчёт лежит отдельным зашифрованным файлом: без пароля страница не показывает ничего, в исходном коде только шифротекст. Хотите совсем без внешнего контура — размещаем на вашем сервере или отдаём файлы целиком.'],
+ ['Наши цифры будут на публичном сайте?','Нет. Публичные демо — на вымышленных данных. Ваш отчёт лежит отдельным зашифрованным файлом на вашем домене: без пароля страница не показывает ничего, в исходном коде только шифротекст. Хотите совсем без внешнего контура — размещаем на вашем сервере или отдаём файлы целиком.'],
  ['Что будет, если команда станет недоступна?','Код, шаблоны и документация передаются вам по договору. Процесс описан и воспроизводим: любой аналитик с Excel продолжит вести систему по инструкции. В автоматическом режиме обновления идут по расписанию без нашего участия. При расторжении передаём все файлы, доступы и методику расчётов — <b>вы не остаётесь с пустой ссылкой</b>.'],
- ['Где посмотреть договор до подписания?','Все три документа открыты: договор оказания услуг и два приложения к нему — NDA и спецификация под ваш контур. Тексты и файлы .docx — на <a href="documents.html">странице документов</a>. Первым подписывается договор, NDA идёт с ним в одном пакете до передачи выгрузок. Скидка на первый месяц фиксируется в Спецификации.'],
- ['Сколько времени нужно от нашей команды?','На старте — образец выгрузки и 30 минут разговора. На внедрении — 2 часа на обучение и совместную настройку. Дальше — привычная выгрузка по регламенту, либо ничего, если подключён автоматический режим. Менять формат отчётов и ставить программы не нужно.'],
+ ['Где посмотреть договор до подписания?','Все три документа открыты: договор оказания услуг и два приложения к нему — NDA и спецификация под ваш контур. Тексты и файлы .docx — на <a href="documents.html">странице документов</a>. Первым подписывается договор, NDA идёт с ним в одном пакете до передачи выгрузок. Скидка на первый месяц и домен фиксируются в Спецификации.'],
  ['Как оформляется оплата и договор?','Работаем по договору с <b>индивидуальным предпринимателем</b>: перечень работ и границы, счёт, закрывающие документы, NDA. НДС не облагается. Сборка — предоплата 50%, подписка — помесячно вперёд. Минимальный срок 3 месяца, расторжение с уведомлением за 30 дней.']
 ];
 
 /* ---------- утилиты ---------- */
 var tT;
-function toast(m){var t=id('toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('show')},2400)}
+function toast(m){var t=id('toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('show')},2800)}
 function fbCopy(t,ok){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(ok)}catch(e){toast('Не удалось скопировать')}document.body.removeChild(a)}
 function copy(t,ok){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(ok)}).catch(function(){fbCopy(t,ok)})}else fbCopy(t,ok)}
 function dl(name,text){var b=new Blob(['\uFEFF'+text],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},700)}
@@ -1886,6 +1961,13 @@ function init(){
   safe(renderDemoList,'список демо');safe(renderPreview,'превью');
   safe(renderPipe,'режимы обновления');
   id('faqList').innerHTML=FAQ.map(function(f,i){return '<div class="fq rv" data-f="'+i+'"><button class="fq-q" type="button"><span>'+f[0]+'</span><span class="fq-i">+</span></button><div class="fq-a"><div class="fq-a-in">'+f[1]+'</div></div></div>'}).join('');
+
+  id('pvOpen').addEventListener('click',function(e){
+    if(DEMOS[demoState.active].soon){
+      e.preventDefault();
+      toast('«Склад и логистика» в разработке — страница Склад.html появится позже');
+    }
+  });
 
   $$('#gcSeg button').forEach(function(b){
     b.addEventListener('click',function(){
@@ -1922,7 +2004,7 @@ function init(){
         S[key]=+b.getAttribute('data-v');
         if(key==='tier'){
           var t=TIERS[S.tier];
-          S.dash=t.dash;S.calls=t.calls;S.freq=t.freq;
+          S.dash=t.dash;S.freq=t.freq;
           S.auto=t.auto;S.xls=t.xls;S.reg=t.reg;S.card=t.card;
         }
         syncUI();render();
@@ -1930,12 +2012,8 @@ function init(){
     });
   }
   bindSeg('#cTier','tier');bindSeg('#cPlat','plat');bindSeg('#cFreq','freq');
-  function setCalls(v){S.calls=Math.min(8,Math.max(0,R(v||0)));id('cCallN').value=S.calls;render()}
-  id('cCallN').addEventListener('change',function(){setCalls(parseFloat(this.value))});
-  id('cCallMinus').addEventListener('click',function(){setCalls(S.calls-1)});
-  id('cCallPlus').addEventListener('click',function(){setCalls(S.calls+1)});
   id('cStart').addEventListener('change',function(){S.start=+this.value;render()});
-  ['auto','xls','reg','card','dom','first','year'].forEach(function(k){
+  ['auto','xls','reg','card','first','year'].forEach(function(k){
     id('c'+k.charAt(0).toUpperCase()+k.slice(1)).addEventListener('change',function(e){
       S[k]=e.target.checked;render();
       if(k==='first')toast(e.target.checked?'Скидка 30% на первый месяц включена':'Скидка на первый месяц отключена');
@@ -1944,12 +2022,12 @@ function init(){
   $$('.tar-btn').forEach(function(b){
     b.addEventListener('click',function(){
       var i=+b.getAttribute('data-tar'),t=TIERS[i];
-      S.tier=i;S.dash=t.dash;S.calls=t.calls;S.freq=t.freq;
+      S.tier=i;S.dash=t.dash;S.freq=t.freq;
       S.auto=t.auto;S.xls=t.xls;S.reg=t.reg;S.card=t.card;
-      S.sku=2500;S.plat=1;S.start=0;S.dom=false;S.first=true;S.year=false;
+      S.sku=2500;S.plat=1;S.start=0;S.first=true;S.year=false;
       syncUI();render();
       window.scrollTo({top:id('calc').offsetTop-70,behavior:reduced?'auto':'smooth'});
-      toast('Тариф «'+t.n+'» · типовой контур, первый месяц −30%');
+      toast('Тариф «'+t.n+'» · домен включён, первый месяц −30%');
     });
   });
   id('cReset').addEventListener('click',function(){
@@ -1957,10 +2035,10 @@ function init(){
   });
   id('cRand').addEventListener('click',function(){
     var s=[
-      {tier:0,sku:400,plat:1,dash:1,freq:1,calls:0,start:0,auto:false,xls:false,reg:false,card:false,dom:false,first:true,year:false},
-      {tier:1,sku:3200,plat:2,dash:3,freq:1,calls:2,start:1,auto:true,xls:true,reg:false,card:true,dom:true,first:true,year:true},
-      {tier:2,sku:12000,plat:3,dash:5,freq:2,calls:4,start:0,auto:true,xls:true,reg:true,card:true,dom:true,first:true,year:true},
-      {tier:1,sku:900,plat:2,dash:2,freq:0,calls:1,start:0,auto:false,xls:true,reg:false,card:false,dom:false,first:false,year:false}];
+      {tier:0,sku:400,plat:1,dash:1,freq:1,start:0,auto:false,xls:false,reg:false,card:false,first:true,year:false},
+      {tier:1,sku:3200,plat:2,dash:3,freq:1,start:1,auto:true,xls:true,reg:false,card:true,first:true,year:true},
+      {tier:2,sku:12000,plat:3,dash:5,freq:2,start:0,auto:true,xls:true,reg:true,card:true,first:true,year:true},
+      {tier:1,sku:900,plat:2,dash:2,freq:0,start:0,auto:false,xls:true,reg:false,card:false,first:false,year:false}];
     S=Object.assign({},s[Math.floor(Math.random()*s.length)]);syncUI();render();toast('Пример конфигурации загружен');
   });
   id('rCopy').addEventListener('click',function(){copy(kpText(),'Коммерческое предложение скопировано')});
