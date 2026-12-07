@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Сайт с аналитикой для вашего бизнеса · Ozon, WB, Яндекс Маркет · Shumelkin Audit</title>
-<meta name="description" content="Делаем сайт с аналитикой на вашем домене: директор открывает ссылку и за 30 секунд видит, где теряются деньги. Ozon, Wildberries и Яндекс Маркет на одном адресе. Подписка от 25 000 ₽/мес, первый месяц — скидка 30%.">
+<meta name="description" content="Делаем сайт с аналитикой на вашем домене: директор открывает ссылку и за 30 секунд видит, где теряются деньги. Воронка, юнит-экономика, конкуренты, сезонность, склад и логистика. Подписка от 25 000 ₽/мес, первый месяц — скидка 30%.">
 <meta property="og:title" content="Сайт с аналитикой для вашего бизнеса · Shumelkin Audit">
-<meta property="og:description" content="Директор открывает ссылку и за 30 секунд видит, где теряются деньги. Пять демо-отчётов работают прямо в браузере.">
+<meta property="og:description" content="Директор открывает ссылку и за 30 секунд видит, где теряются деньги. Шесть демо-отчётов работают прямо в браузере.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shumelkin-audit.ru/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23E4C76A'/%3E%3Cstop offset='.55' stop-color='%23C9A227'/%3E%3Cstop offset='1' stop-color='%23A8801A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%230E1116'/%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='700' fill='%2312100A' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
@@ -116,7 +116,7 @@ main{padding-top:0}
 .ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:70px;z-index:2;pointer-events:none}
 .ticker::before{left:0;background:linear-gradient(90deg,var(--ink),transparent)}
 .ticker::after{right:0;background:linear-gradient(-90deg,var(--ink),transparent)}
-.tk-track{display:flex;width:max-content;animation:tick 46s linear infinite}
+.tk-track{display:flex;width:max-content;animation:tick 48s linear infinite}
 .ticker:hover .tk-track{animation-play-state:paused}
 @keyframes tick{to{transform:translateX(-50%)}}
 .tkg{display:flex}
@@ -153,9 +153,6 @@ h3{font:600 17px/1.35 var(--serif);margin-bottom:8px}
 .bg{color:var(--text);border-color:var(--line2);background:var(--surface)}
 .bg:hover{border-color:var(--brass);color:var(--brass-soft);transform:translateY(-2px)}
 .sm{padding:8px 14px;font-size:12.5px;border-radius:7px}
-.btn.is-soon{color:var(--dim);background:var(--surface2);border-color:var(--line2);box-shadow:none;cursor:default}
-.btn.is-soon:hover{transform:none;box-shadow:none}
-.btn.is-soon::after{display:none}
 
 #hero{padding-top:52px;padding-bottom:70px}
 .hgrid{display:grid;grid-template-columns:1.04fr .96fr;gap:46px;align-items:center}
@@ -247,7 +244,6 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:7px;b
 .dcard:hover::before{opacity:1}
 .dcard.on{border-color:var(--dc);background:var(--surface2);box-shadow:0 0 0 1px var(--dc),0 10px 30px rgba(0,0,0,.4)}
 .dcard.on::before{opacity:1}
-.dcard.soon{border-left-style:dashed}
 .dico{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;color:var(--dc);border:1px solid var(--dc);background:var(--dg);position:relative;z-index:1}
 .dico svg{width:21px;height:21px}
 .dtxt{position:relative;z-index:1;min-width:0}
@@ -260,11 +256,8 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:7px;b
 .dgo svg{width:12px;height:12px;transition:transform .18s}
 .dcard:hover .dgo{background:var(--dc);color:#12100A}
 .dcard:hover .dgo svg{transform:translateX(3px)}
-.dgo.soon{border-color:var(--line2);color:var(--dim);background:var(--ink2);cursor:default}
-.dcard:hover .dgo.soon{background:var(--ink2);color:var(--muted);border-color:var(--steel)}
-.dcard:hover .dgo.soon svg{transform:none}
 .dreal{position:absolute;top:0;right:0;font:600 8.5px var(--mono);letter-spacing:.8px;padding:3px 9px;border-radius:0 11px 0 8px;background:linear-gradient(135deg,var(--sand),var(--brass));color:#12100A}
-.dsoon{position:absolute;top:0;right:0;font:600 8.5px var(--mono);letter-spacing:.8px;padding:3px 9px;border-radius:0 11px 0 8px;background:linear-gradient(135deg,var(--teal-hi),var(--teal));color:#08191A}
+.dnew{position:absolute;top:0;right:0;font:600 8.5px var(--mono);letter-spacing:.8px;padding:3px 9px;border-radius:0 11px 0 8px;background:linear-gradient(135deg,var(--teal-hi),var(--teal));color:#08191A}
 .preview-col{position:sticky;top:calc(var(--nav) + 18px)}
 .pv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .pv-title{font:500 10.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--brass)}
@@ -298,7 +291,6 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:7px;b
 .mk-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;padding-bottom:7px;border-bottom:1px solid var(--line)}
 .mk-t{font:600 11px var(--sans)}
 .mk-b{font:500 8px var(--mono);color:var(--brass);border:1px solid rgba(201,162,39,.4);border-radius:3px;padding:2px 6px}
-.mk-b.soon{color:var(--teal-hi);border-color:rgba(62,142,138,.5)}
 .mk-kpis{display:grid;gap:6px;margin-bottom:10px}
 .phone-mode .mk-kpis{grid-template-columns:1fr 1fr}
 .desk-mode .mk-kpis{grid-template-columns:repeat(4,1fr)}
@@ -330,7 +322,6 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:7px;b
 .mk-tbl td{padding:3px 4px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono)}
 .mk-tbl td:first-child{text-align:left;font-family:var(--sans);color:var(--muted)}
 .mk-note{font-size:8px;color:var(--dim);margin-top:8px;line-height:1.4}
-.mk-soon{margin-top:9px;border:1px dashed rgba(62,142,138,.5);background:rgba(62,142,138,.08);border-radius:6px;padding:7px 9px;font-size:8.5px;color:var(--teal-hi);line-height:1.45}
 
 .pain{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
 .pcard{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--pc);border-radius:10px;padding:20px;transition:.22s}
@@ -776,7 +767,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
               <span class="mpchip mp-ym"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FFCC00"/><path d="M6.2 17.2V7.4l5.8 5.6 5.8-5.6v9.8" fill="none" stroke="#141414" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Яндекс Маркет</span>
               <b>собираем на одном адресе.</b>
             </span>
-            Воронка, экономика, остатки и реклама связаны между собой, а не разложены по десяти файлам.
+            Воронка, экономика, склад и реклама связаны между собой, а не разложены по десяти файлам.
           </span>
         </div>
         <div class="hb" style="--hc:var(--sage);--hg:rgba(111,158,107,.09)">
@@ -792,7 +783,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       <div class="pills">
         <span class="pill hot"><i style="background:var(--sage-hi)"></i>Первый месяц −30%</span>
         <span class="pill"><i style="background:var(--brass)"></i>Свой домен в каждом тарифе</span>
-        <span class="pill"><i style="background:var(--teal)"></i>Запуск за 5–10 дней</span>
+        <span class="pill"><i style="background:var(--teal)"></i>6 отчётов · включая склад</span>
         <span class="pill"><i style="background:var(--slate)"></i>Данные под паролем</span>
       </div>
       <div class="hact">
@@ -839,7 +830,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
     <div class="head rv">
       <div class="snum">01 · Посмотрите до разговора</div>
       <h2>Демо-версии отчётов</h2>
-      <p class="lead">Пять отчётов работают прямо сейчас, шестой — склад и логистика — в разработке. Каждый отчёт — отдельная страница с фильтрами, сортировкой и расчётами. На смартфоне получите экран директора, на большом экране — полную таблицу с деталями.</p>
+      <p class="lead"><b>Шесть отчётов работают прямо сейчас</b>, включая новый блок «Склад и логистика». Каждый отчёт — отдельная страница с фильтрами, сортировкой и расчётами. На смартфоне получите экран директора, на большом экране — полную таблицу с деталями.</p>
     </div>
 
     <div class="demo-top">
@@ -879,9 +870,9 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       <div class="g3" style="gap:14px">
         <div style="display:flex;gap:11px"><span style="font:600 12px var(--mono);color:var(--teal);flex:none">01</span><div><b style="font-size:13px;display:block;margin-bottom:3px">Откройте на компьютере</b><span style="font-size:12.5px;color:var(--muted);line-height:1.55">Полная таблица, фильтры по категории и бренду, сортировка по любому столбцу, выгрузка в CSV. Нажмите на строку — откроется разбор артикула.</span></div></div>
         <div style="display:flex;gap:11px"><span style="font:600 12px var(--mono);color:var(--teal);flex:none">02</span><div><b style="font-size:13px;display:block;margin-bottom:3px">Откройте ту же ссылку с телефона</b><span style="font-size:12.5px;color:var(--muted);line-height:1.55">Адрес не меняется. Выгрузка данных та же, меняется только вид отчёта: KPI и вердикты сверху, таблица уходит в горизонтальный скролл. Так директор смотрит бизнес в дороге.</span></div></div>
-        <div style="display:flex;gap:11px"><span style="font:600 12px var(--mono);color:var(--teal);flex:none">03</span><div><b style="font-size:13px;display:block;margin-bottom:3px">Покрутите параметры</b><span style="font-size:12.5px;color:var(--muted);line-height:1.55">В калькуляторе юнит-экономики двигайте цену, выкуп и рекламу — маржа и точка безубыточности пересчитываются мгновенно. В сезонности меняйте режим тепловой карты.</span></div></div>
+        <div style="display:flex;gap:11px"><span style="font:600 12px var(--mono);color:var(--teal);flex:none">03</span><div><b style="font-size:13px;display:block;margin-bottom:3px">Покрутите параметры</b><span style="font-size:12.5px;color:var(--muted);line-height:1.55">В юнит-экономике двигайте цену, выкуп и рекламу — маржа и безубыточность пересчитываются мгновенно. В складе меняйте порог платного хранения и горизонт пополнения.</span></div></div>
       </div>
-      <p class="note">Все демо работают на вымышленных данных и помечены плашкой «ДЕМО». Структура отчётов, пороги и логика выводов — из рабочего контура. Аудит бренда Formaschool построен на открытой выгрузке аналитики площадки. Отчёты открываются в этой же вкладке. Блок «Склад и логистика» появится отдельной страницей <b>Склад.html</b> — макет уже виден в предпросмотре.</p>
+      <p class="note">Все демо работают на вымышленных данных и помечены плашкой «ДЕМО». Структура отчётов, пороги и логика выводов — из рабочего контура. Аудит бренда Formaschool построен на открытой выгрузке аналитики площадки. Отчёты открываются в этой же вкладке. <b>Новый блок «Склад и логистика»</b> показывает сток в закупе, замороженные деньги, платное хранение, дефицит при живом спросе и календарь пополнения по 12 кластерам.</p>
     </div>
   </div>
 </section>
@@ -939,17 +930,17 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       <div class="hcard rv" style="--hc:var(--brick);--hg:rgba(180,84,76,.12)">
         <div class="hn"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></i><b>Шаг 1</b></div>
         <h4>Находим, где утекают деньги</h4>
-        <p>Товар закончился при живом спросе. Реклама идёт на пустую карточку. Маржа ушла в минус. Остаток лежит мёртвым грузом. Проверяем весь ассортимент по этим правилам.</p>
+        <p>Товар закончился при живом спросе. Реклама идёт на пустую карточку. Маржа ушла в минус. Остаток лежит мёртвым грузом и платит за хранение. Проверяем весь ассортимент по этим правилам.</p>
       </div>
       <div class="hcard rv" style="--hc:var(--amber);--hg:rgba(224,163,46,.12)">
         <div class="hn"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></i><b>Шаг 2</b></div>
         <h4>Объясняем причину</h4>
-        <p>По каждой позиции видно, что именно сломалось: наличие, цена, карточка или экономика. Не нужно гадать и пересчитывать вручную — причина уже названа.</p>
+        <p>По каждой позиции видно, что именно сломалось: наличие, цена, карточка, экономика или логистика. Не нужно гадать и пересчитывать вручную — причина уже названа.</p>
       </div>
       <div class="hcard rv" style="--hc:var(--slate);--hg:rgba(91,127,166,.12)">
         <div class="hn"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></i><b>Шаг 3</b></div>
         <h4>Даём готовое действие</h4>
-        <p>Пополнить сток, остановить кампанию, пересобрать цену, вывести товар. Список отсортирован по важности: первая строка — то, что даёт больше всего эффекта.</p>
+        <p>Пополнить сток, остановить кампанию, пересобрать цену, вывезти товар в нужный кластер, вывести позицию. Список отсортирован по важности: первая строка даёт больше всего эффекта.</p>
       </div>
       <div class="hcard rv" style="--hc:var(--sage);--hg:rgba(111,158,107,.12)">
         <div class="hn"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></i><b>Шаг 4</b></div>
@@ -1063,12 +1054,12 @@ footer{border-top:1px solid var(--line);padding:24px 0}
         <div class="tar-setup">Сборка сайта: от 180 000 ₽ разово</div>
         <p class="tar-contour"><b>Типовой контур в базовой цене:</b> до 2 500 SKU, 1 площадка, обновление ежедневно по API.</p>
         <ul class="tar-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Все дашборды</b> + сезонность + склад и логистика + оптовый канал из 1С</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Все 6 дашбордов</b>: воронка, экономика, конкуренты, сезонность, <b>склад и логистика</b>, оптовый канал из 1С</span></li>
           <li class="hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Свой домен</b> — сайт на адресе вашей компании</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Обновление <b>ежедневно по API</b></span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Еженедельный цикл</b>: приоритеты, задачи, контроль</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Регламенты: коридоры ДРР, стоп по стоку</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Календарь запусков и закупок под сезон</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Регламенты: коридоры ДРР, стоп по стоку, порог хранения</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Календарь запусков, закупок и пополнения кластеров</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Проверка карточек: фото, габариты, категория, бренд</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Приоритетный чат</b> и обучение команды</span></li>
         </ul>
@@ -1097,7 +1088,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
           <div class="gt">Масштаб</div>
           <div class="ctl"><div class="ch"><label for="cSku">Количество SKU</label><input class="cn" id="cSkuN" type="number" inputmode="numeric"></div><input type="range" id="cSku" min="50" max="15000" step="50"></div>
           <div class="ctl"><div class="ch"><label>Площадки</label></div><div class="cseg" id="cPlat"><button type="button" data-v="1" class="on">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div><p class="note" style="margin-top:7px" id="cPlatName">Ozon</p></div>
-          <div class="ctl"><div class="ch"><label for="cDash">Дашбордов на сайте</label><input class="cn" id="cDashN" type="number" inputmode="numeric"></div><input type="range" id="cDash" min="1" max="6" step="1"></div>
+          <div class="ctl"><div class="ch"><label for="cDash">Дашбордов на сайте</label><input class="cn" id="cDashN" type="number" inputmode="numeric"></div><input type="range" id="cDash" min="1" max="6" step="1"><p class="note" style="margin-top:7px">Воронка · юнит-экономика · конкуренты · сезонность · склад и логистика · опт из 1С</p></div>
         </div>
         <div class="grp">
           <div class="gt">Ритм работы</div>
@@ -1177,6 +1168,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
           <tr><td>Читается с телефона за 30 секунд</td><td class="n">—</td><td class="n">—</td><td class="own y">✓</td><td class="p">частично</td></tr>
           <tr><td>Готовые выводы, а не только цифры</td><td class="n">—</td><td class="n">—</td><td class="own y">✓</td><td class="p">нужна настройка</td></tr>
           <tr><td>Список потерь в рублях по убыванию</td><td class="n">—</td><td class="n">—</td><td class="own y">✓</td><td class="p">нужна настройка</td></tr>
+          <tr><td>Склад: замороженные деньги и платное хранение</td><td class="n">—</td><td class="n">—</td><td class="own y">✓</td><td class="p">нужна настройка</td></tr>
           <tr><td>Фильтры и сценарии</td><td class="p">частично</td><td class="p">частично</td><td class="own y">✓</td><td class="y">✓</td></tr>
           <tr class="plus"><td>Подстраиваем отчёты под ваш бизнес и под любое устройство</td><td class="n">—</td><td class="n">—</td><td class="own y">✓</td><td class="n">—</td></tr>
           <tr class="money"><td>Внедрение · разово</td><td class="p">0 ₽</td><td class="p">0 ₽</td><td class="own y">от 60 000 ₽</td><td class="exp">от 500 000 ₽</td></tr>
@@ -1236,8 +1228,8 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       <div class="card rv">
         <div class="timeline" id="timeline">
           <div class="tl rv" style="--tc:var(--slate)"><div class="tl-dot"></div><div class="tl-day">День 1</div><h4>Образец выгрузки и разговор</h4><p>Смотрим вашу выгрузку из кабинета или 1С. Обсуждаем, какие решения вы принимаете по цифрам и где сейчас проблема. Собираем первый экран бесплатно — вы видите свой ассортимент в этом формате до договора.</p><span class="tl-who">от вас: файл + 30 минут</span></div>
-          <div class="tl rv" style="--tc:var(--teal)"><div class="tl-dot"></div><div class="tl-day">Дни 2–3</div><h4>Модель расчётов и справочники</h4><p>Сводим артикулы, комиссии, логистику, себестоимость. Фиксируем формулы и пороги: что считать убытком, где коридор ДРР, при каком покрытии останавливать рекламу.</p><span class="tl-who">от вас: себестоимость и тарифы</span></div>
-          <div class="tl rv" style="--tc:var(--brass)"><div class="tl-dot"></div><div class="tl-day">Дни 4–6</div><h4>Сборка сайта и сверка</h4><p>Собираем дашборды и список потерь в рублях. Сверяем итоги с вашим кабинетом рубль в рубль: выручка, заказы, удержания. Расхождения разбираем до публикации, а не после.</p><span class="tl-who">от вас: выгрузка для сверки</span></div>
+          <div class="tl rv" style="--tc:var(--teal)"><div class="tl-dot"></div><div class="tl-day">Дни 2–3</div><h4>Модель расчётов и справочники</h4><p>Сводим артикулы, комиссии, логистику, себестоимость. Фиксируем формулы и пороги: что считать убытком, где коридор ДРР, при каком покрытии останавливать рекламу и когда хранение начинает гореть.</p><span class="tl-who">от вас: себестоимость и тарифы</span></div>
+          <div class="tl rv" style="--tc:var(--brass)"><div class="tl-dot"></div><div class="tl-day">Дни 4–6</div><h4>Сборка сайта и сверка</h4><p>Собираем дашборды и список потерь в рублях. Сверяем итоги с вашим кабинетом рубль в рубль: выручка, заказы, удержания, остатки. Расхождения разбираем до публикации, а не после.</p><span class="tl-who">от вас: выгрузка для сверки</span></div>
           <div class="tl rv" style="--tc:var(--sand)"><div class="tl-dot"></div><div class="tl-day">Дни 7–8</div><h4>Домен, пароль, обучение</h4><p>Подключаем ваш домен и SSL, шифруем отчёт, выдаём ссылку и пароль. Показываем команде, что где смотреть, как читать вердикты и выгружать Excel. Записываем видеоинструкции, вопросы и правки — в чате.</p><span class="tl-who">от вас: доступ к домену + 2 часа команды</span></div>
           <div class="tl rv" style="--tc:var(--sage)"><div class="tl-dot"></div><div class="tl-day">Дни 9–10</div><h4>Первый разбор и регламент</h4><p>Отдаём первый список потерь с суммами и приоритетами. Фиксируем ритм: кто присылает выгрузку или подключает API, когда обновляем, кто отвечает за исполнение по каждой строке.</p><span class="tl-who">итог: сайт работает</span></div>
         </div>
@@ -1381,7 +1373,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> <b>Индивидуальный предприниматель Шумелкин Евгений Александрович</b></span>
-    <span>shumelkin-audit.ru · <a href="documents.html">договоры</a> · <a href="Formaschool-Audit.html">аудит бренда</a> · <a href="https://t.me/eshumelkin" target="_blank" rel="noopener">Telegram</a> · <a href="https://max.ru/u/f9LHodD0cOIizzkNhjfJLysa5zk-ArDQZLKNidsNir-jQ0Nqka00VqnQEH0" target="_blank" rel="noopener">MAX</a></span>
+    <span>shumelkin-audit.ru · <a href="Склад.html">склад</a> · <a href="documents.html">договоры</a> · <a href="Formaschool-Audit.html">аудит бренда</a> · <a href="https://t.me/eshumelkin" target="_blank" rel="noopener">Telegram</a> · <a href="https://max.ru/u/f9LHodD0cOIizzkNhjfJLysa5zk-ArDQZLKNidsNir-jQ0Nqka00VqnQEH0" target="_blank" rel="noopener">MAX</a></span>
   </div>
 </footer>
 
@@ -1403,12 +1395,11 @@ var R=Math.round;
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var MON=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
 var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-var CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 var FIRST_RATE=0.30, YEAR_RATE=0.15;
 
 (function(){
-  var items=[['ЗАПУСК','5–10 ДНЕЙ',''],['ПЕРВЫЙ МЕСЯЦ','−30%','g'],['СВОЙ ДОМЕН','ВО ВСЕХ ТАРИФАХ','g'],['ДЕМО-ОТЧЁТОВ','5 ГОТОВЫХ','t'],
-   ['СКЛАД · FBO/FBS','СКОРО',''],['ОБНОВЛЕНИЕ','ПО ВЫГРУЗКЕ ИЛИ ПО API',''],['SKU ПОД УПРАВЛЕНИЕМ','12 000+','t'],
+  var items=[['ЗАПУСК','5–10 ДНЕЙ',''],['ПЕРВЫЙ МЕСЯЦ','−30%','g'],['СВОЙ ДОМЕН','ВО ВСЕХ ТАРИФАХ','g'],['ДЕМО-ОТЧЁТОВ','6 ГОТОВЫХ','t'],
+   ['СКЛАД · FBO/FBS','12 КЛАСТЕРОВ',''],['ОБНОВЛЕНИЕ','ПО ВЫГРУЗКЕ ИЛИ ПО API',''],['SKU ПОД УПРАВЛЕНИЕМ','12 000+','t'],
     ['BI-ВНЕДРЕНИЕ НА РЫНКЕ','ОТ 500 000 ₽','r'],['ПОДПИСКА ОТ','25 000 ₽/МЕС',''],
     ['ДАННЫЕ','ПОД ПАРОЛЕМ AES-256','g'],['ФИНАЛ = СПИСОК ДЕЙСТВИЙ','']];
   var g='<div class="tkg">'+items.map(function(x){return '<span class="tk">'+x[0]+(x[1]?' <b class="'+(x[2]||'')+'">'+x[1]+'</b>':'')+'<span class="s">◆</span></span>'}).join('')+'</div>';
@@ -1558,9 +1549,9 @@ var DEMOS=[
   d:'Тепловая карта по 1000 SKU и 17 месяцам: пики, ямы, календарь закупок и прогноз. Отделяет сезонный спад от реальной потери спроса.',
   chips:[['1000','SKU'],['17','месяцев'],['6','профилей']],
   icon:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'},
- {k:'stock',n:'Склад и логистика',f:'Склад.html',c:'var(--teal)',g:'rgba(62,142,138,.14)',soon:true,
-  d:'Остатки по кластерам и складам, покрытие в днях, дефицит и затоварка. Схемы FBO / FBS / realFBS, стоимость логистики на единицу и куда везти товар.',
-  chips:[['FBO/FBS','схемы'],['34 дн','покрытие'],['157','затоварка']],
+ {k:'stock',n:'Склад и логистика',f:'Склад.html',c:'var(--teal)',g:'rgba(62,142,138,.14)',isNew:true,
+  d:'Где лежат деньги и сколько они горят: сток в закупе, замороженные средства, платное хранение, дефицит при живом спросе, нелокальные продажи и календарь пополнения по кластерам.',
+  chips:[['720','SKU'],['12','кластеров'],['39 дн','оборачиваемость']],
   icon:'<path d="M3 21V9l9-6 9 6v12"/><path d="M2 21h20"/><rect x="8.5" y="13" width="7" height="8"/><path d="M8.5 17h7"/>'},
  {k:'audit',n:'Аудит бренда Formaschool',f:'Formaschool-Audit.html',c:'var(--brass)',g:'rgba(201,162,39,.12)',real:true,
   d:'Разбор реального ассортимента по открытой выгрузке Ozon: 434 карточки, упущенная выручка в трёх оценках, переход на карточку товара.',
@@ -1571,30 +1562,19 @@ var demoState={active:0,device:'phone'};
 
 function renderDemoList(){
   id('demoList').innerHTML=DEMOS.map(function(d,i){
-    var badge=d.real?'<span class="dreal">РЕАЛЬНЫЕ ДАННЫЕ</span>':(d.soon?'<span class="dsoon">В РАЗРАБОТКЕ</span>':'');
-    var act=d.soon
-      ? '<button class="dgo soon" type="button" data-soon="'+i+'">Скоро'+CLOCK+'</button>'
-      : '<a class="dgo" href="'+d.f+'">Открыть'+ARROW+'</a>';
-    return '<div class="dcard'+(i===demoState.active?' on':'')+(d.soon?' soon':'')+'" style="--dc:'+d.c+';--dg:'+d.g+'" data-i="'+i+'">'+
+    var badge=d.real?'<span class="dreal">РЕАЛЬНЫЕ ДАННЫЕ</span>':'';
+    return '<div class="dcard'+(i===demoState.active?' on':'')+'" style="--dc:'+d.c+';--dg:'+d.g+'" data-i="'+i+'">'+
       badge+
       '<span class="dico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d.icon+'</svg></span>'+
       '<span class="dtxt"><span class="dname">'+d.n+'</span><span class="ddesc">'+d.d+'</span>'+
       '<span class="dchips">'+d.chips.map(function(c){return '<span class="dchip"><b>'+c[0]+'</b> '+c[1]+'</span>'}).join('')+'</span></span>'+
-      act+'</div>';
+      '<a class="dgo" href="'+d.f+'">Открыть'+ARROW+'</a></div>';
   }).join('');
   $$('#demoList .dcard').forEach(function(el){
     el.addEventListener('click',function(e){
-      if(e.target.closest('a')||e.target.closest('[data-soon]'))return;
+      if(e.target.closest('a'))return;
       demoState.active=+el.getAttribute('data-i');
       renderDemoList();renderPreview();
-    });
-  });
-  $$('#demoList [data-soon]').forEach(function(b){
-    b.addEventListener('click',function(e){
-      e.stopPropagation();
-      demoState.active=+b.getAttribute('data-soon');
-      renderDemoList();renderPreview();
-      toast('«Склад и логистика» в разработке — макет уже виден в предпросмотре');
     });
   });
 }
@@ -1670,24 +1650,25 @@ function mockup(k){
     return h;
   }
   if(k==='stock'){
-    var sch=[['FBO · склад площадки','62%',62,'#3E8E8A'],['FBS · свой склад','28%',28,'#5B7FA6'],['realFBS · доставка卖家','10%',10,'#8A6E9E']];
+    var states=[['Норма','27%',27,'#6F9E6B'],['Дефицит','13%',13,'#E0A32E'],['Нет стока','13%',13,'#B4544C'],['Затоварка','33%',33,'#8A6E9E'],['Мёртвый груз','14%',14,'#6E7681']];
     var cl=[['Центр','42%','#C9A227',42],['Юг','21%','#3E8E8A',21],['Урал','18%','#5B7FA6',18],['Сибирь','12%','#8A6E9E',12],['СЗ','7%','#6E7681',7]];
-    return '<div class="mk-head"><span class="mk-t">Склад и логистика</span><span class="mk-b soon">СКОРО</span></div>'+
-      '<div class="mk-kpis"><div class="mk-k"><div class="mk-kl">Покрытие</div><div class="mk-kv" style="--mc:var(--sage)">34 дн</div></div>'+
-      '<div class="mk-k"><div class="mk-kl">Без стока</div><div class="mk-kv" style="--mc:var(--brick)">70</div></div>'+
-      '<div class="mk-k"><div class="mk-kl">Затоварка</div><div class="mk-kv" style="--mc:var(--amber)">157</div></div>'+
-      '<div class="mk-k"><div class="mk-kl">Логистика</div><div class="mk-kv">8,4%</div></div></div>'+
-      '<div class="mk-cols"><div><div class="mk-sec">Схемы работы</div>'+
-      sch.map(function(s){return '<div class="mk-row"><div class="mk-rh"><span>'+s[0]+'</span><b>'+s[1]+'</b></div><div class="mk-tr"><div class="mk-fl" data-w="'+s[2]+'" style="background:'+s[3]+'"></div></div></div>'}).join('')+
-      '<div class="mk-note">Логистика на единицу: FBO 78 ₽ · FBS 121 ₽ · realFBS 164 ₽.</div>'+
+    return '<div class="mk-head"><span class="mk-t">Склад · 720 SKU · 12 кластеров</span><span class="mk-b">ДЕМО</span></div>'+
+      '<div class="mk-kpis"><div class="mk-k"><div class="mk-kl">Сток в закупе</div><div class="mk-kv">60,9М</div></div>'+
+      '<div class="mk-k"><div class="mk-kl">Заморожено</div><div class="mk-kv" style="--mc:var(--plum)">28,9М</div></div>'+
+      '<div class="mk-k"><div class="mk-kl">Горит хранение</div><div class="mk-kv" style="--mc:var(--brick)">262К</div></div>'+
+      '<div class="mk-k"><div class="mk-kl">Out со спросом</div><div class="mk-kv" style="--mc:var(--amber)">94</div></div></div>'+
+      '<div class="mk-cols"><div><div class="mk-sec">5 состояний стока</div>'+
+      states.map(function(s){return '<div class="mk-row"><div class="mk-rh"><span>'+s[0]+'</span><b style="color:'+s[3]+'">'+s[1]+'</b></div><div class="mk-tr"><div class="mk-fl" data-w="'+s[2]+'" style="background:'+s[3]+'"></div></div></div>'}).join('')+
+      '<div class="mk-note">47% стока лежит дольше 60 дней. Порог платного хранения — 120 дней.</div>'+
       '</div><div><div class="mk-sec">Остатки по кластерам</div>'+
       cl.map(function(p){return '<div class="mk-row"><div class="mk-rh"><span>'+p[0]+'</span><b style="color:'+p[2]+'">'+p[1]+'</b></div><div class="mk-tr"><div class="mk-fl" data-w="'+p[3]+'" style="background:'+p[2]+'"></div></div></div>'}).join('')+
+      '<div class="mk-note">Оборачиваемость 39 дней · нелокальных 91%.</div>'+
       '</div></div>'+
-      '<div class="mk-sec">Что делать в первую очередь</div><div class="mk-list">'+
-      '<div class="mk-li"><i style="background:var(--brick)"></i>Дефицит на Юге<span class="v" style="color:var(--brick)">везти</span></div>'+
-      '<div class="mk-li"><i style="background:var(--amber)"></i>Затоварка Урал<span class="v" style="color:var(--amber)">распродать</span></div>'+
-      '<div class="mk-li"><i style="background:var(--sage)"></i>Центр в норме<span class="v" style="color:var(--sage)">держать</span></div></div>'+
-      '<div class="mk-soon">Отчёт в разработке. Файл будет называться Склад.html: покрытие в днях, дефицит и затоварка по кластерам, сравнение FBO / FBS / realFBS по стоимости логистики, план перемещений между складами.</div>';
+      '<div class="mk-sec">Календарь пополнения</div><div class="mk-list">'+
+      '<div class="mk-li"><i style="background:var(--brick)"></i>Юг · дефицит через 6 дн<span class="v" style="color:var(--brick)">везти</span></div>'+
+      '<div class="mk-li"><i style="background:var(--plum)"></i>Урал · хранение горит<span class="v" style="color:var(--plum)">распродать</span></div>'+
+      '<div class="mk-li"><i style="background:var(--sage)"></i>Центр · покрытие 41 дн<span class="v" style="color:var(--sage)">держать</span></div></div>'+
+      '<div class="mk-note">Схемы FBO / FBS / realFBS, стоимость логистики на единицу и план перемещений между складами.</div>';
   }
   var sig=[['Заказы встали при остатке','1 050 тыс','var(--brick)'],['Товар заканчивается','240 тыс','var(--amber)'],['Всплеск штрафов','175 тыс','var(--amber)'],['Реклама при дефиците','150 тыс','var(--plum)'],['Охват вырос, заказы нет','120 тыс','var(--slate)']];
   return '<div class="mk-head"><span class="mk-t">Аудит Formaschool · 434 SKU</span><span class="mk-b">РЕАЛЬНЫЕ</span></div>'+
@@ -1702,24 +1683,16 @@ function mockup(k){
 function renderPreview(){
   var d=DEMOS[demoState.active];
   id('device').className='device '+(demoState.device==='phone'?'phone-mode':'desk-mode');
-  id('devUrl').textContent=(d.soon?'ваш-домен.ru/':'shumelkin-audit.ru/')+d.f;
+  id('devUrl').textContent='shumelkin-audit.ru/'+d.f;
   id('devBody').innerHTML=mockup(d.k);
   id('pvTitle').textContent=d.n;
   id('pvSize').textContent=demoState.device==='phone'?'390 × 844':'1440 × 900';
-  var base=demoState.device==='phone'
+  id('pvCap').textContent=demoState.device==='phone'
     ? 'Так отчёт выглядит на смартфоне: один столбец, крупные цифры, вердикт на первом экране.'
     : 'Так отчёт выглядит на компьютере: несколько колонок, полная таблица, фильтры и детали рядом.';
-  id('pvCap').textContent=d.soon?'Макет будущего отчёта «Склад и логистика». Страница Склад.html появится позже — сейчас показываем структуру.':base;
   var open=id('pvOpen');
-  if(d.soon){
-    open.classList.add('is-soon');
-    open.setAttribute('href','#demo');
-    open.innerHTML='Отчёт в разработке'+CLOCK;
-  }else{
-    open.classList.remove('is-soon');
-    open.setAttribute('href',d.f);
-    open.innerHTML='Открыть отчёт'+ARROW;
-  }
+  open.setAttribute('href',d.f);
+  open.innerHTML='Открыть отчёт'+ARROW;
   requestAnimationFrame(function(){setTimeout(function(){
     $$('#devBody .mk-fl').forEach(function(el){el.style.width=Math.max(2,+el.getAttribute('data-w'))+'%'});
   },60)});
@@ -1788,10 +1761,11 @@ function pipePlay(){
 var TIERS=[
  {n:'Данные',base:25000,setup:60000,dash:1,freq:1,auto:false,xls:false,reg:false,card:false,chat:'Чат поддержки'},
  {n:'Аналитика',base:45000,setup:110000,dash:3,freq:1,auto:false,xls:true,reg:false,card:false,chat:'Чат поддержки + месячный разбор в отчёте'},
- {n:'Направление',base:70000,setup:180000,dash:5,freq:2,auto:true,xls:true,reg:true,card:true,chat:'Приоритетный чат + обучение команды'}
+ {n:'Направление',base:70000,setup:180000,dash:6,freq:2,auto:true,xls:true,reg:true,card:true,chat:'Приоритетный чат + обучение команды'}
 ];
 var FREQ=[{n:'раз в месяц',m:0.82},{n:'раз в неделю',m:1},{n:'ежедневно',m:1.35}];
 var PLATN=['Ozon','Ozon + Wildberries','Ozon + Wildberries + Яндекс Маркет'];
+var DASHN=['Воронка продаж','Юнит-экономика','Анализ конкурентов','Сезонность','Склад и логистика','Опт из 1С'];
 var OPTS=[
  {k:'auto',el:'lbAuto',t:'Автообновление по API',s:'режим Б: скрипт забирает данные сам',price:7000},
  {k:'xls',el:'lbXls',t:'Excel-модели для менеджеров',s:'живые файлы с формулами рядом с дашбордом',price:5000},
@@ -1844,7 +1818,8 @@ function calc(){
 }
 function inclList(){
   var t=TIERS[S.tier],L=[];
-  L.push(['Дашбордов на сайте',S.dash+' шт']);L.push(['Площадки',PLATN[S.plat-1]]);
+  L.push(['Дашбордов на сайте',S.dash+' шт · '+DASHN.slice(0,S.dash).join(', ')]);
+  L.push(['Площадки',PLATN[S.plat-1]]);
   L.push(['Охват',fmt(S.sku)+' SKU']);L.push(['Обновление',FREQ[S.freq].n]);
   L.push(['Домен','сайт на адресе вашей компании · включён']);
   L.push(['Поддержка',t.chat]);
@@ -1853,12 +1828,12 @@ function inclList(){
   L.push(['Список потерь в рублях','по вашим правилам']);
   L.push(['Доступ','ссылка + пароль, AES-256, SSL']);
   if(S.xls)L.push(['Excel-модели','живые формулы рядом с отчётом']);
-  if(S.reg)L.push(['Регламенты','коридоры ДРР, стоп по стоку, обучение']);
+  if(S.reg)L.push(['Регламенты','коридоры ДРР, стоп по стоку, порог хранения']);
   if(S.card)L.push(['Проверка карточек','фото, габариты, категория, бренд']);
   if(S.first)L.push(['Первый месяц','скидка 30% на абонентскую плату']);
   if(S.year)L.push(['Оплата','годовая, скидка 15% со 2-го месяца']);
   if(S.tier>=1){L.push(['Разбор','месячные выводы и приоритеты в отчёте']);L.push(['Рекомендации','по цене и ассортименту'])}
-  if(S.tier>=2){L.push(['Цикл','еженедельные задачи и контроль']);L.push(['Календарь','запуски и закупки под сезон'])}
+  if(S.tier>=2){L.push(['Цикл','еженедельные задачи и контроль']);L.push(['Календарь','запуски, закупки и пополнение кластеров'])}
   L.push(['Передача','код, файлы и документация при расторжении']);
   return L;
 }
@@ -1923,7 +1898,7 @@ function kpText(){
   L.push('ДОКУМЕНТЫ');
   L.push('Договор и два приложения (NDA, спецификация): https://shumelkin-audit.ru/documents.html');L.push('');
   L.push('ДЕМО-ОТЧЁТЫ');
-  DEMOS.forEach(function(d){L.push('— '+d.n+(d.soon?' (в разработке)':'')+': https://shumelkin-audit.ru/'+d.f)});
+  DEMOS.forEach(function(d){L.push('— '+d.n+': https://shumelkin-audit.ru/'+d.f)});
   L.push('');L.push('Расчёт ориентировочный, фиксируется после просмотра образца выгрузки.');
   return L.join('\n');
 }
@@ -1932,14 +1907,14 @@ function kpText(){
 var FAQ=[
  ['Что именно вы делаете?','Собираем вашей компании <b>отдельный сайт с аналитикой на вашем домене</b>: свои страницы отчётов по вашим данным, свой адрес и пароль. Директор открывает его с телефона и за 30 секунд видит список потерь и что делать. Менеджер заходит в детали и выгружает Excel. Первый экран собираем бесплатно — до всякого договора.'],
  ['Свой домен — это доплата?','Нет. <b>Домен входит в базовую стоимость всех трёх тарифов.</b> Мы подключаем адрес вашей компании и SSL сами, от вас нужен только доступ к настройкам домена. Если домена нет — подскажем, где зарегистрировать, и настроим его на сайт.'],
+ ['Что показывает отчёт «Склад и логистика»?','Шестой блок, уже работает. Отвечает на вопрос «где лежат деньги и сколько они горят»: <b>сток в закупе по себестоимости, замороженные средства, платное хранение, дефицит при живом спросе, оборачиваемость и нелокальные продажи</b>. Внутри — тепловая карта по кластерам, форма денег, календарь пополнения, прогноз и список SKU. Схемы FBO / FBS / realFBS считаются раздельно.'],
  ['Почему нет созвонов, только чат?','Так быстрее и полезнее для вас. В чате остаётся история: что спросили, что ответили, какая правка согласована. Не нужно ловить свободный час в календаре и пересказывать контекст заново. Разборы и выводы приходят письменно прямо в отчёт — их можно переслать команде.'],
  ['Как работает скидка на первый месяц?','<b>Скидка 30% применяется только к абонентской плате за первый расчётный период подписки.</b> Разовая стоимость сборки сайта не изменяется. Скидка действует при заключении договора и фиксируется в Спецификации (Доп. соглашении). Со второго месяца применяется обычный тариф — либо 15% при годовой оплате.'],
  ['Скидки суммируются?','Нет. Скидка на первый месяц (30%) и скидка за годовую оплату (15%) не суммируются: в первый месяц применяется 30%, со второго — 15% при годовой оплате. В калькуляторе это видно построчно: отдельная строка «К оплате в месяц со 2-го месяца» и отдельная «К оплате за первый месяц».'],
  ['Чем вы отличаетесь от BI-сервисов на рынке?','У них внедрение от 500 000 ₽ и обслуживание от 100 000 ₽ в месяц, потому что за этим стоит команда, инфраструктура и лицензии Power BI — вендора, ушедшего из РФ. Мы делаем <b>HTML-отчёты без лицензий</b>, которые открываются с телефона по ссылке на вашем домене и остаются у вас при расторжении.'],
- ['Почему цена в калькуляторе может быть выше базовой?','Базовая цена — за типовой контур: до 2 500 SKU, одна площадка, частота обновления по тарифу. Доплата появляется только за масштаб сверх этого и за опции, которых в тарифе нет. Домен, чат и то, что в тариф уже входит, повторно не считаются — в разложении цены видно каждую строку.'],
- ['Что за отчёт «Склад и логистика»?','Шестой блок, сейчас в разработке. Будет показывать остатки по кластерам и складам, покрытие в днях, дефицит и затоварку, сравнение схем <b>FBO / FBS / realFBS</b> по стоимости логистики на единицу и план перемещений между складами. Макет уже виден в предпросмотре, страница будет называться Склад.html.'],
+ ['Почему цена в калькуляторе может быть выше базовой?','Базовая цена — за типовой контур: до 2 500 SKU, одна площадка, частота обновления по тарифу. Доплата появляется только за масштаб сверх этого, дополнительные дашборды и опции, которых в тарифе нет. Домен, чат и то, что в тариф уже входит, повторно не считаются — в разложении цены видно каждую строку.'],
  ['Данные обновляются в реальном времени?','Нет, и никто на рынке этого не делает: аналитика Ozon и WB обновляется раз в сутки, сегодняшних цифр в выгрузке нет физически. <b>Ежедневное обновление за вчерашний день</b> — то, что нужно для утренней планёрки и заявки на закуп. Решения принимаются по закрытому дню, а не по 14:37.'],
- ['Насколько точны данные и можно ли им доверять?','Итоги сверяются с вашим кабинетом <b>рубль в рубль</b>: выручка, заказы, удержания. Формулы открыты — любая цифра раскладывается до исходной строки. Расхождение с фактом мы считаем нормальной частью работы: пересчитываем и корректируем вывод, а не спорим.'],
+ ['Насколько точны данные и можно ли им доверять?','Итоги сверяются с вашим кабинетом <b>рубль в рубль</b>: выручка, заказы, удержания, остатки. Формулы открыты — любая цифра раскладывается до исходной строки. Расхождение с фактом мы считаем нормальной частью работы: пересчитываем и корректируем вывод, а не спорим.'],
  ['Наши цифры будут на публичном сайте?','Нет. Публичные демо — на вымышленных данных. Ваш отчёт лежит отдельным зашифрованным файлом на вашем домене: без пароля страница не показывает ничего, в исходном коде только шифротекст. Хотите совсем без внешнего контура — размещаем на вашем сервере или отдаём файлы целиком.'],
  ['Что будет, если команда станет недоступна?','Код, шаблоны и документация передаются вам по договору. Процесс описан и воспроизводим: любой аналитик с Excel продолжит вести систему по инструкции. В автоматическом режиме обновления идут по расписанию без нашего участия. При расторжении передаём все файлы, доступы и методику расчётов — <b>вы не остаётесь с пустой ссылкой</b>.'],
  ['Где посмотреть договор до подписания?','Все три документа открыты: договор оказания услуг и два приложения к нему — NDA и спецификация под ваш контур. Тексты и файлы .docx — на <a href="documents.html">странице документов</a>. Первым подписывается договор, NDA идёт с ним в одном пакете до передачи выгрузок. Скидка на первый месяц и домен фиксируются в Спецификации.'],
@@ -1961,13 +1936,6 @@ function init(){
   safe(renderDemoList,'список демо');safe(renderPreview,'превью');
   safe(renderPipe,'режимы обновления');
   id('faqList').innerHTML=FAQ.map(function(f,i){return '<div class="fq rv" data-f="'+i+'"><button class="fq-q" type="button"><span>'+f[0]+'</span><span class="fq-i">+</span></button><div class="fq-a"><div class="fq-a-in">'+f[1]+'</div></div></div>'}).join('');
-
-  id('pvOpen').addEventListener('click',function(e){
-    if(DEMOS[demoState.active].soon){
-      e.preventDefault();
-      toast('«Склад и логистика» в разработке — страница Склад.html появится позже');
-    }
-  });
 
   $$('#gcSeg button').forEach(function(b){
     b.addEventListener('click',function(){
@@ -2036,8 +2004,8 @@ function init(){
   id('cRand').addEventListener('click',function(){
     var s=[
       {tier:0,sku:400,plat:1,dash:1,freq:1,start:0,auto:false,xls:false,reg:false,card:false,first:true,year:false},
-      {tier:1,sku:3200,plat:2,dash:3,freq:1,start:1,auto:true,xls:true,reg:false,card:true,first:true,year:true},
-      {tier:2,sku:12000,plat:3,dash:5,freq:2,start:0,auto:true,xls:true,reg:true,card:true,first:true,year:true},
+      {tier:1,sku:3200,plat:2,dash:4,freq:1,start:1,auto:true,xls:true,reg:false,card:true,first:true,year:true},
+      {tier:2,sku:12000,plat:3,dash:6,freq:2,start:0,auto:true,xls:true,reg:true,card:true,first:true,year:true},
       {tier:1,sku:900,plat:2,dash:2,freq:0,start:0,auto:false,xls:true,reg:false,card:false,first:false,year:false}];
     S=Object.assign({},s[Math.floor(Math.random()*s.length)]);syncUI();render();toast('Пример конфигурации загружен');
   });
