@@ -3,272 +3,256 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0a0c12">
+<meta name="theme-color" content="#0a0714">
 <meta name="description" content="Сезонность ассортимента Ozon: тепловая карта, профили спроса, календарь закупок, прогноз на 6 месяцев. Демо-система SHUMELKIN AUDIT.">
 <title>Сезонность ассортимента — SHUMELKIN AUDIT</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5c542'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='36' font-weight='bold' text-anchor='middle' fill='%231a1405'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b39df2'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='36' font-weight='bold' text-anchor='middle' fill='%2317102b'%3ES%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#07090f; --bg2:#0b0e16; --card:#0e1219; --card2:#121722; --line:#1e2635; --line2:#2a3348;
-  --ink:#e9ecf5; --mut:#9aa3b8; --mut2:#6b7488;
+  --bg:#0a0714; --bg2:#0f0b1c; --card:#120d20; --card2:#181129; --line:#251b3d; --line2:#372a55;
+  --ink:#ece7f8; --mut:#a99fc4; --mut2:#7d7398;
+  --lilacD:#cdb8ff; --vio2:#b39df2; --vio:#8b7cf6; --vioDeep:#5b4bb0; --plum:#2b2350; --mag:#e879f9;
   --gold:#f5c542; --gold2:#e2a72f; --goldD:#f7d364;
-  --vio:#8b7cf6; --vio2:#b39df2; --cyan:#38bdf8; --cyanL:#67e8f9;
+  --cyan:#38bdf8; --cyanL:#67e8f9;
   --green:#34d399; --lime:#a3e635; --amber:#fbbf24; --red:#f87171;
-  --blue:#60a5fa; --orange:#fb923c; --mag:#e879f9; --slate:#94a3b8;
+  --blue:#60a5fa; --orange:#fb923c; --slate:#94a3b8;
   --f:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --m:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;
   --head-h:112px; --hm-label-w:158px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:#0a0714}
 body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden}
-::selection{background:rgba(245,197,66,.28);color:#fff}
-a{color:var(--cyanL);text-decoration:none}
+::selection{background:rgba(179,157,242,.32);color:#fff}
+a{color:var(--vio2);text-decoration:none}
 button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
 img,svg{display:block;max-width:100%}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
-/* ---------- фон ---------- */
+:focus-visible{outline:2px solid var(--vio2);outline-offset:2px;border-radius:6px}
 .bg{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
 .blob{position:absolute;border-radius:50%}
-.blob.b1{width:64vw;height:64vw;left:-18vw;top:-24vw;background:radial-gradient(closest-side,rgba(139,124,246,.15),transparent 70%);animation:drift1 46s ease-in-out infinite alternate}
-.blob.b2{width:52vw;height:52vw;right:-16vw;top:6vh;background:radial-gradient(closest-side,rgba(245,197,66,.10),transparent 70%);animation:drift2 58s ease-in-out infinite alternate}
-.blob.b3{width:58vw;height:58vw;left:16vw;bottom:-30vw;background:radial-gradient(closest-side,rgba(56,189,248,.09),transparent 70%);animation:drift3 52s ease-in-out infinite alternate}
+.blob.b1{width:66vw;height:66vw;left:-18vw;top:-24vw;background:radial-gradient(closest-side,rgba(139,124,246,.18),transparent 70%);animation:drift1 46s ease-in-out infinite alternate}
+.blob.b2{width:54vw;height:54vw;right:-16vw;top:5vh;background:radial-gradient(closest-side,rgba(232,121,249,.10),transparent 70%);animation:drift2 58s ease-in-out infinite alternate}
+.blob.b3{width:60vw;height:60vw;left:14vw;bottom:-30vw;background:radial-gradient(closest-side,rgba(91,75,176,.16),transparent 70%);animation:drift3 52s ease-in-out infinite alternate}
 @keyframes drift1{to{transform:translate(9vw,7vh) scale(1.12)}}
 @keyframes drift2{to{transform:translate(-7vw,10vh) scale(.92)}}
 @keyframes drift3{to{transform:translate(6vw,-8vh) scale(1.08)}}
 .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");background-size:160px}
-/* ---------- скроллбары ---------- */
-*{scrollbar-width:thin;scrollbar-color:#5b4bb0 #0c0f17}
+*{scrollbar-width:thin;scrollbar-color:#5b4bb0 #0d0918}
 ::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-track{background:#0c0f17}
-::-webkit-scrollbar-thumb{background:linear-gradient(135deg,#6d5bd0,#8b7cf6);border-radius:8px;border:2px solid #0c0f17}
-::-webkit-scrollbar-thumb:hover{background:linear-gradient(135deg,#f5c542,#e2a72f)}
+::-webkit-scrollbar-track{background:#0d0918}
+::-webkit-scrollbar-thumb{background:linear-gradient(135deg,#5b4bb0,#b39df2);border-radius:8px;border:2px solid #0d0918}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(135deg,#8b7cf6,#cdb8ff)}
 .tabs::-webkit-scrollbar{height:4px}
 .tbl-wrap::-webkit-scrollbar,.hm-scroll::-webkit-scrollbar,.gantt-scroll::-webkit-scrollbar{height:8px;width:8px}
-/* ---------- шапка ---------- */
-.sticky-top{position:sticky;top:0;z-index:50;background:rgba(8,10,16,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.sticky-top::after{content:"";display:block;height:1px;background:linear-gradient(90deg,transparent,rgba(245,197,66,.55),rgba(139,124,246,.5),rgba(56,189,248,.45),transparent)}
+.sticky-top{position:sticky;top:0;z-index:50;background:rgba(10,7,20,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.sticky-top::after{content:"";display:block;height:1px;background:linear-gradient(90deg,transparent,rgba(179,157,242,.6),rgba(139,124,246,.5),rgba(232,121,249,.4),transparent)}
 .site-head{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand-mark{flex:none;width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#1a1405;background:linear-gradient(140deg,#f7d364,#e0a92e);box-shadow:0 0 18px rgba(245,197,66,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.brand-mark{flex:none;width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#17102b;background:linear-gradient(140deg,#cdb8ff,#8b7cf6);box-shadow:0 0 18px rgba(139,124,246,.45),inset 0 1px 0 rgba(255,255,255,.5)}
 .brand-text{display:flex;flex-direction:column;min-width:0}
-.brand-text b{font-size:15px;font-weight:800;letter-spacing:.05em;color:#fff;white-space:nowrap}
-.brand-text i{font-style:normal;font-family:var(--m);font-size:9px;letter-spacing:.3em;color:var(--mut);margin-top:2px;white-space:nowrap}
+.brand-text b{font-size:15px;font-weight:800;letter-spacing:.05em;color:#f3eefc;white-space:nowrap}
+.brand-text i{font-style:normal;font-family:var(--m);font-size:9px;letter-spacing:.3em;color:var(--vio2);margin-top:2px;white-space:nowrap}
 .head-nav{display:flex;align-items:center;gap:10px;flex:none}
 .demo-chip{font-family:var(--m);font-size:10px;letter-spacing:.12em;color:var(--amber);border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);padding:3px 9px;border-radius:999px}
-.home-link{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--gold);border:1px solid rgba(245,197,66,.45);background:rgba(245,197,66,.07);padding:8px 14px;border-radius:10px;transition:.2s}
-.home-link:hover{background:rgba(245,197,66,.16);transform:translateY(-1px)}
-.cta{display:inline-flex;align-items:center;font-size:13px;font-weight:800;color:#201503;background:linear-gradient(135deg,#f7d364,#e2a72f);padding:9px 16px;border-radius:10px;box-shadow:0 4px 18px rgba(245,197,66,.28);transition:.2s;white-space:nowrap}
-.cta:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(245,197,66,.42)}
+.home-link{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--lilacD);border:1px solid rgba(179,157,242,.5);background:rgba(139,124,246,.1);padding:8px 14px;border-radius:10px;transition:.2s}
+.home-link:hover{background:rgba(139,124,246,.22);transform:translateY(-1px)}
+.cta{display:inline-flex;align-items:center;font-size:13px;font-weight:800;color:#17102b;background:linear-gradient(135deg,#cdb8ff,#8b7cf6);padding:9px 16px;border-radius:10px;box-shadow:0 4px 18px rgba(139,124,246,.35);transition:.2s;white-space:nowrap}
+.cta:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(139,124,246,.5)}
 .cta .short{display:none}
-/* ---------- вкладки ---------- */
-.tabbar{border-top:1px solid #161d2b}
+.tabbar{border-top:1px solid #1c1430}
 .tabs{max-width:1320px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:0 14px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{position:relative;flex:none;font-size:13px;font-weight:600;color:var(--mut);padding:12px 14px;white-space:nowrap;transition:.15s;border-radius:8px 8px 0 0}
-.tab:hover{color:var(--ink);background:rgba(255,255,255,.03)}
-.tab.active{color:var(--gold)}
-.tab.active::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--vio))}
-.tab .cnt{font-family:var(--m);font-size:10px;color:var(--vio2);border:1px solid rgba(139,124,246,.4);border-radius:999px;padding:1px 6px;margin-left:6px}
-/* ---------- демо-плашка ---------- */
-.demo-banner{font-family:var(--m);font-size:10.5px;letter-spacing:.07em;text-align:center;color:var(--amber);background:linear-gradient(90deg,rgba(251,191,36,.13),rgba(251,191,36,.04),rgba(251,191,36,.13));border-bottom:1px solid rgba(251,191,36,.22);padding:8px 14px}
+.tab:hover{color:var(--ink);background:rgba(240,230,255,.04)}
+.tab.active{color:var(--lilacD)}
+.tab.active::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--vio2),var(--mag))}
+.tab .cnt{font-family:var(--m);font-size:10px;color:var(--vio2);border:1px solid rgba(139,124,246,.45);border-radius:999px;padding:1px 6px;margin-left:6px}
+.demo-banner{font-family:var(--m);font-size:10.5px;letter-spacing:.07em;text-align:center;color:var(--amber);background:linear-gradient(90deg,rgba(91,75,176,.28),rgba(251,191,36,.06),rgba(91,75,176,.28));border-bottom:1px solid rgba(139,124,246,.32);padding:8px 14px}
 .demo-banner a{color:var(--amber);text-decoration:underline;text-underline-offset:3px}
 #boot-error{max-width:900px;margin:20px auto;padding:14px 18px;border:1px solid var(--red);border-radius:12px;color:var(--red);font-size:13px;background:rgba(248,113,113,.08)}
-/* ---------- каркас ---------- */
 main{max-width:1320px;margin:0 auto;padding:0 20px}
 .panel{display:none}
 .panel.active{display:block;animation:panelIn .35s ease both}
 @keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1);transition-delay:var(--d,0s)}
 .reveal.in{opacity:1;transform:none}
-.sec-head{margin:36px 0 16px}
+.sec-head{margin:36px 0 16px;scroll-margin-top:calc(var(--head-h) + 14px)}
 .eyebrow{font-family:var(--m);font-size:10.5px;letter-spacing:.2em;color:var(--vio2);text-transform:uppercase}
 .sec-head h2{font-size:22px;font-weight:800;margin:6px 0 4px;letter-spacing:-.01em}
-.sec-head p{font-size:13.5px;color:var(--mut);max-width:780px}
-.card{background:linear-gradient(165deg,rgba(18,22,31,.9),rgba(12,15,22,.9));border:1px solid var(--line);border-radius:16px;padding:18px}
+.sec-head p{font-size:13.5px;color:var(--mut);max-width:800px}
+.card{background:linear-gradient(165deg,rgba(22,16,38,.92),rgba(15,11,28,.92));border:1px solid var(--line);border-radius:16px;padding:18px;scroll-margin-top:calc(var(--head-h) + 14px)}
 .hint{font-size:11.5px;color:var(--mut2);margin-top:10px}
-/* ---------- первый экран ---------- */
 .hero{padding:42px 0 6px;position:relative}
-.hero .eyebrow{color:var(--cyanL)}
+.hero .eyebrow{color:var(--lilacD)}
 .hero h1{font-size:clamp(30px,4.6vw,52px);font-weight:900;line-height:1.08;letter-spacing:-.02em;margin:12px 0 14px;max-width:900px}
-.g-gold{background:linear-gradient(92deg,#f7d364,#e2a72f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.g-lilac{background:linear-gradient(92deg,#cdb8ff,#8b7cf6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .g-blue{background:linear-gradient(92deg,#7dd3fc,#60a5fa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero .lead{font-size:15px;color:#b7bece;max-width:820px}
+.hero .lead{font-size:15px;color:#c3b9dc;max-width:820px}
 .hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chip{font-family:var(--m);font-size:10.5px;letter-spacing:.05em;color:var(--mut);border:1px solid var(--line2);background:rgba(16,20,29,.8);padding:5px 11px;border-radius:999px}
-.chip b{color:var(--gold);font-weight:600}
-/* KPI */
+.chip{font-family:var(--m);font-size:10.5px;letter-spacing:.05em;color:var(--mut);border:1px solid var(--line2);background:rgba(20,14,34,.8);padding:5px 11px;border-radius:999px}
+.chip b{color:var(--lilacD);font-weight:600}
 .kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:22px}
-.kpi{position:relative;background:linear-gradient(160deg,#12161f,#0c0f16);border:1px solid #222a3a;border-radius:14px;padding:14px;overflow:hidden;transition:.2s}
-.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--acc,#3a4358)}
-.kpi:hover{transform:translateY(-2px);border-color:var(--acc,#3a4358)}
+.kpi{position:relative;background:linear-gradient(160deg,#171129,#100c1e);border:1px solid #2c2145;border-radius:14px;padding:14px;overflow:hidden;transition:.2s}
+.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--acc,#3d3160)}
+.kpi:hover{transform:translateY(-2px);border-color:var(--acc,#3d3160)}
 .kpi .k-label{font-family:var(--m);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2)}
 .kpi .k-value{font-size:23px;font-weight:800;margin:6px 0 3px;font-variant-numeric:tabular-nums;color:var(--accTxt,var(--ink));white-space:nowrap}
 .kpi .k-sub{font-size:10.5px;color:var(--mut2);line-height:1.4}
-/* решения */
 .decisions{padding:0;overflow:hidden}
-.dec-row{display:grid;grid-template-columns:40px 118px 1fr auto auto;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid #1b2231;transition:.15s}
+.dec-row{display:grid;grid-template-columns:40px 118px 1fr auto auto;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid #221838;transition:.15s}
 .dec-row:first-child{border-top:none}
-.dec-row:hover{background:rgba(255,255,255,.025)}
-.dec-rank{font-family:var(--m);font-size:12px;color:#5b6478}
+.dec-row:hover{background:rgba(240,230,255,.03)}
+.dec-rank{font-family:var(--m);font-size:12px;color:#6a5f85}
 .badge{display:inline-block;font-family:var(--m);font-size:9.5px;letter-spacing:.09em;padding:4px 8px;border-radius:6px;border:1px solid;white-space:nowrap;text-align:center}
 .b-gold{color:var(--gold);border-color:rgba(245,197,66,.5);background:rgba(245,197,66,.1)}
 .b-red{color:var(--red);border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.1)}
 .b-cyan{color:var(--cyanL);border-color:rgba(103,232,249,.45);background:rgba(103,232,249,.08)}
 .b-green{color:var(--green);border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.09)}
 .b-slate{color:var(--slate);border-color:rgba(148,163,184,.45);background:rgba(148,163,184,.08)}
-.b-vio{color:var(--vio2);border-color:rgba(139,124,246,.5);background:rgba(139,124,246,.1)}
+.b-vio{color:var(--vio2);border-color:rgba(139,124,246,.5);background:rgba(139,124,246,.12)}
 .dec-title{font-size:14px;font-weight:700}
 .dec-desc{font-size:12.5px;color:var(--mut);margin-top:2px}
-.dec-money{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold);white-space:nowrap;text-align:right}
+.dec-money{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--lilacD);white-space:nowrap;text-align:right}
 .dec-money small{display:block;font-size:9.5px;font-weight:400;color:var(--mut2)}
-.btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink);border:1px solid var(--line2);background:rgba(20,25,37,.7);padding:7px 12px;border-radius:9px;transition:.18s;white-space:nowrap}
-.btn:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
-.btn.gold{border-color:rgba(245,197,66,.55);color:var(--gold);background:rgba(245,197,66,.08)}
-.btn.gold:hover{background:rgba(245,197,66,.18)}
-.btn.vio{border-color:rgba(139,124,246,.55);color:var(--vio2);background:rgba(139,124,246,.08)}
-.btn.vio:hover{background:rgba(139,124,246,.18)}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink);border:1px solid var(--line2);background:rgba(26,19,44,.7);padding:7px 12px;border-radius:9px;transition:.18s;white-space:nowrap}
+.btn:hover{border-color:var(--vio2);color:var(--lilacD);transform:translateY(-1px)}
+.btn.lilac{border-color:rgba(179,157,242,.6);color:var(--lilacD);background:rgba(139,124,246,.12)}
+.btn.lilac:hover{background:rgba(139,124,246,.26)}
+.btn.vio{border-color:rgba(139,124,246,.5);color:var(--vio2);background:rgba(91,75,176,.14)}
+.btn.vio:hover{background:rgba(91,75,176,.3)}
 .btn:disabled{opacity:.35;pointer-events:none}
-/* график денег */
 .chart-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
 .chart-title{font-size:15px;font-weight:700}
-.chart-total{font-family:var(--m);font-size:12px;color:var(--gold)}
+.chart-total{font-family:var(--m);font-size:12px;color:var(--lilacD)}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:10.5px;color:var(--mut)}
 .legend .dot{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-/* состояния */
 .states-bar{display:flex;height:36px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
-.states-bar div{display:flex;align-items:center;justify-content:center;font-family:var(--m);font-size:10.5px;color:#0a0c10;font-weight:700;min-width:2%;transition:flex .5s ease}
+.states-bar div{display:flex;align-items:center;justify-content:center;font-family:var(--m);font-size:10.5px;color:#0a0714;font-weight:700;min-width:2%;transition:flex .5s ease}
 .states-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.st-chip{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);border:1px solid var(--line2);background:rgba(16,20,29,.8);padding:7px 12px;border-radius:10px;transition:.18s}
-.st-chip:hover{border-color:var(--gold);color:var(--ink);transform:translateY(-1px)}
+.st-chip{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);border:1px solid var(--line2);background:rgba(20,14,34,.8);padding:7px 12px;border-radius:10px;transition:.18s}
+.st-chip:hover{border-color:var(--vio2);color:var(--ink);transform:translateY(-1px)}
 .st-chip .dot{width:9px;height:9px;border-radius:3px;flex:none}
 .st-chip b{color:var(--ink);font-variant-numeric:tabular-nums}
 .st-chip small{color:var(--mut2);font-size:10.5px}
-/* вердикты */
 .verdicts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
-.verdict{background:linear-gradient(165deg,#12161f,#0c0f16);border:1px solid var(--line);border-left:3px solid var(--acc,var(--gold));border-radius:14px;padding:16px;transition:.2s}
+.verdict{background:linear-gradient(165deg,#171129,#100c1e);border:1px solid var(--line);border-left:3px solid var(--acc,var(--vio2));border-radius:14px;padding:16px;transition:.2s}
 .verdict:hover{transform:translateY(-2px)}
-.verdict .v-stat{font-size:21px;font-weight:800;color:var(--accTxt,var(--gold));font-variant-numeric:tabular-nums}
+.verdict .v-stat{font-size:21px;font-weight:800;color:var(--accTxt,var(--lilacD));font-variant-numeric:tabular-nums}
 .verdict h3{font-size:13.5px;font-weight:800;margin:6px 0 6px}
 .verdict p{font-size:12px;color:var(--mut)}
-/* ---------- тепловая карта ---------- */
 .hm-wrap{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
 .hm-controls{position:sticky;top:calc(var(--head-h) + 12px)}
 .ctl-group{margin-bottom:13px}
 .ctl-label{display:block;font-family:var(--m);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);margin-bottom:6px}
-select,input[type="search"]{width:100%;font-family:inherit;font-size:13px;color:var(--ink);background:#0b0e15;border:1px solid #262f42;border-radius:8px;padding:8px 10px;transition:.15s}
-select{appearance:none;-webkit-appearance:none;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23f5c542' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}
-select:hover,input[type="search"]:hover{border-color:#37415c}
-select:focus,input[type="search"]:focus{border-color:var(--gold);outline:none}
-input[type="range"]{width:100%;accent-color:var(--vio);cursor:pointer;height:22px}
+select,input[type="search"]{width:100%;font-family:inherit;font-size:13px;color:var(--ink);background:#0e0a1a;border:1px solid #322650;border-radius:8px;padding:8px 10px;transition:.15s}
+select{appearance:none;-webkit-appearance:none;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23b39df2' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}
+select:hover,input[type="search"]:hover{border-color:#463769}
+select:focus,input[type="search"]:focus{border-color:var(--vio2);outline:none}
+input[type="range"]{width:100%;accent-color:var(--vio2);cursor:pointer;height:22px}
 .range-row{display:flex;align-items:center;gap:10px}
 .range-val{font-family:var(--m);font-size:11px;color:var(--vio2);min-width:44px;text-align:right}
 .switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
 .switch-row span{font-size:12.5px;color:var(--mut)}
 .switch{position:relative;display:inline-block;width:36px;height:20px;flex:none}
 .switch input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
-.switch .knob{position:absolute;inset:0;background:#1a2130;border:1px solid #2c3549;border-radius:999px;transition:.2s;pointer-events:none}
-.switch .knob::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#5b6478;transition:.2s}
-.switch input:checked + .knob{background:rgba(245,197,66,.25);border-color:rgba(245,197,66,.6)}
-.switch input:checked + .knob::after{transform:translateX(16px);background:var(--gold)}
-.switch input:focus-visible + .knob{outline:2px solid var(--gold);outline-offset:2px}
+.switch .knob{position:absolute;inset:0;background:#1b1430;border:1px solid #322650;border-radius:999px;transition:.2s;pointer-events:none}
+.switch .knob::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#6a5f85;transition:.2s}
+.switch input:checked + .knob{background:rgba(139,124,246,.3);border-color:rgba(179,157,242,.65)}
+.switch input:checked + .knob::after{transform:translateX(16px);background:var(--vio2)}
+.switch input:focus-visible + .knob{outline:2px solid var(--vio2);outline-offset:2px}
 .ctl-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.hm-scroll{overflow:auto;max-height:min(66vh,760px);border:1px solid var(--line);border-radius:14px;background:#0a0d14}
+.hm-scroll{overflow:auto;max-height:min(66vh,760px);border:1px solid var(--line);border-radius:14px;background:#0c0817}
 .hm-grid{display:grid;width:100%}
-.hm-corner,.hm-mhead{position:sticky;top:0;z-index:3;background:#10141d;font-family:var(--m);font-size:10px;color:var(--mut2);padding:9px 4px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.hm-corner,.hm-mhead{position:sticky;top:0;z-index:3;background:#150f26;font-family:var(--m);font-size:10px;color:var(--mut2);padding:9px 4px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
 .hm-corner{left:0;z-index:5;text-align:left;padding-left:12px;color:var(--vio2);letter-spacing:.08em}
 .hm-mhead.now{color:var(--gold);font-weight:700}
-.hm-rowlabel{position:sticky;left:0;z-index:2;display:flex;align-items:center;min-width:0;background:#0e1219;font-size:12px;color:var(--mut);padding:0 10px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #0a0d14;border-right:1px solid var(--line);cursor:pointer;transition:.12s}
-.hm-rowlabel:hover{color:var(--gold);background:#131826}
-.hm-cell{display:flex;align-items:center;justify-content:center;height:var(--hm-cell-h,30px);font-size:var(--hm-fs,10px);font-variant-numeric:tabular-nums;border-right:1px solid #07090f;border-bottom:1px solid #07090f;transition:filter .12s}
+.hm-rowlabel{position:sticky;left:0;z-index:2;display:flex;align-items:center;min-width:0;background:#120d20;font-size:12px;color:var(--mut);padding:0 10px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #0c0817;border-right:1px solid var(--line);cursor:pointer;transition:.12s}
+.hm-rowlabel:hover{color:var(--lilacD);background:#1b1430}
+.hm-cell{display:flex;align-items:center;justify-content:center;height:var(--hm-cell-h,30px);font-size:var(--hm-fs,10px);font-variant-numeric:tabular-nums;border-right:1px solid #0a0714;border-bottom:1px solid #0a0714;transition:filter .12s}
 .hm-cell:hover{filter:brightness(1.3)}
 .hm-cell.peak{box-shadow:inset 0 0 0 1.5px var(--gold)}
 .hm-legend{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
-.hm-legend-bar{flex:1;min-width:160px;height:9px;border-radius:6px;border:1px solid rgba(255,255,255,.08)}
+.hm-legend-bar{flex:1;min-width:160px;height:9px;border-radius:6px;border:1px solid rgba(240,230,255,.1)}
 .hm-legend span{font-family:var(--m);font-size:10px;color:var(--mut2);white-space:nowrap}
 .hm-meta{font-family:var(--m);font-size:10.5px;color:var(--mut2);margin-top:8px}
-/* ---------- профили ---------- */
 .profile-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.p-card{background:linear-gradient(165deg,#12161f,#0c0f16);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.2s}
+.p-card{background:linear-gradient(165deg,#171129,#100c1e);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.2s}
 .p-card:hover{transform:translateY(-2px);border-color:var(--line2)}
 .p-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .p-name{font-size:15px;font-weight:800}
 .p-season{font-family:var(--m);font-size:9.5px;letter-spacing:.08em;padding:3px 8px;border-radius:999px;border:1px solid}
 .p-stats{display:flex;gap:14px;font-size:11.5px;color:var(--mut);margin:8px 0}
 .p-stats b{color:var(--ink);font-variant-numeric:tabular-nums}
-.p-rule{font-size:12px;color:var(--mut);border-top:1px dashed #232c3f;padding-top:9px;margin-top:9px}
+.p-rule{font-size:12px;color:var(--mut);border-top:1px dashed #2a2045;padding-top:9px;margin-top:9px}
 .polar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
-.polar-box{background:#0d1119;border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;transition:.18s;text-align:center}
-.polar-box:hover{border-color:var(--gold);transform:translateY(-2px)}
+.polar-box{background:#100c1e;border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;transition:.18s;text-align:center}
+.polar-box:hover{border-color:var(--vio2);transform:translateY(-2px)}
 .polar-box .p-t{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .polar-box .p-a{font-family:var(--m);font-size:9.5px;color:var(--mut2)}
 .hbar-row{display:grid;grid-template-columns:170px 1fr 62px;gap:10px;align-items:center;padding:5px 0}
 .hbar-name{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hbar-track{position:relative;height:15px;background:#141a26;border-radius:5px;overflow:visible}
-.hbar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,#6d5bd0,#b39df2);transition:width .7s cubic-bezier(.2,.7,.3,1)}
+.hbar-track{position:relative;height:15px;background:#181129;border-radius:5px;overflow:visible}
+.hbar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,#5b4bb0,#b39df2);transition:width .7s cubic-bezier(.2,.7,.3,1)}
 .hbar-fill.warm{background:linear-gradient(90deg,#e2a72f,#f7d364)}
 .hbar-th{position:absolute;top:-3px;bottom:-3px;width:0;border-left:1.5px dashed rgba(248,113,113,.65)}
 .hbar-val{font-family:var(--m);font-size:11.5px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-.ov-chip{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mut);border:1px solid var(--line2);padding:5px 11px;border-radius:999px;transition:.15s;background:rgba(16,20,29,.8)}
+.ov-chip{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mut);border:1px solid var(--line2);padding:5px 11px;border-radius:999px;transition:.15s;background:rgba(20,14,34,.8)}
 .ov-chip:hover{color:var(--ink)}
 .ov-chip.off{opacity:.35;text-decoration:line-through}
 .ov-chip .dot{width:9px;height:9px;border-radius:3px}
-/* ---------- календарь ---------- */
 .seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
 .seg button{font-size:12px;font-weight:600;color:var(--mut);padding:8px 14px;transition:.15s}
-.seg button.active{color:#201503;background:linear-gradient(135deg,#f7d364,#e2a72f)}
+.seg button.active{color:#17102b;background:linear-gradient(135deg,#cdb8ff,#8b7cf6)}
 .cal-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-.gantt-scroll{overflow:auto;max-height:600px;border:1px solid var(--line);border-radius:14px;background:#0a0d14}
+.gantt-scroll{overflow:auto;max-height:600px;border:1px solid var(--line);border-radius:14px;background:#0c0817}
 .gantt-grid{display:grid;min-width:780px}
-.g-corner,.g-mhead{position:sticky;top:0;z-index:3;background:#10141d;font-family:var(--m);font-size:10px;color:var(--mut2);padding:9px 4px;text-align:center;border-bottom:1px solid var(--line)}
+.g-corner,.g-mhead{position:sticky;top:0;z-index:3;background:#150f26;font-family:var(--m);font-size:10px;color:var(--mut2);padding:9px 4px;text-align:center;border-bottom:1px solid var(--line)}
 .g-corner{left:0;z-index:5;text-align:left;padding-left:12px;color:var(--vio2)}
 .g-mhead.now{color:var(--gold);font-weight:700}
-.g-label{position:sticky;left:0;z-index:2;display:flex;align-items:center;gap:8px;min-width:0;background:#0e1219;font-size:12px;color:var(--mut);padding:0 10px;height:30px;white-space:nowrap;overflow:hidden;border-bottom:1px solid #0a0d14;border-right:1px solid var(--line);cursor:pointer}
-.g-label:hover{color:var(--gold)}
+.g-label{position:sticky;left:0;z-index:2;display:flex;align-items:center;gap:8px;min-width:0;background:#120d20;font-size:12px;color:var(--mut);padding:0 10px;height:30px;white-space:nowrap;overflow:hidden;border-bottom:1px solid #0c0817;border-right:1px solid var(--line);cursor:pointer}
+.g-label:hover{color:var(--lilacD)}
 .g-label .amp{font-family:var(--m);font-size:9px;color:var(--mut2);flex:none}
-.g-cell{height:22px;margin:4px 2px;border-radius:4px;background:#161c29}
+.g-cell{height:22px;margin:4px 2px;border-radius:4px;background:#1a1330}
 .g-cell.window{background:linear-gradient(135deg,#f7d364,#e2a72f);box-shadow:0 0 10px rgba(245,197,66,.3)}
 .g-cell.prep{background:linear-gradient(135deg,#38bdf8,#1d7fb8)}
 .g-cell.peak{background:linear-gradient(135deg,#34d399,#1d9e74)}
-.g-cell.flat{background:repeating-linear-gradient(45deg,#1c2434 0 5px,#161c29 5px 10px)}
+.g-cell.flat{background:repeating-linear-gradient(45deg,#221838 0 5px,#1a1330 5px 10px)}
 .g-cell.now{box-shadow:inset 0 0 0 1.5px rgba(245,197,66,.55)}
 .g-cell.window.now{box-shadow:inset 0 0 0 1.5px #fff}
 .win-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.win-card{background:linear-gradient(165deg,#12161f,#0c0f16);border:1px solid var(--line);border-radius:14px;padding:15px;cursor:pointer;transition:.2s}
-.win-card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.win-card{background:linear-gradient(165deg,#171129,#100c1e);border:1px solid var(--line);border-radius:14px;padding:15px;cursor:pointer;transition:.2s}
+.win-card:hover{transform:translateY(-2px);border-color:var(--vio2)}
 .win-card.risk{border-color:rgba(248,113,113,.45)}
 .win-card.risk:hover{border-color:var(--red)}
 .win-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .win-name{font-size:13.5px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .win-line{font-size:11.5px;color:var(--mut);margin-top:3px}
-.win-money{font-size:14px;font-weight:800;color:var(--gold);margin-top:8px;font-variant-numeric:tabular-nums}
+.win-money{font-size:14px;font-weight:800;color:var(--lilacD);margin-top:8px;font-variant-numeric:tabular-nums}
 .win-money.red{color:var(--red)}
-/* ---------- прогноз ---------- */
 .fc-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
 .fc-toolbar select{width:auto;min-width:240px}
 .model-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.m-step{background:#0d1119;border:1px solid var(--line);border-radius:12px;padding:14px}
-.m-step b{display:block;font-family:var(--m);font-size:10px;color:var(--cyanL);letter-spacing:.12em;margin-bottom:6px}
+.m-step{background:#100c1e;border:1px solid var(--line);border-radius:12px;padding:14px}
+.m-step b{display:block;font-family:var(--m);font-size:10px;color:var(--lilacD);letter-spacing:.12em;margin-bottom:6px}
 .m-step p{font-size:12px;color:var(--mut)}
-/* ---------- таблицы ---------- */
-.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#0b0f17}
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#0d0918}
 table{border-collapse:separate;border-spacing:0;width:100%}
-th{font-family:var(--m);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut2);padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;background:#10141d}
-td{padding:9px 12px;border-bottom:1px solid #141a27;font-size:12.5px;white-space:nowrap}
+th{font-family:var(--m);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut2);padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;background:#150f26}
+td{padding:9px 12px;border-bottom:1px solid #1a1330;font-size:12.5px;white-space:nowrap}
 tbody tr{transition:.1s}
-tbody tr:hover td{background:#131a2a}
+tbody tr:hover td{background:#1b1430}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 th.sortable{cursor:pointer}
-th.sortable:hover{color:var(--gold)}
-th.sorted{color:var(--gold)}
+th.sortable:hover{color:var(--lilacD)}
+th.sorted{color:var(--lilacD)}
 th.sorted::after{content:" ↓"}
 th.sorted.asc::after{content:" ↑"}
 .sku-table{min-width:1330px}
-.sku-table th:first-child,.sku-table td:first-child{position:sticky;left:0;z-index:2;background:#10141d;box-shadow:1px 0 0 var(--line)}
-.sku-table td:first-child{background:#0e1219}
-.sku-table tbody tr:hover td:first-child{background:#131a2a}
+.sku-table th:first-child,.sku-table td:first-child{position:sticky;left:0;z-index:2;background:#150f26;box-shadow:1px 0 0 var(--line)}
+.sku-table td:first-child{background:#120d20}
+.sku-table tbody tr:hover td:first-child{background:#1b1430}
 .sku-table tbody tr{cursor:pointer}
 .fc-table{min-width:1020px}
 .fc-table tbody tr{cursor:pointer}
@@ -281,7 +265,7 @@ th.sorted.asc::after{content:" ↑"}
 .st-badge{display:inline-block;font-family:var(--m);font-size:9.5px;letter-spacing:.06em;padding:3px 9px;border-radius:999px;border:1px solid}
 .st-pik{color:var(--green);border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.09)}
 .st-rost{color:var(--lime);border-color:rgba(163,230,53,.5);background:rgba(163,230,53,.08)}
-.st-norma{color:var(--slate);border-color:rgba(148,163,184,.45);background:rgba(148,163,184,.07)}
+.st-norma{color:#a99fc4;border-color:rgba(169,159,196,.45);background:rgba(169,159,196,.08)}
 .st-spad{color:var(--amber);border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.08)}
 .st-yama{color:var(--blue);border-color:rgba(96,165,250,.5);background:rgba(96,165,250,.09)}
 .conf{font-family:var(--m);font-size:9.5px;padding:3px 8px;border-radius:6px;border:1px solid}
@@ -289,7 +273,6 @@ th.sorted.asc::after{content:" ↑"}
 .conf.mid{color:var(--amber);border-color:rgba(251,191,36,.5)}
 .conf.lo{color:var(--red);border-color:rgba(248,113,113,.5)}
 .delta.up{color:var(--green)} .delta.dn{color:var(--red)} .delta.fl{color:var(--mut)}
-/* панель SKU */
 .sku-summary{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .sku-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:14px;margin-bottom:12px}
 .sku-toolbar .fld{display:flex;flex-direction:column;gap:5px}
@@ -297,34 +280,34 @@ th.sorted.asc::after{content:" ↑"}
 .sku-toolbar select{width:auto;min-width:140px}
 .sku-toolbar .fld.q{flex:1;min-width:200px}
 .chk{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);cursor:pointer;padding:8px 0;user-select:none}
-.chk input{accent-color:var(--gold);width:15px;height:15px;cursor:pointer}
+.chk input{accent-color:var(--vio2);width:15px;height:15px;cursor:pointer}
 .pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
 .pager .info{font-family:var(--m);font-size:11px;color:var(--mut2)}
 .mobile-hint{display:none;font-size:11px;color:var(--mut2);margin:8px 0}
 .empty-row td{padding:26px;text-align:center;color:var(--mut);white-space:normal}
-/* ---------- методика ---------- */
 .meth-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .meth-list{list-style:none}
-.meth-list li{position:relative;padding:7px 0 7px 22px;font-size:13px;color:var(--mut);border-bottom:1px dashed #1b2334}
+.meth-list li{position:relative;padding:7px 0 7px 22px;font-size:13px;color:var(--mut);border-bottom:1px dashed #221838}
 .meth-list li:last-child{border-bottom:none}
-.meth-list li::before{content:"▸";position:absolute;left:4px;color:var(--gold)}
+.meth-list li::before{content:"▸";position:absolute;left:4px;color:var(--vio2)}
 .meth-list b{color:var(--ink)}
 .dict{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
-.dict div{padding:8px 0;border-bottom:1px dashed #1b2334}
+.dict div{padding:8px 0;border-bottom:1px dashed #221838}
 .dict dt{font-size:13px;font-weight:700;color:var(--vio2)}
 .dict dd{font-size:12px;color:var(--mut);margin-top:3px}
-/* ---------- ступени ---------- */
 .steps{margin:48px 0 30px}
-.steps-row{display:flex;align-items:stretch;gap:0}
-.step{flex:1;min-width:0;display:block;background:linear-gradient(160deg,#0d1420,#0a0f18);border:1px solid #1e2a3d;border-radius:12px;padding:14px 16px;transition:.2s;color:inherit}
-a.step:hover{transform:translateY(-3px);border-color:rgba(56,189,248,.6);box-shadow:0 8px 24px rgba(56,189,248,.12)}
-.step .s-eyebrow{font-family:var(--m);font-size:9.5px;letter-spacing:.14em;color:var(--cyanL);white-space:nowrap}
-.step h3{font-size:16px;font-weight:800;color:#fff;margin:7px 0 4px}
-.step p{font-size:12px;color:#8b93a7}
-.step.current{border-color:#3b82f6;box-shadow:0 0 0 1px rgba(59,130,246,.35),0 0 26px rgba(59,130,246,.18);background:linear-gradient(160deg,#0e1830,#0a1020)}
-.step-arrow{flex:none;width:36px;display:flex;align-items:center;justify-content:center;color:var(--cyan);font-size:18px}
-/* ---------- подвал ---------- */
-footer{border-top:1px solid #1b2231;margin-top:16px;padding:26px 20px 44px}
+.contour-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-family:var(--m);font-size:10.5px;color:var(--mut);margin-top:10px}
+.contour-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.steps-row{display:flex;align-items:stretch}
+.step{position:relative;flex:1;min-width:0;display:block;background:linear-gradient(160deg,#150f26,#0e0a1a);border:1px solid #251b3d;border-radius:12px;padding:14px 16px;transition:.2s;color:inherit;overflow:hidden}
+.step::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--sacc,var(--vio2));opacity:.75}
+a.step:hover{transform:translateY(-3px);border-color:var(--sacc,var(--vio2));box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.step .s-eyebrow{font-family:var(--m);font-size:9.5px;letter-spacing:.14em;color:var(--sacc,var(--vio2));white-space:nowrap}
+.step h3{font-size:16px;font-weight:800;color:#f3eefc;margin:7px 0 4px}
+.step p{font-size:12px;color:var(--mut)}
+.step.current{border-color:var(--vio2);box-shadow:0 0 0 1px rgba(179,157,242,.4),0 0 26px rgba(139,124,246,.24);background:linear-gradient(160deg,#1e1638,#140f28)}
+.step-arrow{flex:none;width:36px;display:flex;align-items:center;justify-content:center;color:var(--vio2);font-size:18px}
+footer{border-top:1px solid #221838;margin-top:16px;padding:26px 20px 44px}
 .foot-in{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:space-between}
 .foot-brand{display:flex;gap:10px;align-items:center}
 .foot-brand .brand-mark{width:32px;height:32px;font-size:16px;border-radius:9px}
@@ -332,31 +315,29 @@ footer{border-top:1px solid #1b2231;margin-top:16px;padding:26px 20px 44px}
 .foot-note{font-size:11px;color:var(--mut2);margin-top:8px;max-width:520px}
 .foot-links{display:flex;flex-wrap:wrap;gap:14px;font-family:var(--m);font-size:11px}
 .foot-links a{color:var(--mut)}
-.foot-links a:hover{color:var(--gold)}
-/* ---------- тултип / тост / модал ---------- */
-#tooltip{position:fixed;display:none;z-index:90;max-width:270px;background:rgba(13,17,25,.97);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.5;color:var(--ink);box-shadow:0 12px 34px rgba(0,0,0,.55);pointer-events:none}
-#tooltip .t-head{font-weight:700;color:var(--gold);margin-bottom:3px}
+.foot-links a:hover{color:var(--lilacD)}
+#tooltip{position:fixed;display:none;z-index:90;max-width:270px;background:rgba(16,11,30,.97);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.5;color:var(--ink);box-shadow:0 12px 34px rgba(0,0,0,.6);pointer-events:none}
+#tooltip .t-head{font-weight:700;color:var(--lilacD);margin-bottom:3px}
 #tooltip .t-mut{color:var(--mut);font-size:11px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(6px);z-index:110;background:#12161f;border:1px solid rgba(245,197,66,.5);border-radius:10px;padding:10px 18px;font-size:13px;color:var(--ink);opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(6px);z-index:110;background:#171129;border:1px solid rgba(179,157,242,.55);border-radius:10px;padding:10px 18px;font-size:13px;color:var(--ink);opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.55);max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-#modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(5,7,12,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px}
+#modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(7,5,14,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px}
 #modal.open{display:flex}
-.modal-card{position:relative;width:min(900px,96vw);max-height:92vh;overflow:auto;overscroll-behavior:contain;background:#0d1119;border:1px solid var(--line2);border-radius:18px;padding:24px;animation:panelIn .25s ease both}
-.modal-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);color:var(--mut);font-size:15px;display:flex;align-items:center;justify-content:center;transition:.15s;background:#10141d;z-index:2}
-.modal-close:hover{color:var(--gold);border-color:var(--gold)}
+.modal-card{position:relative;width:min(900px,96vw);max-height:92vh;overflow:auto;overscroll-behavior:contain;background:#100c1e;border:1px solid var(--line2);border-radius:18px;padding:24px;animation:panelIn .25s ease both}
+.modal-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);color:var(--mut);font-size:15px;display:flex;align-items:center;justify-content:center;transition:.15s;background:#150f26;z-index:2}
+.modal-close:hover{color:var(--lilacD);border-color:var(--vio2)}
 .m-title{font-size:18px;font-weight:800;padding-right:40px}
 .m-sub{font-size:12px;color:var(--mut);margin:4px 0 10px}
 .m-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .m-metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin:14px 0}
-.m-metric{background:rgba(18,23,34,.8);border:1px solid #1c2434;border-radius:10px;padding:9px 11px}
+.m-metric{background:rgba(22,16,38,.8);border:1px solid #251b3d;border-radius:10px;padding:9px 11px}
 .m-metric .l{font-family:var(--m);font-size:8.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut2)}
 .m-metric .v{font-size:14.5px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
 .m-chart-title{font-family:var(--m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);margin:16px 0 6px}
-.m-verdict{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:14px;margin-top:16px;background:rgba(18,22,31,.7)}
-.m-verdict b{color:var(--gold)}
+.m-verdict{border:1px solid var(--line);border-left:3px solid var(--vio2);border-radius:12px;padding:14px;margin-top:16px;background:rgba(22,16,38,.7)}
+.m-verdict b{color:var(--lilacD)}
 .m-verdict p{font-size:13px;color:var(--mut);margin-top:5px}
 .m-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-/* ---------- адаптив ---------- */
 @media (max-width:1180px){
   .kpi-grid{grid-template-columns:repeat(3,1fr)}
   .verdicts{grid-template-columns:repeat(2,1fr)}
@@ -441,7 +422,7 @@ footer{border-top:1px solid #1b2231;margin-top:16px;padding:26px 20px 44px}
   </div>
 </div>
 
-<div class="demo-banner">⚠ ДАННЫЕ ВЫМЫШЛЕННЫЕ · ДЕМОНСТРАЦИЯ СИСТЕМЫ · СРЕЗ 05.11.2026 · ЛОГИКА И ПОРОГИ — ИЗ РАБОЧЕГО EXCEL · <a href="documents.html">боевой контур — по договору</a></div>
+<div class="demo-banner">⚠ ДАННЫЕ ВЫМЫШЛЕННЫЕ · ДЕМОНСТРАЦИЯ СИСТЕМЫ · СРЕЗ 05.11.2026 · ЛОГИКА И ПОРОГИ — ИЗ РАБОЧЕГО EXCEL · <a href="documents.html">рабочий контур — по договору</a></div>
 <div id="boot-error" hidden></div>
 
 <main>
@@ -449,7 +430,7 @@ footer{border-top:1px solid #1b2231;margin-top:16px;padding:26px 20px 44px}
 <section class="panel" id="panel-obzor" role="tabpanel" aria-labelledby="tab-obzor" tabindex="-1">
   <div class="hero">
     <div class="eyebrow reveal">OZON · 1000 SKU · 40 КАТЕГОРИЙ · 17 МЕСЯЦЕВ ИСТОРИИ · СРЕЗ 05.11.2026</div>
-    <h1 class="reveal" style="--d:.06s">Когда товар <span class="g-gold">продаётся</span>,<br>а когда <span class="g-blue">лежит</span></h1>
+    <h1 class="reveal" style="--d:.06s">Когда товар <span class="g-lilac">продаётся</span>,<br>а когда <span class="g-blue">лежит</span></h1>
     <p class="lead reveal" style="--d:.12s">Половина ассортимента сезонная: пик приходится на два–три месяца года, остальное время карточка живёт в яме. Система отделяет сезонный спад от реальной потери спроса, считает замороженные в стоке деньги и показывает, когда закупать товар, чтобы успеть к пику.</p>
     <div class="hero-chips reveal" style="--d:.18s">
       <span class="chip"><b>6</b> профилей сезонности</span>
@@ -463,8 +444,9 @@ footer{border-top:1px solid #1b2231;margin-top:16px;padding:26px 20px 44px}
 
   <div class="sec-head reveal"><div class="eyebrow">01 · ОБЗОР ДЛЯ ДИРЕКТОРА</div><h2>Решения на эту неделю</h2><p>Не графики, которые надо интерпретировать, а готовый список: что сделать сейчас, сколько это денег и куда нажать, чтобы увидеть товары.</p></div>
   <div class="card decisions reveal" id="decisions"></div>
+  <p class="hint reveal">Сколько эти остатки стоят в хранении, что горит и что вывозить — в разделе <a href="Склад.html">Склад и логистика</a>.</p>
 
-  <div class="sec-head reveal"><div class="eyebrow">02 · КАЛЕНДАРЬ ДЕНЕГ</div><h2>Годовой ритм выручки</h2><p>Выручка всех SKU по календарным месяцам. Золотая точка — открывается окно закупки под будущий пик. Фиолетовая — месяц, в который пикует сразу несколько категорий.</p></div>
+  <div class="sec-head reveal"><div class="eyebrow">02 · КАЛЕНДАРЬ ДЕНЕГ</div><h2>Годовой ритм выручки</h2><p>Выручка всех SKU по календарным месяцам. Золотая точка — открывается окно закупки под будущий пик. Сиреневая — месяц, в который пикует сразу несколько категорий.</p></div>
   <div class="card reveal">
     <div class="chart-head">
       <span class="chart-title">Выручка по месяцам · ноябрь 2025 — октябрь 2026</span>
@@ -513,7 +495,7 @@ footer{border-top:1px solid #1b2231;margin-top:16px;padding:26px 20px 44px}
       </div>
       <div class="ctl-btns">
         <button class="btn" id="hm-reset" type="button">Сброс</button>
-        <button class="btn gold" id="hm-csv" type="button">Скачать CSV</button>
+        <button class="btn lilac" id="hm-csv" type="button">Скачать CSV</button>
         <button class="btn vio" id="hm-png" type="button">Скачать PNG</button>
       </div>
     </div>
@@ -559,7 +541,7 @@ footer{border-top:1px solid #1b2231;margin-top:16px;padding:26px 20px 44px}
   <div class="sec-head reveal"><div class="eyebrow">04 · КОГДА ЗАКАЗЫВАТЬ</div><h2>Календарь закупок и подготовки</h2><p>Пик продаж — не время закупки, а время сбора урожая. Товар должен быть на складе площадки за 4–6 недель до пика: приёмка, индексация карточки и набор отзывов занимают время. Календарь ниже сдвинут от пика назад.</p></div>
   <div class="card reveal">
     <div class="cal-toolbar">
-      <div class="seg" role="group" aria-label="Сортика календаря">
+      <div class="seg" role="group" aria-label="Сортировка календаря">
         <button type="button" data-calsort="window" class="active">По ближайшему окну</button>
         <button type="button" data-calsort="rev">По обороту</button>
       </div>
@@ -568,7 +550,7 @@ footer{border-top:1px solid #1b2231;margin-top:16px;padding:26px 20px 44px}
         <span><span class="dot" style="background:#f5c542"></span>окно закупки</span>
         <span><span class="dot" style="background:#38bdf8"></span>подготовка · приёмка, контент, отзывы</span>
         <span><span class="dot" style="background:#34d399"></span>пик продаж</span>
-        <span><span class="dot" style="background:#161c29;border:1px solid #2a3348"></span>межсезонье</span>
+        <span><span class="dot" style="background:#1a1330;border:1px solid #372a55"></span>межсезонье</span>
       </div>
     </div>
     <div class="gantt-scroll"><div class="gantt-grid" id="gantt-grid"></div></div>
@@ -629,7 +611,7 @@ footer{border-top:1px solid #1b2231;margin-top:16px;padding:26px 20px 44px}
     <label class="chk"><input type="checkbox" id="sku-seasonal">Только сезонные · амплитуда ×3+</label>
     <label class="chk"><input type="checkbox" id="sku-dead">Сток · запас больше 12 мес</label>
     <button class="btn" id="sku-reset" type="button">Сброс</button>
-    <button class="btn gold" id="sku-csv" type="button">Скачать CSV</button>
+    <button class="btn lilac" id="sku-csv" type="button">Скачать CSV</button>
   </div>
   <p class="mobile-hint">Таблица скроллится по горизонтали → Нажмите на строку — полный разбор.</p>
   <div class="tbl-wrap reveal">
@@ -678,7 +660,7 @@ footer{border-top:1px solid #1b2231;margin-top:16px;padding:26px 20px 44px}
         <li>Для категорий моложе 12 месяцев сезонность определяется по профилю категории, а не по собственной истории.</li>
         <li>Окно закупки рассчитано от среднего срока приёмки и индексации; фактический срок поставки поставщика подставляется вручную.</li>
         <li>Сезонная яма — календарное явление. Скидка в межсезонье не создаёт спрос, а только режет маржу.</li>
-        <li>Боевой контур работает на данных клиента под паролем и договором; публичная демонстрация и боевые данные разделены физически.</li>
+        <li>Рабочий контур работает на данных клиента под паролем и договором; публичная демонстрация и рабочие данные разделены физически.</li>
       </ul>
     </div>
   </div>
@@ -697,17 +679,25 @@ footer{border-top:1px solid #1b2231;margin-top:16px;padding:26px 20px 44px}
 
 <!-- ================= СТУПЕНИ ================= -->
 <section class="steps reveal" aria-label="Переходы между отчётами">
-  <div class="sec-head" style="margin-top:0"><div class="eyebrow" style="color:var(--cyanL)">КОНТУР РЕШЕНИЙ</div><h2>Четыре шага — один вывод</h2><p>Сезонность отвечает на вопрос «когда». Вместе с воронкой, экономикой и рынком это полный контур решений по ассортименту и цене.</p></div>
+  <div class="sec-head" style="margin-top:0"><div class="eyebrow" style="color:var(--lilacD)">08 · КОНТУР РЕШЕНИЙ</div><h2>Сезонность — четвёртый шаг контура</h2><p>Спрос → маржа → рынок → время → сток → решение. У каждого раздела свой цвет — чтобы с первого взгляда было понятно, где вы находитесь.</p>
+    <div class="contour-legend">
+      <span><i style="background:#60a5fa"></i>Воронка · синий</span>
+      <span><i style="background:#34d399"></i>Юнит-экономика · зелёный</span>
+      <span><i style="background:#f87171"></i>Конкуренты · красный</span>
+      <span><i style="background:#b39df2"></i>Сезонность · сиреневый</span>
+      <span><i style="background:#f5c542"></i>Склад · жёлто-коричневый</span>
+    </div>
+  </div>
   <div class="steps-row">
-    <a class="step" href="Воронка.html"><span class="s-eyebrow">ШАГ 1 · СПРОС</span><h3>Воронка</h3><p>где ломается покупка</p></a>
+    <a class="step" href="Воронка.html" style="--sacc:#60a5fa"><span class="s-eyebrow">ШАГ 1 · СПРОС</span><h3>Воронка</h3><p>где спрос есть, а выкупа нет</p></a>
     <span class="step-arrow" aria-hidden="true">→</span>
-    <a class="step" href="Юнит-экономика.html"><span class="s-eyebrow">ШАГ 2 · МАРЖА</span><h3>Юнит-экономика</h3><p>можно ли зарабатывать</p></a>
+    <a class="step" href="Юнит-экономика.html" style="--sacc:#34d399"><span class="s-eyebrow">ШАГ 2 · МАРЖА</span><h3>Юнит-экономика</h3><p>можно ли зарабатывать</p></a>
     <span class="step-arrow" aria-hidden="true">→</span>
-    <a class="step" href="Анализ%20конкурентов.html"><span class="s-eyebrow">ШАГ 3 · РЫНОК</span><h3>Конкуренты</h3><p>где теряется доля</p></a>
+    <a class="step" href="Анализ%20конкурентов.html" style="--sacc:#f87171"><span class="s-eyebrow">ШАГ 3 · РЫНОК</span><h3>Конкуренты</h3><p>кто забирает деньги</p></a>
     <span class="step-arrow" aria-hidden="true">→</span>
-    <div class="step current" aria-current="page"><span class="s-eyebrow">ШАГ 4 · ВРЕМЯ · ВЫ ЗДЕСЬ</span><h3>Сезонность</h3><p>когда закупать и когда не трогать</p></div>
+    <div class="step current" style="--sacc:#b39df2" aria-current="page"><span class="s-eyebrow">ШАГ 4 · ВРЕМЯ · ВЫ ЗДЕСЬ</span><h3>Сезонность</h3><p>когда закупать под пик</p></div>
     <span class="step-arrow" aria-hidden="true">→</span>
-    <a class="step" href="index.html"><span class="s-eyebrow">ИТОГ</span><h3>Решение</h3><p>цена · закуп · ассортимент</p></a>
+    <a class="step" href="Склад.html" style="--sacc:#f5c542"><span class="s-eyebrow">ШАГ 5 · СТОК</span><h3>Склад</h3><p>где деньги лежат и сколько горят</p></a>
   </div>
 </section>
 </main>
@@ -723,6 +713,7 @@ footer{border-top:1px solid #1b2231;margin-top:16px;padding:26px 20px 44px}
       <a href="Воронка.html">Воронка</a>
       <a href="Юнит-экономика.html">Юнит-экономика</a>
       <a href="Анализ%20конкурентов.html">Конкуренты</a>
+      <a href="Склад.html">Склад</a>
       <a href="documents.html">Договоры</a>
       <a href="https://t.me/eshumelkin" target="_blank" rel="noopener">Telegram</a>
     </nav>
@@ -740,7 +731,6 @@ footer{border-top:1px solid #1b2231;margin-top:16px;padding:26px 20px 44px}
 
 <script>
 (function(){'use strict';
-/* ================= БАЗА ================= */
 var $=function(s){return document.querySelector(s)};
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -756,7 +746,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 var CAL=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
 var CALF=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
 var HIST=[];for(var hi=0;hi<17;hi++){HIST.push(CAL[(5+hi)%12]+'.'+(25+Math.floor((5+hi)/12)))}
-var CUR=9; /* октябрь */
+var CUR=9;
 function seasonOf(m){return (m===11||m<=1)?'Зима':(m<=4)?'Весна':(m<=7)?'Лето':'Осень'}
 function calFromSeries(s){var sum=[0,0,0,0,0,0,0,0,0,0,0,0],cnt=[0,0,0,0,0,0,0,0,0,0,0,0];for(var i=0;i<17;i++){var m=(5+i)%12;sum[m]+=s[i];cnt[m]++}return sum.map(function(v,i){return v/cnt[i]})}
 function argmax(a){var b=0;for(var i=1;i<a.length;i++)if(a[i]>a[b])b=i;return b}
@@ -771,7 +761,6 @@ var PALETTES={
   ocean:['#061a2e','#0a3d62','#1273a8','#19a7ce','#45e0c0','#a7f3d0']
 };
 var PAL_NAMES={lilac:'Сирень',thermo:'Термо',ocean:'Океан'};
-/* ================= ДАННЫЕ ================= */
 var PROFS={
   winter:{name:'Зимний',color:'#60a5fa',dash:'',shape:[1.9,1.55,0.9,0.45,0.3,0.25,0.25,0.3,0.5,0.95,1.6,2.1],peakTxt:'дек–янв',winTxt:'окт–ноя',rule:'Окно — за 6 недель до пика. Полный сток летом не держать: хранение съест маржу, заработанную в декабре.'},
   spring:{name:'Весенний',color:'#4ade80',dash:'',shape:[0.4,0.55,1.3,1.9,1.65,1.1,0.7,0.6,0.7,0.7,0.5,0.45],peakTxt:'мар–май',winTxt:'фев–мар',rule:'Заказывать к концу февраля. Летом — точечная распродажа остатка, глубже −25% не опускаться.'},
@@ -808,9 +797,8 @@ var BRAND_NAMES=['Aurion','Vantora','Nordis','Kovis','Mirtek','Sintara','Belmor'
 var VARIANTS=['Стандарт','Про','Лайн','Классик','Макс','Комфорт','Актив','Прайм'];
 var skus=[],cats=[],brands=[],profAgg={},tot={},artTop=[];
 var STATES=['Пик','Рост','Норма','Спад','Яма'];
-var ST_COLORS={'Пик':'#34d399','Рост':'#a3e635','Норма':'#8b93a7','Спад':'#fbbf24','Яма':'#60a5fa'};
+var ST_COLORS={'Пик':'#34d399','Рост':'#a3e635','Норма':'#9a8fb8','Спад':'#fbbf24','Яма':'#60a5fa'};
 var ST_CLASS={'Пик':'st-pik','Рост':'st-rost','Норма':'st-norma','Спад':'st-spad','Яма':'st-yama'};
-
 function buildData(){
   CATDEF.forEach(function(cd,ci){
     var shape=PROFS[cd[1]].norm;
@@ -893,26 +881,24 @@ function buildData(){
   tot.flatRev=profAgg.flat.rev;tot.flatShare=tot.flatRev/tot.revAnnual;tot.flatN=profAgg.flat.n;
   artTop=skus.slice().sort(function(a,b){return b.annual12*b.price-a.annual12*a.price}).slice(0,100);
 }
-/* ================= СОСТОЯНИЕ ================= */
 var TABS=['obzor','karta','profili','kalendar','prognoz','sku','metodika'];
 var HM_DEF={rows:'cats',period:12,norm:'pct',sort:'rev',count:24,height:30,palette:'lilac',numbers:true,outline:true,smooth:false};
 var state={tab:'obzor',hm:Object.assign({},HM_DEF),hmCache:null,
   sku:{q:'',cat:'',prof:'',st:'',season:'',seasonal:false,dead:false,sort:'rev',per:25,page:1},
   cal:{sort:'window',all:false},fc:{row:'all'},ovHidden:{},modalIdx:null,kpiDone:false};
 var lastFocus=null;
-/* ================= ОБЗОР ================= */
 function fillKPIs(){
   var winPot=tot.windowsNow.reduce(function(a,c){return a+c.peakRev},0);
   var riskPot=tot.risks.reduce(function(a,c){return a+c.riskMoney},0);
   var defs=[
-    {l:'SKU в срезе',v:1000,f:'int',sub:'40 категорий · 16 брендов',acc:'#3a4358',txt:'var(--ink)'},
+    {l:'SKU в срезе',v:1000,f:'int',sub:'40 категорий · 16 брендов',acc:'#3d3160',txt:'var(--ink)'},
     {l:'Сезонных позиций',v:tot.seasonalN,f:'int',sub:'амплитуда ×3+ · '+pc(tot.seasonalN/1000)+' среза',acc:'#8b7cf6',txt:'var(--vio2)'},
-    {l:'Выручка октября',v:tot.revOct,f:'money',sub:'заказы × цена · все SKU',acc:'#f5c542',txt:'var(--gold)'},
+    {l:'Выручка октября',v:tot.revOct,f:'money',sub:'заказы × цена · все SKU',acc:'#b39df2',txt:'var(--lilacD)'},
     {l:'Заморожено в стоке',v:tot.frozen,f:'money',sub:'запас 12+ мес · по закупке',acc:'#38bdf8',txt:'var(--cyanL)'},
     {l:'Окна закупки сейчас',v:tot.windowsNow.length,f:'int',sub:'пик через 6 недель · ≈'+money(winPot)+'/мес',acc:'#34d399',txt:'var(--green)'},
     {l:'Риск не успеть',v:tot.risks.length,f:'int',sub:'пик близко, остатка <1,2 мес · ≈'+money(riskPot),acc:'#f87171',txt:'var(--red)'}
   ];
-  $('#kpi-grid').innerHTML=defs.map(function(d,i){
+  $('#kpi-grid').innerHTML=defs.map(function(d){
     return '<div class="kpi" style="--acc:'+d.acc+';--accTxt:'+d.txt+'"><div class="k-label">'+d.l+'</div><div class="k-value" data-count="'+d.v+'" data-f="'+d.f+'">0</div><div class="k-sub">'+d.sub+'</div></div>';
   }).join('');
 }
@@ -920,8 +906,7 @@ function runKpiCount(){
   if(state.kpiDone)return;state.kpiDone=true;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   $$('#kpi-grid .k-value').forEach(function(el){
-    var target=+el.dataset.count,f=el.dataset.f;
-    var fmt=f==='money'?money:fi;
+    var target=+el.dataset.count,f=el.dataset.f,fmt=f==='money'?money:fi;
     if(reduce){el.textContent=fmt(target);return}
     var t0=null;
     function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/900);var e=1-Math.pow(1-p,3);el.textContent=fmt(target*e);if(p<1)requestAnimationFrame(step)}
@@ -939,7 +924,7 @@ function fillDecisions(){
   var winNames=tot.windowsNow.slice(0,3).map(function(c){return c.name}).join(', ');
   rows.push({b:'<span class="badge b-gold">ЗАКУПИТЬ</span>',t:'Зимний контур: '+tot.windowsNow.length+' категорий',
     d:winNames+' и др. Окно открыто в октябре — товар должен быть на складе к декабрю. Опоздание на месяц стоит всего сезона.',
-    m:'≈'+money(winPot),ms:'потенциал пика / мес',btn:'<button class="btn gold" type="button" data-tab="kalendar">К календарю →</button>'});
+    m:'≈'+money(winPot),ms:'потенциал пика / мес',btn:'<button class="btn lilac" type="button" data-tab="kalendar">К календарю →</button>'});
   var deadN=skus.filter(function(s){return s.stockM>12}).length;
   rows.push({b:'<span class="badge b-cyan">СТОК</span>',t:'Замороженные деньги: '+fi(deadN)+' SKU',
     d:'Запас больше 12 месяцев по закупочной цене. Разделить: сезонное — держать до окна, неликвид — распродажа или вывоз. Хранение платится каждый день.',
@@ -984,7 +969,7 @@ function drawMoney(){
   var iw=w-pad.l-pad.r,ih=h-pad.t-pad.b,bw=iw/12;
   var s='<defs><linearGradient id="mn-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#5b4bb0"/></linearGradient><linearGradient id="mn-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d364"/><stop offset="1" stop-color="#c98f1b"/></linearGradient></defs>';
   for(var g=0;g<=3;g++){var y=pad.t+ih*g/3;var gv=mx*(1-g/3);
-    s+='<line x1="'+pad.l+'" x2="'+(w-pad.r)+'" y1="'+y+'" y2="'+y+'" stroke="#1c2434"/><text x="'+(pad.l-6)+'" y="'+(y+3)+'" text-anchor="end" font-size="9.5" fill="#6b7488">'+(gv>=1e6?fx(gv/1e6,1)+' млн':fi(gv/1e3)+'К')+'</text>'}
+    s+='<line x1="'+pad.l+'" x2="'+(w-pad.r)+'" y1="'+y+'" y2="'+y+'" stroke="#251b3d"/><text x="'+(pad.l-6)+'" y="'+(y+3)+'" text-anchor="end" font-size="9.5" fill="#7d7398">'+(gv>=1e6?fx(gv/1e6,1)+' млн':fi(gv/1e3)+'К')+'</text>'}
   vals.forEach(function(v,i){
     var cal=(10+i)%12;
     var x=pad.l+i*bw+bw*0.17,bh=Math.max(2,v/mx*ih),y2=h-pad.b-bh,now=i===11;
@@ -993,7 +978,7 @@ function drawMoney(){
     s+='<rect x="'+x.toFixed(1)+'" y="'+y2.toFixed(1)+'" width="'+(bw*0.66).toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="3" fill="url(#'+(now?'mn-g':'mn-v')+')"'+(now?' stroke="#f7d364" stroke-width="1"':'')+'/>';
     if(now)s+='<text x="'+(x+bw*0.33).toFixed(1)+'" y="'+(y2-5).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f5c542">'+money(v)+'</text>';
     var lx=pad.l+i*bw+bw/2;
-    s+='<text x="'+lx.toFixed(1)+'" y="'+(h-pad.b+15)+'" text-anchor="middle" font-size="'+(w<620?8.5:9.5)+'" fill="'+(now?'#f5c542':'#8b93a7')+'" font-weight="'+(now?'700':'400')+'">'+(w<480?CAL[cal]:labels[i])+'</text>';
+    s+='<text x="'+lx.toFixed(1)+'" y="'+(h-pad.b+15)+'" text-anchor="middle" font-size="'+(w<620?8.5:9.5)+'" fill="'+(now?'#f5c542':'#a99fc4')+'" font-weight="'+(now?'700':'400')+'">'+(w<480?CAL[cal]:labels[i])+'</text>';
     if(win)s+='<circle cx="'+(lx-5).toFixed(1)+'" cy="'+(h-pad.b+27)+'" r="3" fill="#f5c542"/>';
     if(pk)s+='<circle cx="'+(lx+(win?5:0)).toFixed(1)+'" cy="'+(h-pad.b+27)+'" r="3" fill="#b39df2"/>';
     var tip='<div class="t-head">'+CALF[cal]+' '+(cal>=10?'2025':'2026')+'</div>выручка: <b>'+money(v)+'</b><br>заказы: '+fi(tot.series.slice(5)[i])+' шт'+(win?'<br><span style="color:#f5c542">открывается окно закупки</span>':'')+(pk?'<br><span style="color:#b39df2">пик 3+ категорий</span>':'');
@@ -1002,7 +987,6 @@ function drawMoney(){
   box.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="'+h+'" role="img" aria-label="Выручка по месяцам">'+s+'</svg>';
   $('#money-total').textContent='за 12 месяцев · '+money(vals.reduce(function(a,b){return a+b},0));
 }
-/* ================= ТЕПЛОВАЯ КАРТА ================= */
 function hmSources(){
   var kind=state.hm.rows,arr=[];
   if(kind==='cats')arr=cats.map(function(c){return{label:c.name,full:c.name,kind:'cat',key:c.i,series:c.series,cal:c.cal,rev:c.revAnnual,amp:c.amp,cv:c.cv,peak:c.peak,cur:c.cal[CUR]}});
@@ -1063,7 +1047,7 @@ function renderHeatmap(){
       var rgb=rampRGB(stops,tArr[ri][ci]);
       var lum=(0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2])/255;
       var col='rgb('+rgb.join(',')+')';
-      var tcol=lum>0.58?'#12100a':'#eef1f8';
+      var tcol=lum>0.58?'#17102b':'#ece7f8';
       var peak=hm.outline&&ci===peakArr[ri];
       html+='<div class="hm-cell'+(peak?' peak':'')+'" style="background:'+col+';color:'+tcol+'" data-r="'+ri+'" data-c="'+ci+'">'+(hm.numbers?txtArr[ri][ci]:'')+'</div>';
     }
@@ -1114,20 +1098,20 @@ function exportHmPng(){
   var W=labelW+n*cw+pad*2,H=pad+headH+mh+rows*chh+legH+pad;
   var cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;
   var x=cv.getContext('2d');x.scale(scale,scale);
-  x.fillStyle='#0a0d14';x.fillRect(0,0,W,H);
-  x.fillStyle='#e9ecf5';x.font='700 15px '+'Arial';x.fillText('Сезонность · тепловая карта · демо-данные',pad,pad+14);
-  x.fillStyle='#9aa3b8';x.font='10px Arial';
+  x.fillStyle='#0c0817';x.fillRect(0,0,W,H);
+  x.fillStyle='#ece7f8';x.font='700 15px Arial';x.fillText('Сезонность · тепловая карта · демо-данные',pad,pad+14);
+  x.fillStyle='#a99fc4';x.font='10px Arial';
   var normName={pct:'% от пика строки',share:'доля месяца в году',abs:'абсолютный объём',dev:'отклонение от среднего'}[hm.norm];
   x.fillText(normName+' · палитра «'+PAL_NAMES[hm.palette]+'» · срез 05.11.2026 · shumelkin-audit.ru',pad,pad+32);
   var y0=pad+headH;
-  x.font='9px Arial';x.fillStyle='#8b93a7';x.textAlign='center';
+  x.font='9px Arial';x.fillStyle='#a99fc4';x.textAlign='center';
   c.months.forEach(function(m,i){x.fillText(m,pad+labelW+i*cw+cw/2,y0+15)});
   x.textAlign='left';
   var stops=PALETTES[hm.palette];
   c.rows.forEach(function(r,ri){
     var ry=y0+mh+ri*chh;
-    x.fillStyle='#0e1219';x.fillRect(pad,ry,labelW,chh);
-    x.fillStyle='#c6cddb';x.font='10px Arial';
+    x.fillStyle='#120d20';x.fillRect(pad,ry,labelW,chh);
+    x.fillStyle='#d6cdec';x.font='10px Arial';
     var lbl=r.label;while(x.measureText(lbl).width>labelW-14&&lbl.length>3)lbl=lbl.slice(0,-2);
     if(lbl!==r.label)lbl+='…';
     x.fillText(lbl,pad+6,ry+chh/2+3);
@@ -1136,27 +1120,27 @@ function exportHmPng(){
       x.fillStyle='rgb('+rgb.join(',')+')';
       x.fillRect(pad+labelW+ci*cw+0.5,ry+0.5,cw-1,chh-1);
       if(hm.outline&&ci===c.peakArr[ri]){x.strokeStyle='#f5c542';x.lineWidth=1.5;x.strokeRect(pad+labelW+ci*cw+1,ry+1,cw-2,chh-2)}
-      if(hm.numbers){var lum=(0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2])/255;x.fillStyle=lum>0.58?'#12100a':'#eef1f8';x.font='9px Arial';x.textAlign='center';x.fillText(c.txtArr[ri][ci],pad+labelW+ci*cw+cw/2,ry+chh/2+3);x.textAlign='left'}
+      if(hm.numbers){var lum=(0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2])/255;x.fillStyle=lum>0.58?'#17102b':'#ece7f8';x.font='9px Arial';x.textAlign='center';x.fillText(c.txtArr[ri][ci],pad+labelW+ci*cw+cw/2,ry+chh/2+3);x.textAlign='left'}
     }
   });
   var ly=y0+mh+rows*chh+16,lw=W-pad*2-140;
   var grad=x.createLinearGradient(pad+60,0,pad+60+lw,0);
   stops.forEach(function(st,i){grad.addColorStop(i/(stops.length-1),st)});
   x.fillStyle=grad;x.fillRect(pad+60,ly,lw,9);
-  x.fillStyle='#8b93a7';x.font='9px Arial';
+  x.fillStyle='#a99fc4';x.font='9px Arial';
   x.fillText($('#hm-legend-min').textContent,pad,ly+8);
   x.fillText($('#hm-legend-max').textContent,pad+70+lw,ly+8);
-  x.fillStyle='#6b7488';x.fillText('⚠ Данные вымышленные · демонстрация системы SHUMELKIN AUDIT',pad,ly+28);
+  x.fillStyle='#7d7398';x.fillText('⚠ Данные вымышленные · демонстрация системы SHUMELKIN AUDIT',pad,ly+28);
   cv.toBlob(function(b){if(b){download('Сезонность_тепловая_карта.png',b);toast('PNG сохранён')}else toast('Не удалось собрать PNG')},'image/png');
 }
-/* ================= ПРОФИЛИ ================= */
 function fillProfiles(){
   $('#profile-cards').innerHTML=PROF_KEYS.map(function(k){
     var p=PROFS[k],a=profAgg[k];
-    var pts=p.norm.map(function(v,i){var mx=Math.max.apply(null,p.norm);return (8+i*(232/11)).toFixed(1)+','+(56-(v/mx)*46).toFixed(1)}).join(' ');
+    var mx=Math.max.apply(null,p.norm);
+    var pts=p.norm.map(function(v,i){return (8+i*(232/11)).toFixed(1)+','+(56-(v/mx)*46).toFixed(1)}).join(' ');
     return '<div class="p-card"><div class="p-top"><span class="p-name">'+p.name+'</span><span class="p-season" style="color:'+p.color+';border-color:'+p.color+'66">пик: '+p.peakTxt+'</span></div>'+
       '<svg viewBox="0 0 248 62" width="100%" height="62" style="margin:10px 0 4px" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+p.color+'" stroke-width="2"/>'+
-      p.norm.map(function(v,i){var mx=Math.max.apply(null,p.norm);return '<circle cx="'+(8+i*(232/11)).toFixed(1)+'" cy="'+(56-(v/mx)*46).toFixed(1)+'" r="2" fill="'+(v===mx?'#f5c542':p.color)+'"/>'}).join('')+'</svg>'+
+      p.norm.map(function(v,i){return '<circle cx="'+(8+i*(232/11)).toFixed(1)+'" cy="'+(56-(v/mx)*46).toFixed(1)+'" r="2" fill="'+(v===mx?'#f5c542':p.color)+'"/>'}).join('')+'</svg>'+
       '<div class="p-stats"><span><b>'+fi(a.n)+'</b> SKU</span><span><b>'+pc(a.rev/tot.revAnnual)+'</b> выручки</span><span>окно: <b>'+p.winTxt+'</b></span></div>'+
       '<div class="p-rule">'+p.rule+'</div>'+
       '<button class="btn" type="button" style="margin-top:10px" data-tab="sku" data-prof="'+k+'">Показать SKU →</button></div>';
@@ -1188,9 +1172,9 @@ function drawPolars(){
     for(var m=0;m<12;m++){
       var ang=-Math.PI/2+m*Math.PI/6;
       var x2=cx+Math.cos(ang)*r,y2=cy+Math.sin(ang)*r;
-      s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="rgba(255,255,255,.07)"/>';
+      s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="rgba(240,230,255,.08)"/>';
       var lx=cx+Math.cos(ang)*(r+11),ly=cy+Math.sin(ang)*(r+11)+3;
-      s+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="8" fill="'+(m===CUR?'#f5c542':'#6b7488')+'">'+CAL[m][0].toUpperCase()+'</text>';
+      s+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="8" fill="'+(m===CUR?'#f5c542':'#7d7398')+'">'+CAL[m][0].toUpperCase()+'</text>';
     }
     var pts=c.cal.map(function(v,m){var ang=-Math.PI/2+m*Math.PI/6;var rr=Math.max(3,v/mx*r);return (cx+Math.cos(ang)*rr).toFixed(1)+','+(cy+Math.sin(ang)*rr).toFixed(1)}).join(' ');
     s+='<polygon points="'+pts+'" fill="'+col+'33" stroke="'+col+'" stroke-width="1.5"/>';
@@ -1204,8 +1188,8 @@ function drawOverlay(){
   var w=Math.max(300,box.clientWidth),h=300,pad={l:36,r:86,t:14,b:26};
   var iw=w-pad.l-pad.r,ih=h-pad.t-pad.b;
   var s='';
-  [0,0.5,1].forEach(function(g){var y=pad.t+ih*(1-g);s+='<line x1="'+pad.l+'" x2="'+(w-pad.r)+'" y1="'+y+'" y2="'+y+'" stroke="#1c2434"/><text x="'+(pad.l-6)+'" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="#6b7488">'+Math.round(g*100)+'%</text>'});
-  CAL.forEach(function(m,i){var x=pad.l+i*iw/11;s+='<text x="'+x.toFixed(1)+'" y="'+(h-8)+'" text-anchor="middle" font-size="9" fill="'+(i===CUR?'#f5c542':'#8b93a7')+'">'+m+'</text>'});
+  [0,0.5,1].forEach(function(g){var y=pad.t+ih*(1-g);s+='<line x1="'+pad.l+'" x2="'+(w-pad.r)+'" y1="'+y+'" y2="'+y+'" stroke="#251b3d"/><text x="'+(pad.l-6)+'" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="#7d7398">'+Math.round(g*100)+'%</text>'});
+  CAL.forEach(function(m,i){var x=pad.l+i*iw/11;s+='<text x="'+x.toFixed(1)+'" y="'+(h-8)+'" text-anchor="middle" font-size="9" fill="'+(i===CUR?'#f5c542':'#a99fc4')+'">'+m+'</text>'});
   var labels=[];
   PROF_KEYS.forEach(function(k){
     if(state.ovHidden[k])return;
@@ -1226,7 +1210,6 @@ function drawOverlay(){
   box.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="'+h+'">'+s+'</svg>';
   $$('#overlay-legend .ov-chip').forEach(function(ch){ch.classList.toggle('off',!!state.ovHidden[ch.dataset.ovtoggle])});
 }
-/* ================= КАЛЕНДАРЬ ================= */
 function renderGantt(){
   var arr=cats.slice();
   if(!state.cal.all)arr=arr.sort(function(a,b){return b.revAnnual-a.revAnnual}).slice(0,24);
@@ -1270,7 +1253,6 @@ function fillCalendarCards(){
     return '<div class="win-card risk" data-tab="sku" data-cat="'+c.i+'"><div class="win-top"><span class="win-name">'+esc(c.name)+'</span><span class="badge b-red">РИСК</span></div><div class="win-line">пик: '+c.peaksTxt+' · через '+c.monthsToPeak+' мес</div><div class="win-line" style="color:var(--red)">остатка на '+fx(c.stockM)+' мес — поставка 4–6 недель</div><div class="win-money red">под угрозой ≈ '+money(c.riskMoney)+'/мес</div></div>';
   }).join(''):'<div class="card" style="grid-column:1/-1;color:var(--green)">Все ближайшие пики обеспечены стоком — рисков нет.</div>';
 }
-/* ================= ПРОГНОЗ ================= */
 function forecastFor(series){
   var cal=calFromSeries(series);
   var sA=0,sB=0;for(var i=12;i<17;i++)sA+=series[i];for(i=0;i<5;i++)sB+=series[i];
@@ -1289,7 +1271,7 @@ function drawForecast(){
   var iw=w-pad.l-pad.r,ih=h-pad.t-pad.b,n=23,bw=iw/n;
   var all=src.concat(fc.hi);var mx=Math.max.apply(null,all)*1.14;
   var s='<defs><pattern id="fc-h" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="rgba(245,197,66,.10)"/><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(245,197,66,.55)" stroke-width="2"/></pattern></defs>';
-  for(var g=0;g<=3;g++){var y=pad.t+ih*g/3;s+='<line x1="'+pad.l+'" x2="'+(w-pad.r)+'" y1="'+y+'" y2="'+y+'" stroke="#1c2434"/><text x="'+(pad.l-6)+'" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="#6b7488">'+kNum(mx*(1-g/3))+'</text>'}
+  for(var g=0;g<=3;g++){var y=pad.t+ih*g/3;s+='<line x1="'+pad.l+'" x2="'+(w-pad.r)+'" y1="'+y+'" y2="'+y+'" stroke="#251b3d"/><text x="'+(pad.l-6)+'" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="#7d7398">'+kNum(mx*(1-g/3))+'</text>'}
   var up=[],dn=[];
   fc.f.forEach(function(v,i){var x=pad.l+(17+i)*bw+bw/2;up.push(x.toFixed(1)+','+(pad.t+ih*(1-fc.hi[i]/mx)).toFixed(1));dn.push(x.toFixed(1)+','+(pad.t+ih*(1-fc.lo[i]/mx)).toFixed(1))});
   s+='<polygon points="'+up.concat(dn.reverse()).join(' ')+'" fill="rgba(139,124,246,.16)"/>';
@@ -1298,13 +1280,13 @@ function drawForecast(){
     var isF=i2>=17,v=isF?fc.f[i2-17]:src[i2];
     var x2=pad.l+i2*bw+bw*0.16,bh=Math.max(2,v/mx*ih),y2=pad.t+ih-bh;
     s+='<rect x="'+x2.toFixed(1)+'" y="'+y2.toFixed(1)+'" width="'+(bw*0.68).toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="2" fill="'+(isF?'url(#fc-h)':'#6d5bd0')+'"'+(isF?' stroke="#f5c542" stroke-width="0.8"':'')+'/>';
-    if(i2%step===0||i2===22){var lab=isF?fc.labs[i2-17]:HIST[i2];s+='<text x="'+(pad.l+i2*bw+bw/2).toFixed(1)+'" y="'+(h-8)+'" text-anchor="middle" font-size="8.5" fill="'+(isF?'#f5c542':'#8b93a7')+'">'+lab+'</text>'}
+    if(i2%step===0||i2===22){var lab=isF?fc.labs[i2-17]:HIST[i2];s+='<text x="'+(pad.l+i2*bw+bw/2).toFixed(1)+'" y="'+(h-8)+'" text-anchor="middle" font-size="8.5" fill="'+(isF?'#f5c542':'#a99fc4')+'">'+lab+'</text>'}
     var tip=isF?'<div class="t-head">'+fc.labs[i2-17]+' · прогноз</div><b>'+fi(v)+' шт</b><br>коридор: '+fi(fc.lo[i2-17])+' — '+fi(fc.hi[i2-17])+' шт':'<div class="t-head">'+HIST[i2]+' · факт</div><b>'+fi(v)+' шт</b>';
     s+='<rect x="'+(pad.l+i2*bw).toFixed(1)+'" y="'+pad.t+'" width="'+bw.toFixed(1)+'" height="'+ih+'" fill="transparent" data-tip="'+esc(tip)+'"/>';
   }
   var dx=pad.l+17*bw;
-  s+='<line x1="'+dx.toFixed(1)+'" x2="'+dx.toFixed(1)+'" y1="'+pad.t+'" y2="'+(pad.t+ih)+'" stroke="#6b7488" stroke-dasharray="4 3"/>';
-  s+='<text x="'+(dx-6).toFixed(1)+'" y="'+(pad.t-6)+'" text-anchor="end" font-size="9" fill="#8b93a7">факт</text><text x="'+(dx+6).toFixed(1)+'" y="'+(pad.t-6)+'" font-size="9" fill="#f5c542">прогноз →</text>';
+  s+='<line x1="'+dx.toFixed(1)+'" x2="'+dx.toFixed(1)+'" y1="'+pad.t+'" y2="'+(pad.t+ih)+'" stroke="#7d7398" stroke-dasharray="4 3"/>';
+  s+='<text x="'+(dx-6).toFixed(1)+'" y="'+(pad.t-6)+'" text-anchor="end" font-size="9" fill="#a99fc4">факт</text><text x="'+(dx+6).toFixed(1)+'" y="'+(pad.t-6)+'" font-size="9" fill="#f5c542">прогноз →</text>';
   box.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="'+h+'">'+s+'</svg>';
 }
 function fillForecastTable(){
@@ -1320,7 +1302,6 @@ function fillForecastTable(){
   }).join('');
   $('#fc-table-body').innerHTML=rows;
 }
-/* ================= SKU ================= */
 function spark(series){
   var w=104,h=26,mx=Math.max.apply(null,series.concat([1])),n=series.length;
   var pts=series.map(function(v,i){return (i/(n-1)*(w-6)+3).toFixed(1)+','+(h-3-(v/mx)*(h-8)).toFixed(1)}).join(' ');
@@ -1357,7 +1338,7 @@ function renderSkuTable(){
   $('#sku-summary').innerHTML='<span class="chip">найдено · <b>'+fi(arr.length)+'</b> SKU</span><span class="chip">выручка октября · <b>'+money(revSum)+'</b></span><span class="chip">заморожено · <b>'+money(frzSum)+'</b></span>';
   var tb=$('#sku-tbody');
   if(!slice.length){
-    tb.innerHTML='<tr class="empty-row"><td colspan="16">Ничего не найдено'+(f.q?' по запросу «'+esc(f.q)+'»':'')+'. Сбросьте фильтры.<br><br><button class="btn gold" type="button" data-emptyreset="1">Сбросить фильтры</button></td></tr>';
+    tb.innerHTML='<tr class="empty-row"><td colspan="16">Ничего не найдено'+(f.q?' по запросу «'+esc(f.q)+'»':'')+'. Сбросьте фильтры.<br><br><button class="btn lilac" type="button" data-emptyreset="1">Сбросить фильтры</button></td></tr>';
   }else{
     tb.innerHTML=slice.map(function(s){
       return '<tr data-idx="'+s.idx+'"><td><div class="art">'+s.art+'</div><div class="ozid">'+s.ozid+'</div></td>'+
@@ -1403,7 +1384,6 @@ function exportSkuCsv(){
   download('Сезонность_SKU.csv',new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
   toast('CSV сохранён · '+fi(arr.length)+' строк');
 }
-/* ================= МОДАЛ ================= */
 function verdictFor(s){
   var c=cats[s.ci],pk=CALF[s.peak];
   var map={
@@ -1419,7 +1399,7 @@ function openModal(idx){
   var s=skus[idx];if(!s)return;
   state.modalIdx=idx;lastFocus=document.activeElement;
   var c=cats[s.ci],v=verdictFor(s);
-  var stockLine=s.stockM>12?'Запас '+fx(s.stockM)+' мес — заморожено '+money(s.stock*s.cost)+' по закупке: сезонное держать до окна, неликвид распродать.':s.stockM<1?'Остатка меньше месяца продаж — при живом спросе это упущенная вырука, нужна поставка.':'Остаток '+fi(s.stock)+' шт · запас '+fx(s.stockM)+' мес — в рабочем коридоре.';
+  var stockLine=s.stockM>12?'Запас '+fx(s.stockM)+' мес — заморожено '+money(s.stock*s.cost)+' по закупке: сезонное держать до окна, неликвид распродать.':s.stockM<1?'Остатка меньше месяца продаж — при живом спросе это упущенная выручка, нужна поставка.':'Остаток '+fi(s.stock)+' шт · запас '+fx(s.stockM)+' мес — в рабочем коридоре.';
   $('#modal-body').innerHTML=
     '<div class="m-title">'+esc(s.name)+'</div>'+
     '<div class="m-sub">'+s.art+' · '+s.ozid+' · бренд '+esc(s.brand)+' · '+esc(c.name)+' · цена '+fi(s.price)+' ₽</div>'+
@@ -1432,7 +1412,7 @@ function openModal(idx){
     '<div class="m-chart-title">История · 17 месяцев заказов</div><div id="m-hist"></div>'+
     '<div class="m-chart-title">Календарный профиль · среднее по месяцам</div><div id="m-cal"></div>'+
     '<div class="m-verdict"><b>'+v[0]+'</b><p>'+v[1]+'</p><p style="margin-top:6px">'+stockLine+'</p><p style="margin-top:6px;color:var(--cyanL)">Окно закупки категории: '+(c.amp<2?'не выделяется — ровный профиль':CALF[c.win])+' · пик: '+c.peaksTxt+'</p></div>'+
-    '<div class="m-actions"><button class="btn gold" type="button" data-copy="1">Копировать разбор</button><button class="btn" type="button" data-tab="sku" data-cat="'+s.ci+'">Вся категория →</button></div>';
+    '<div class="m-actions"><button class="btn lilac" type="button" data-copy="1">Копировать разбор</button><button class="btn" type="button" data-tab="sku" data-cat="'+s.ci+'">Вся категория →</button></div>';
   $('#modal').classList.add('open');document.body.classList.add('locked');
   drawModalCharts(s);
   $('#modal-close').focus();
@@ -1451,10 +1431,10 @@ function drawModalCharts(s){
     var x=pad.l+i*bw+bw*0.16,bh=Math.max(1.5,v/mx*ih),y=pad.t+ih-bh,now=i===16;
     st+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw*0.68).toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="2" fill="'+(now?'#f5c542':'#6d5bd0')+'"/>';
     var step=w<560?3:2;
-    if(i%step===0||now)st+='<text x="'+(pad.l+i*bw+bw/2).toFixed(1)+'" y="'+(h-7)+'" text-anchor="middle" font-size="8" fill="'+(now?'#f5c542':'#8b93a7')+'">'+HIST[i]+'</text>';
+    if(i%step===0||now)st+='<text x="'+(pad.l+i*bw+bw/2).toFixed(1)+'" y="'+(h-7)+'" text-anchor="middle" font-size="8" fill="'+(now?'#f5c542':'#a99fc4')+'">'+HIST[i]+'</text>';
     st+='<rect x="'+(pad.l+i*bw).toFixed(1)+'" y="'+pad.t+'" width="'+bw.toFixed(1)+'" height="'+ih+'" fill="transparent" data-tip="'+esc('<div class="t-head">'+HIST[i]+'</div>'+fi(v)+' шт · ≈'+money(v*s.price))+'"/>';
   });
-  st+='<text x="'+(pad.l-5)+'" y="'+(pad.t+8)+'" text-anchor="end" font-size="8.5" fill="#6b7488">'+kNum(mx)+'</text>';
+  st+='<text x="'+(pad.l-5)+'" y="'+(pad.t+8)+'" text-anchor="end" font-size="8.5" fill="#7d7398">'+kNum(mx)+'</text>';
   hb.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="'+h+'">'+st+'</svg>';
   var w2=Math.max(280,cb.clientWidth),h2=140,bw2=(w2-pad.l-pad.r)/12,mx2=Math.max.apply(null,s.cal.concat([0.1]))*1.1;
   var c=cats[s.ci],st2='';
@@ -1462,7 +1442,7 @@ function drawModalCharts(s){
     var x=pad.l+m*bw2+bw2*0.16,bh=Math.max(1.5,v/mx2*(h2-pad.t-pad.b)),y=pad.t+(h2-pad.t-pad.b)-bh;
     var isPeak=m===s.peak,isWin=c.amp>=2&&m===c.win;
     st2+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw2*0.68).toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="2" fill="'+(isPeak?'#f5c542':isWin?'#38bdf8':'#6d5bd0')+'"/>';
-    st2+='<text x="'+(pad.l+m*bw2+bw2/2).toFixed(1)+'" y="'+(h2-7)+'" text-anchor="middle" font-size="8.5" fill="'+(m===CUR?'#f5c542':'#8b93a7')+'">'+CAL[m]+'</text>';
+    st2+='<text x="'+(pad.l+m*bw2+bw2/2).toFixed(1)+'" y="'+(h2-7)+'" text-anchor="middle" font-size="8.5" fill="'+(m===CUR?'#f5c542':'#a99fc4')+'">'+CAL[m]+'</text>';
     st2+='<rect x="'+(pad.l+m*bw2).toFixed(1)+'" y="'+pad.t+'" width="'+bw2.toFixed(1)+'" height="'+(h2-pad.t-pad.b)+'" fill="transparent" data-tip="'+esc('<div class="t-head">'+CALF[m]+'</div>в среднем '+fi(v)+' шт/мес'+(isPeak?'<br><span style="color:#f5c542">пиковый месяц</span>':'')+(isWin?'<br><span style="color:#38bdf8">окно закупки категории</span>':''))+'"/>';
   });
   cb.innerHTML='<svg viewBox="0 0 '+w2+' '+h2+'" width="100%" height="'+h2+'">'+st2+'</svg>';
@@ -1486,7 +1466,6 @@ function copyModal(){
   else{legacyCopy(txt)?ok():fail()}
 }
 function legacyCopy(txt){try{var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var r=document.execCommand('copy');ta.remove();return r}catch(e){return false}}
-/* ================= ОБЩЕЕ ================= */
 function download(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400)}
 var toastT;function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2400)}
 var tipEl=null,pinned=false;
@@ -1586,7 +1565,6 @@ function bindEvents(){
   window.addEventListener('popstate',function(){activate(parseHash())});
   window.addEventListener('hashchange',function(){var t2=parseHash();if(t2!==state.tab)activate(t2)});
   var rsT;window.addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(function(){renderActiveCharts();if(state.modalIdx!=null)drawModalCharts(skus[state.modalIdx])},200)});
-  /* инпуты карты */
   $('#hm-rows').addEventListener('change',function(){state.hm.rows=this.value;renderHeatmap()});
   $('#hm-period').addEventListener('change',function(){state.hm.period=+this.value;renderHeatmap()});
   $('#hm-norm').addEventListener('change',function(){state.hm.norm=this.value;renderHeatmap()});
@@ -1597,7 +1575,6 @@ function bindEvents(){
   $('#hm-numbers').addEventListener('change',function(){state.hm.numbers=this.checked;renderHeatmap()});
   $('#hm-outline').addEventListener('change',function(){state.hm.outline=this.checked;renderHeatmap()});
   $('#hm-smooth').addEventListener('change',function(){state.hm.smooth=this.checked;renderHeatmap()});
-  /* инпуты SKU */
   var qT;$('#sku-q').addEventListener('input',function(){var v=this.value;clearTimeout(qT);qT=setTimeout(function(){state.sku.q=v;state.sku.page=1;renderSkuTable()},150)});
   $('#sku-cat').addEventListener('change',function(){state.sku.cat=this.value;state.sku.page=1;renderSkuTable()});
   $('#sku-prof').addEventListener('change',function(){state.sku.prof=this.value;state.sku.page=1;renderSkuTable()});
@@ -1620,7 +1597,6 @@ function initReveals(){
   var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:0.08,rootMargin:'0px 0px -6% 0px'});
   $$('.reveal').forEach(function(el){io.observe(el)});
 }
-/* ================= СТАРТ ================= */
 try{
   tipEl=$('#tooltip');
   buildData();
