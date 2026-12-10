@@ -62,14 +62,15 @@ img,svg{display:block;max-width:100%}
 .cta{display:inline-flex;align-items:center;font-size:13px;font-weight:800;color:#2a0410;background:linear-gradient(135deg,#fda4af,#e11d48);padding:9px 16px;border-radius:10px;box-shadow:0 4px 18px rgba(225,29,72,.4);transition:.2s;white-space:nowrap}
 .cta:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(225,29,72,.58)}
 .cta .short{display:none}
-.tabbar{border-top:1px solid #2b0d16}
-.tabs{max-width:1320px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:0 14px;scrollbar-width:none}
+.tabbar{border-top:1px solid #4a1a28;background:linear-gradient(180deg,#1a0a12,#0e050a);box-shadow:0 4px 20px rgba(0,0,0,.35)}
+.tabs{max-width:1320px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{position:relative;flex:none;font-size:13px;font-weight:600;color:var(--mut);padding:12px 14px;white-space:nowrap;transition:.15s;border-radius:8px 8px 0 0}
-.tab:hover{color:var(--ink);background:rgba(255,225,235,.04)}
-.tab.active{color:var(--crD)}
-.tab.active::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cr),var(--orange))}
-.tab .cnt{font-family:var(--m);font-size:10px;color:var(--cr);border:1px solid rgba(244,63,94,.45);border-radius:999px;padding:1px 6px;margin-left:6px}
+.tab{position:relative;flex:none;font-size:13.5px;font-weight:700;color:#c4a0ab;padding:11px 18px;white-space:nowrap;transition:.15s;border-radius:10px 10px 0 0;border:1px solid #3a1a24;border-bottom:none;background:rgba(40,12,20,.65)}
+.tab:hover{color:#fff0f3;background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.35)}
+.tab.active{color:#fff;background:linear-gradient(180deg,#4a1528,#241018);border-color:#e11d48;border-bottom-color:transparent;box-shadow:0 -3px 16px rgba(225,29,72,.28),inset 0 1px 0 rgba(251,113,133,.15)}
+.tab.active::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#f43f5e,#fb923c);box-shadow:0 0 14px rgba(244,63,94,.6)}
+.tab .cnt{font-family:var(--m);font-size:10px;color:#fb7185;border:1px solid rgba(244,63,94,.5);border-radius:999px;padding:1px 7px;margin-left:6px;background:rgba(225,29,72,.18)}
+.tab.active .cnt{color:#fff1f2;border-color:rgba(251,113,133,.7);background:rgba(225,29,72,.35)}
 .demo-banner{font-family:var(--m);font-size:10.5px;letter-spacing:.07em;text-align:center;color:var(--amber);background:linear-gradient(90deg,rgba(159,18,57,.4),rgba(251,191,36,.06),rgba(159,18,57,.4));border-bottom:1px solid rgba(244,63,94,.32);padding:8px 14px}
 .demo-banner a{color:var(--amber);text-decoration:underline;text-underline-offset:3px}
 #boot-error{max-width:900px;margin:20px auto;padding:14px 18px;border:1px solid var(--red);border-radius:12px;color:var(--red);font-size:13px;background:rgba(248,113,113,.08)}
@@ -143,12 +144,12 @@ main{max-width:1320px;margin:0 auto;padding:0 20px}
 .st-chip .dot{width:9px;height:9px;border-radius:3px;flex:none}
 .st-chip b{color:var(--ink);font-variant-numeric:tabular-nums}
 .st-chip small{color:var(--mut2);font-size:10.5px}
-.verdicts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
-.verdict{background:linear-gradient(165deg,#2a0f1a,#1c0810);border:1px solid var(--line);border-left:3px solid var(--acc,var(--cr));border-radius:14px;padding:16px;transition:.2s}
-.verdict:hover{transform:translateY(-2px)}
-.verdict .v-stat{font-size:21px;font-weight:800;color:var(--accTxt,var(--crD));font-variant-numeric:tabular-nums}
-.verdict h3{font-size:13.5px;font-weight:800;margin:6px 0 6px}
-.verdict p{font-size:12px;color:var(--mut)}
+.verdicts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.verdict{position:relative;background:linear-gradient(165deg,#3a1522,#1c0810);border:1px solid #6b2840;border-left:5px solid var(--acc,var(--cr));border-radius:14px;padding:20px 18px 18px;transition:.2s;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.verdict:hover{transform:translateY(-3px);border-color:#8a3450;box-shadow:0 10px 28px rgba(0,0,0,.42)}
+.verdict .v-stat{font-size:30px;font-weight:900;color:var(--accTxt,var(--crD));font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.05}
+.verdict h3{font-size:15px;font-weight:800;margin:10px 0 8px;color:#fff5f7;letter-spacing:-.01em}
+.verdict p{font-size:13px;color:#d4b0bb;line-height:1.55}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .hbar-row{display:grid;grid-template-columns:150px 1fr 104px;gap:10px;align-items:center;padding:5px 0}
 .hbar-name{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -442,8 +443,8 @@ footer{border-top:1px solid #33121e;margin-top:16px;padding:26px 20px 44px}
 <section class="panel" id="panel-obzor" role="tabpanel" aria-labelledby="tab-obzor" tabindex="-1">
   <div class="hero">
     <div class="eyebrow reveal">OZON · 24 БРЕНДА · 12 КАТЕГОРИЙ · ТОП-3 КОНКУРЕНТА · СРЕЗ 13.09.2026</div>
-    <h1 class="reveal" style="--d:.06s">Кто забирает <span class="g-red">вашу долю</span> —<br>и почему это <span class="g-amber">не всегда цена</span></h1>
-    <p class="lead reveal" style="--d:.12s">Наша цена против цены рынка, доля по каждому бренду и три конкурента, которые реально забирают деньги. Система отделяет ценовую проблему от проблемы карточки и продвижения и коротко отвечает: снижать, удерживать, повышать или вкладываться в показы.</p>
+    <h1 class="reveal" style="--d:.06s">Анализ конкурентов</h1>
+    <p class="lead reveal" style="--d:.12s">Наша цена против рынка, доля по брендам и три конкурента, которые реально забирают деньги. Отделяем ценовую проблему от карточки и продвижения: снижать, удерживать, повышать или вкладываться в показы.</p>
     <div class="hero-chips reveal" style="--d:.18s">
       <span class="chip"><b>5</b> автоматических рекомендаций</span>
       <span class="chip"><b>8</b> недель истории</span>
@@ -477,7 +478,7 @@ footer{border-top:1px solid #33121e;margin-top:16px;padding:26px 20px 44px}
     </div>
   </div>
 
-  <div class="sec-head reveal"><div class="eyebrow">КЛЮЧЕВЫЕ ВЫВОДЫ</div><h2>Что видно по срезу</h2></div>
+  <div class="sec-head reveal"><div class="eyebrow">ГЛАВНЫЕ ВЫВОДЫ</div><h2>Что видно по срезу</h2><p>Четыре сигнала, с которых начинается разговор с командой. Цифра — масштаб, ниже — что делать.</p></div>
   <div class="verdicts reveal" id="verdicts"></div>
 </section>
 
