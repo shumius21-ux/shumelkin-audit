@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0a0714">
 <meta name="description" content="Сезонность ассортимента Ozon: тепловая карта, профили спроса, календарь закупок, прогноз на 6 месяцев. Демо-система SHUMELKIN AUDIT.">
-<title>Сезонность ассортимента — SHUMELKIN AUDIT</title>
+<title>Анализ сезонности — SHUMELKIN AUDIT</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b39df2'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='36' font-weight='bold' text-anchor='middle' fill='%2317102b'%3ES%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -60,14 +60,15 @@ img,svg{display:block;max-width:100%}
 .cta{display:inline-flex;align-items:center;font-size:13px;font-weight:800;color:#17102b;background:linear-gradient(135deg,#cdb8ff,#8b7cf6);padding:9px 16px;border-radius:10px;box-shadow:0 4px 18px rgba(139,124,246,.35);transition:.2s;white-space:nowrap}
 .cta:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(139,124,246,.5)}
 .cta .short{display:none}
-.tabbar{border-top:1px solid #1c1430}
-.tabs{max-width:1320px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:0 14px;scrollbar-width:none}
+.tabbar{border-top:1px solid #2e2148;background:linear-gradient(180deg,#140e22,#0a0814);box-shadow:0 4px 20px rgba(0,0,0,.35)}
+.tabs{max-width:1320px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{position:relative;flex:none;font-size:13px;font-weight:600;color:var(--mut);padding:12px 14px;white-space:nowrap;transition:.15s;border-radius:8px 8px 0 0}
-.tab:hover{color:var(--ink);background:rgba(240,230,255,.04)}
-.tab.active{color:var(--lilacD)}
-.tab.active::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--vio2),var(--mag))}
-.tab .cnt{font-family:var(--m);font-size:10px;color:var(--vio2);border:1px solid rgba(139,124,246,.45);border-radius:999px;padding:1px 6px;margin-left:6px}
+.tab{position:relative;flex:none;font-size:13.5px;font-weight:700;color:#b0a0d0;padding:11px 18px;white-space:nowrap;transition:.15s;border-radius:10px 10px 0 0;border:1px solid #2a1e40;border-bottom:none;background:rgba(30,20,50,.65)}
+.tab:hover{color:#f3eefc;background:rgba(139,124,246,.12);border-color:rgba(139,124,246,.35)}
+.tab.active{color:#fff;background:linear-gradient(180deg,#2a1e48,#16102a);border-color:#8b7cf6;border-bottom-color:transparent;box-shadow:0 -3px 16px rgba(139,124,246,.28),inset 0 1px 0 rgba(196,181,253,.15)}
+.tab.active::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#8b7cf6,#e879f9);box-shadow:0 0 14px rgba(139,124,246,.6)}
+.tab .cnt{font-family:var(--m);font-size:10px;color:#c4b5fd;border:1px solid rgba(139,124,246,.5);border-radius:999px;padding:1px 7px;margin-left:6px;background:rgba(91,75,176,.18)}
+.tab.active .cnt{color:#f5f3ff;border-color:rgba(196,181,253,.7);background:rgba(139,124,246,.35)}
 .demo-banner{font-family:var(--m);font-size:10.5px;letter-spacing:.07em;text-align:center;color:var(--amber);background:linear-gradient(90deg,rgba(91,75,176,.28),rgba(251,191,36,.06),rgba(91,75,176,.28));border-bottom:1px solid rgba(139,124,246,.32);padding:8px 14px}
 .demo-banner a{color:var(--amber);text-decoration:underline;text-underline-offset:3px}
 #boot-error{max-width:900px;margin:20px auto;padding:14px 18px;border:1px solid var(--red);border-radius:12px;color:var(--red);font-size:13px;background:rgba(248,113,113,.08)}
@@ -135,12 +136,12 @@ main{max-width:1320px;margin:0 auto;padding:0 20px}
 .st-chip .dot{width:9px;height:9px;border-radius:3px;flex:none}
 .st-chip b{color:var(--ink);font-variant-numeric:tabular-nums}
 .st-chip small{color:var(--mut2);font-size:10.5px}
-.verdicts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
-.verdict{background:linear-gradient(165deg,#171129,#100c1e);border:1px solid var(--line);border-left:3px solid var(--acc,var(--vio2));border-radius:14px;padding:16px;transition:.2s}
-.verdict:hover{transform:translateY(-2px)}
-.verdict .v-stat{font-size:21px;font-weight:800;color:var(--accTxt,var(--lilacD));font-variant-numeric:tabular-nums}
-.verdict h3{font-size:13.5px;font-weight:800;margin:6px 0 6px}
-.verdict p{font-size:12px;color:var(--mut)}
+.verdicts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.verdict{background:linear-gradient(165deg,#1e1632,#120e22);border:1px solid #3a2e58;border-left:5px solid var(--acc,var(--vio2));border-radius:14px;padding:20px 18px 18px;transition:.2s;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.verdict:hover{transform:translateY(-3px);border-color:#4a3e70;box-shadow:0 10px 28px rgba(0,0,0,.42)}
+.verdict .v-stat{font-size:28px;font-weight:900;color:var(--accTxt,var(--lilacD));font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.05}
+.verdict h3{font-size:15px;font-weight:800;margin:10px 0 8px;color:#f5f0ff;letter-spacing:-.01em}
+.verdict p{font-size:13px;color:#c0b0d8;line-height:1.55}
 .hm-wrap{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
 .hm-controls{position:sticky;top:calc(var(--head-h) + 12px)}
 .ctl-group{margin-bottom:13px}
@@ -401,7 +402,7 @@ footer{border-top:1px solid #221838;margin-top:16px;padding:26px 20px 44px}
   <header class="site-head">
     <a class="brand" href="index.html" aria-label="SHUMELKIN AUDIT — на главную">
       <span class="brand-mark">S</span>
-      <span class="brand-text"><b>SHUMELKIN AUDIT</b><i>СЕЗОННОСТЬ АССОРТИМЕНТА</i></span>
+      <span class="brand-text"><b>SHUMELKIN AUDIT</b><i>АНАЛИЗ СЕЗОННОСТИ</i></span>
     </a>
     <nav class="head-nav" aria-label="Основная навигация">
       <span class="demo-chip">ДЕМО</span>
@@ -430,7 +431,7 @@ footer{border-top:1px solid #221838;margin-top:16px;padding:26px 20px 44px}
 <section class="panel" id="panel-obzor" role="tabpanel" aria-labelledby="tab-obzor" tabindex="-1">
   <div class="hero">
     <div class="eyebrow reveal">OZON · 1000 SKU · 40 КАТЕГОРИЙ · 17 МЕСЯЦЕВ ИСТОРИИ · СРЕЗ 05.11.2026</div>
-    <h1 class="reveal" style="--d:.06s">Когда товар <span class="g-lilac">продаётся</span>,<br>а когда <span class="g-blue">лежит</span></h1>
+    <h1 class="reveal" style="--d:.06s">Анализ сезонности</h1>
     <p class="lead reveal" style="--d:.12s">Половина ассортимента сезонная: пик приходится на два–три месяца года, остальное время карточка живёт в яме. Система отделяет сезонный спад от реальной потери спроса, считает замороженные в стоке деньги и показывает, когда закупать товар, чтобы успеть к пику.</p>
     <div class="hero-chips reveal" style="--d:.18s">
       <span class="chip"><b>6</b> профилей сезонности</span>
