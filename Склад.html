@@ -62,14 +62,15 @@ img,svg{display:block;max-width:100%}
 .cta{display:inline-flex;align-items:center;font-size:13px;font-weight:800;color:#201503;background:linear-gradient(135deg,#f7d364,#e2a72f);padding:9px 16px;border-radius:10px;box-shadow:0 4px 18px rgba(245,197,66,.3);transition:.2s;white-space:nowrap}
 .cta:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(245,197,66,.45)}
 .cta .short{display:none}
-.tabbar{border-top:1px solid #241b0c}
-.tabs{max-width:1320px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:0 14px;scrollbar-width:none}
+.tabbar{border-top:1px solid #3a2e14;background:linear-gradient(180deg,#1a1408,#0e0a04);box-shadow:0 4px 20px rgba(0,0,0,.35)}
+.tabs{max-width:1320px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{position:relative;flex:none;font-size:13px;font-weight:600;color:var(--mut);padding:12px 14px;white-space:nowrap;transition:.15s;border-radius:8px 8px 0 0}
-.tab:hover{color:var(--ink);background:rgba(255,240,200,.04)}
-.tab.active{color:var(--gold)}
-.tab.active::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--bronze))}
-.tab .cnt{font-family:var(--m);font-size:10px;color:var(--gold);border:1px solid rgba(245,197,66,.45);border-radius:999px;padding:1px 6px;margin-left:6px}
+.tab{position:relative;flex:none;font-size:13.5px;font-weight:700;color:#c4b08a;padding:11px 18px;white-space:nowrap;transition:.15s;border-radius:10px 10px 0 0;border:1px solid #3a2e14;border-bottom:none;background:rgba(40,30,12,.65)}
+.tab:hover{color:#f7f0df;background:rgba(245,197,66,.12);border-color:rgba(245,197,66,.35)}
+.tab.active{color:#fff;background:linear-gradient(180deg,#3a2e14,#1a1408);border-color:#f5c542;border-bottom-color:transparent;box-shadow:0 -3px 16px rgba(245,197,66,.28),inset 0 1px 0 rgba(252,211,77,.15)}
+.tab.active::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#f5c542,#d4a017);box-shadow:0 0 14px rgba(245,197,66,.6)}
+.tab .cnt{font-family:var(--m);font-size:10px;color:#f5c542;border:1px solid rgba(245,197,66,.5);border-radius:999px;padding:1px 7px;margin-left:6px;background:rgba(169,116,31,.18)}
+.tab.active .cnt{color:#fef9e7;border-color:rgba(252,211,77,.7);background:rgba(245,197,66,.35)}
 .demo-banner{font-family:var(--m);font-size:10.5px;letter-spacing:.07em;text-align:center;color:var(--amber);background:linear-gradient(90deg,rgba(169,116,31,.22),rgba(251,191,36,.06),rgba(169,116,31,.22));border-bottom:1px solid rgba(201,143,27,.3);padding:8px 14px}
 .demo-banner a{color:var(--amber);text-decoration:underline;text-underline-offset:3px}
 #boot-error{max-width:900px;margin:20px auto;padding:14px 18px;border:1px solid var(--red);border-radius:12px;color:var(--red);font-size:13px;background:rgba(248,113,113,.08)}
@@ -444,7 +445,7 @@ footer{border-top:1px solid #2a2010;margin-top:16px;padding:26px 20px 44px}
 <section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="-1">
   <div class="hero">
     <div class="eyebrow reveal">OZON · 720 SKU · 12 КАТЕГОРИЙ · 12 КЛАСТЕРОВ · СРЕЗ 07.12.2026</div>
-    <h1 class="reveal" style="--d:.06s">Где <span class="g-gold">лежат деньги</span> —<br>и сколько они <span class="g-fire">горят</span></h1>
+    <h1 class="reveal" style="--d:.06s">Склад и логистика</h1>
     <p class="lead reveal" style="--d:.12s">Склад и логистика одним экраном: сток в закупе, замороженные деньги, платное размещение, нелокальные продажи и календарь пополнения. Не таблица для расшифровки — список задач с суммами.</p>
     <div class="hero-chips reveal" style="--d:.18s">
       <span class="chip"><b>5</b> состояний стока</span>
