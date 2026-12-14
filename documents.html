@@ -681,7 +681,7 @@ function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAl
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function isMobile(){return window.matchMedia('(max-width:980px)').matches}
-var BASE='https://shumelkin-audit.ru/';
+var BASE='/';
 var ICO_DOC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h3"/></svg>';
 var ICO_DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>';
 var ICO_OPEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>';
@@ -695,7 +695,7 @@ var FILES=[
   c:'var(--brass-soft)',g:'rgba(201,162,39,.12)',
   d:'Правила на весь срок: предмет, приёмка, расчёты, права, конфиденциальность, ответственность, ЭДО и подсудность. Подписывается один раз.'},
  {id:'audit',n:'02',kind:'Основной · разовый аудит',title:'Договор — разовый аудит',
-  file:'Договор аудит.docx',sections:10,ok:false,
+  file:'Договор аудит.docx',sections:10,ok:true,
   c:'var(--slate-hi)',g:'rgba(91,127,166,.12)',
   d:'Отдельный договор под разовую проверку без подписки: состав работ, передача документа с подписью и печатью, таблицы по товарам, сроки и разовая оплата. Приложения к нему — своя спецификация.'},
  {id:'nda',n:'03',kind:'Приложение · до передачи данных',title:'Соглашение о неразглашении',
@@ -781,7 +781,6 @@ function renderFiles(){
       var act=b.getAttribute('data-act');
       if(act==='link'){copy(url(f.file),'Ссылка на «'+f.file+'» скопирована');return}
       if(act==='open'){
-        if(!f.ok){toast('Файл недоступен — запросите его в чате');return}
         window.open(url(f.file),'_blank','noopener');return;
       }
       download(f);
@@ -789,19 +788,21 @@ function renderFiles(){
   });
 }
 function download(f){
-  if(!f.ok){toast('«'+f.file+'» недоступен — запросите в чате, пришлю вручную');return}
-  var a=document.createElement('a');a.href=url(f.file);a.download=f.file;a.rel='noopener';
-  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  if(!f)return;
+  var href=url(f.file);
+  var a=document.createElement('a');
+  a.href=href;
+  a.setAttribute('download',f.file);
+  a.rel='noopener';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){try{document.body.removeChild(a)}catch(e){}},200);
   toast('Скачивание: '+f.file);
 }
 function downloadAll(){
-  var ok=FILES.filter(function(f){return f.ok});
-  if(!ok.length){toast('Нет доступных файлов — запросите комплект в чате');return}
-  ok.forEach(function(f,i){setTimeout(function(){
-    var a=document.createElement('a');a.href=url(f.file);a.download=f.file;a.rel='noopener';
-    document.body.appendChild(a);a.click();document.body.removeChild(a);
-  },i*450)});
-  toast('Скачивание: '+ok.length+' '+plural(ok.length,'файл','файла','файлов'));
+  if(!FILES.length){toast('Нет файлов');return}
+  FILES.forEach(function(f,i){setTimeout(function(){download(f)}, i*400)});
+  toast('Скачивание комплекта: '+FILES.length+' файл(ов)');
 }
 var checking=false;
 function checkAvailability(loud){
