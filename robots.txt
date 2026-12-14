@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /og-cover.html
+
+Sitemap: https://shumelkin-audit.ru/sitemap.xml
