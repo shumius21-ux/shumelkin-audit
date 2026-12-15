@@ -615,6 +615,57 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
   .kicker{font-size:10px;letter-spacing:.14em}
 }
 
+
+/* Back to top */
+#toTop{
+  position:fixed;right:18px;bottom:18px;z-index:95;
+  width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(180deg,#E8D7A8,#C4A35A);color:#12100A;
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 8px 24px rgba(196,163,90,.35);
+  opacity:0;pointer-events:none;transform:translateY(8px);
+  transition:opacity .25s, transform .25s;
+}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(196,163,90,.45)}
+#toTop svg{width:20px;height:20px}
+@media(max-width:860px){
+  #toTop{right:14px;bottom:14px;width:46px;height:46px}
+}
+
+
+/* Mobile hero visual */
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr!important}
+  .hero-visual{
+    order:-1;
+    margin:0 auto 8px;
+    max-width:min(100%,420px);
+    border-radius:18px!important;
+    aspect-ratio:16/12!important;
+  }
+  .hero-visual img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center top;
+  }
+  .hero-stat{
+    grid-template-columns:repeat(3,1fr)!important;
+    gap:6px!important;
+    left:10px!important;right:10px!important;bottom:10px!important;
+  }
+  .hero-stat div{padding:8px 4px!important}
+  .hero-stat b{font-size:14px!important}
+  .hero-stat span{font-size:9px!important;line-height:1.2}
+  .hero h1{margin-top:8px}
+}
+@media(max-width:480px){
+  .hero-visual{max-width:100%;aspect-ratio:4/3!important}
+  .hero-stat span{display:block}
+}
+
 </style>
 </head>
 <body>
@@ -700,8 +751,8 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
   <div class="wrap">
     <div class="rv">
       <div class="sec-label">01 · Демо</div>
-      <h2 class="sec-title serif">Откройте отчёт — как на рабочем сайте клиента</h2>
-      <p class="sec-lead">Пять рабочих демо. Те же формулировки и логика, что увидит директор с телефона: цифры, выводы, что сделать первым.</p>
+      <h2 class="sec-title serif">Откройте отчёт — как на вашем будущем рабочем сайте</h2>
+      <p class="sec-lead">Пять рабочих демо отчетов и один демо аудит. Те же формулировки и логика, что увидит директор с телефона: цифры, выводы, что сделать первым.</p>
     </div>
     <div class="demo-grid">
       <a class="demo-card rv" href="Воронка.html" data-goal="demo_open">
@@ -1022,7 +1073,7 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
           <tr><td>Обновление каждое утро без вашего участия</td><td class="n">—</td><td class="n">—</td><td class="own y">✓</td><td class="n">нужна настройка</td></tr>
           <tr><td>Фильтры и сценарии</td><td class="n">частично</td><td class="n">частично</td><td class="own y">✓</td><td class="y">✓</td></tr>
           <tr class="money"><td>Создание · разово</td><td>0 ₽</td><td>0 ₽</td><td class="own">от 55 000 ₽</td><td>от 500 000 ₽</td></tr>
-          <tr class="money"><td>Ежемесячно</td><td>от 100 000 ₽</td><td>от 100 000 ₽</td><td class="own">от 45 000 ₽</td><td>от 100 000 ₽</td></tr>
+          <tr class="money"><td>Ежемесячно</td><td>от 100 000 ₽<br><small style="color:var(--dim);font-weight:400">зарплата аналитика</small></td><td>от 100 000 ₽<br><small style="color:var(--dim);font-weight:400">зарплата аналитика</small></td><td class="own">от 45 000 ₽</td><td>от 100 000 ₽<br><small style="color:var(--dim);font-weight:400">программисты / поддержка</small></td></tr>
         </tbody>
       </table>
     </div>
@@ -1417,6 +1468,28 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
   box.innerHTML=FAQ.map(function(item,i){
     return '<details class="fq"'+(i<3?' open':'')+'><summary>'+item[0]+'</summary><div class="fq-a">'+item[1]+'</div></details>';
   }).join('');
+})();
+</script>
+
+
+<button type="button" id="toTop" aria-label="Наверх">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+
+<script>
+(function(){
+  var btn=document.getElementById('toTop');
+  if(!btn) return;
+  function tick(){
+    var y=window.pageYOffset||0;
+    btn.classList.toggle('show', y>400);
+  }
+  window.addEventListener('scroll', tick, {passive:true});
+  tick();
+  btn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
 })();
 </script>
 
