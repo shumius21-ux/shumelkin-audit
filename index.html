@@ -630,8 +630,10 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
 #toTop.show{opacity:1;pointer-events:auto;transform:none}
 #toTop:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(196,163,90,.45)}
 #toTop svg{width:20px;height:20px}
+/* На мобилке — над кнопкой контактов, не поверх */
 @media(max-width:860px){
-  #toTop{right:14px;bottom:14px;width:46px;height:46px}
+  #toTop{right:14px;bottom:76px;width:46px;height:46px}
+  .fab{right:14px;bottom:14px;z-index:94}
 }
 
 
