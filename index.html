@@ -668,6 +668,34 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
   .hero-stat span{display:block}
 }
 
+
+.t-list li.yes:before, .t-list li.no:before{
+  content:""; display:inline-block; width:18px; height:18px; margin-right:10px;
+  border-radius:50%; flex:none; vertical-align:-3px;
+  background-size:12px 12px; background-repeat:no-repeat; background-position:center;
+}
+.t-list li.yes:before{
+  background-color:rgba(196,163,90,.15);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C4A35A' stroke-width='2.5'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E");
+}
+.t-list li.no:before{
+  background-color:rgba(180,84,76,.15);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B4544C' stroke-width='2.5'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+}
+.t-list li.yes, .t-list li.no{display:flex;align-items:flex-start;gap:0}
+.t-list li.no{color:var(--dim)}
+/* if list already has checkmarks via other means, hide duplicate */
+.t-list li.yes svg, .t-list li.no svg{display:none}
+
+.audit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+@media(max-width:900px){.audit-grid{grid-template-columns:1fr}}
+.audit-card{
+  padding:24px;border-radius:20px;border:1px solid var(--line);
+  background:rgba(14,14,14,.75);
+}
+.audit-n{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin-bottom:10px}
+.audit-card h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.audit-card p{font-size:14px;color:var(--muted);line-height:1.6}
 </style>
 </head>
 <body>
@@ -886,12 +914,12 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
         <div class="t-price">70 000 <small>₽ / мес</small></div>
         <div class="t-note">Создание сайта от 90 000 ₽ · всё включено</div>
         <ul class="t-list">
-          <li>Все 6 отчётов</li>
-          <li>Автообновление каждое утро</li>
-          <li>Прямая связь с площадками</li>
-          <li>Приоритетный чат и обучение команды</li>
-          <li>Сайт с вашим логотипом</li>
-          <li>Первый месяц −30%</li>
+          <li class="yes">Все 6 отчётов</li>
+          <li class="yes">Автообновление каждое утро</li>
+          <li class="yes">Прямая связь с площадками</li>
+          <li class="yes">Приоритетный чат и обучение команды</li>
+          <li class="yes">Сайт с вашим логотипом</li>
+          <li class="yes">Первый месяц −30%</li>
         </ul>
         <a class="btn btn-gold" href="#cta" data-goal="tariff_calc_key">Обсудить этот тариф</a>
       </article>
@@ -901,11 +929,13 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
         <div class="t-price">45 000 <small>₽ / мес</small></div>
         <div class="t-note">Создание сайта от 55 000 ₽ · файлы раз в неделю</div>
         <ul class="t-list">
-          <li>3 отчёта на выбор</li>
-          <li>Обновление по вашим файлам</li>
-          <li>Выводы и рекомендации</li>
-          <li>Сайт с вашим логотипом</li>
-          <li>Первый месяц −30%</li>
+          <li class="yes">3 отчёта на выбор</li>
+          <li class="yes">Обновление по вашим файлам</li>
+          <li class="yes">Выводы и рекомендации</li>
+          <li class="yes">Чат поддержки</li>
+          <li class="no">Автообновление каждое утро</li>
+          <li class="yes">Сайт с вашим логотипом</li>
+          <li class="yes">Первый месяц −30%</li>
         </ul>
         <a class="btn btn-ghost" href="#cta" data-goal="tariff_calc_base">Обсудить этот тариф</a>
       </article>
@@ -929,7 +959,7 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
 <section id="process">
   <div class="wrap">
     <div class="rv">
-      <div class="sec-label">08 · Внедрение</div>
+      <div class="sec-label">06 · Внедрение</div>
       <h2 class="sec-title serif">Запуск за 5–10 рабочих дней</h2>
       <p class="sec-lead">От вас нужен минимум: пример файла с данными и понимание, какие решения вы принимаете по цифрам. Остальное — на нашей стороне.</p>
     </div>
@@ -954,10 +984,43 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
 </section>
 
 
+
+<section id="audit-info">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-label">07 · Разовый аудит</div>
+      <h2 class="sec-title serif">Аудит: проверка без подписки</h2>
+      <p class="sec-lead">Один раз разбираем ваши товары и прибыль. На выходе — PDF с выводами, графиками, подписью и печатью плюс таблицы Excel. Без сайта и без обязательств по месяцам.</p>
+    </div>
+    <div class="audit-grid">
+      <article class="audit-card rv">
+        <div class="audit-n">01</div>
+        <h3>Документ с подписью и печатью</h3>
+        <p>Главное для директора, где теряются деньги, графики и план на 30 / 60 / 90 дней. Можно распечатать, приложить к договору, показать банку или партнёрам.</p>
+      </article>
+      <article class="audit-card rv">
+        <div class="audit-n">02</div>
+        <h3>Таблицы Excel по товарам</h3>
+        <p>Прибыль по каждому SKU, путь покупателя, список убытков, цены рядом с конкурентами, остатки и реклама — в привычном формате для команды.</p>
+      </article>
+      <article class="audit-card rv">
+        <div class="audit-n">03</div>
+        <h3>Зачёт в подписку</h3>
+        <p>Если в течение 30 дней после аудита запускаете сайт с отчётами — стоимость аудита вычитается из цены создания сайта.</p>
+      </article>
+    </div>
+    <div class="rv" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn btn-gold" href="#cta" data-goal="audit_calc">Заказать аудит</a>
+      <a class="btn btn-ghost" href="Formaschool-Audit.html" data-goal="demo_open">Смотреть демо-аудит</a>
+      <a class="btn btn-line" href="#calc">Рассчитать стоимость</a>
+    </div>
+  </div>
+</section>
+
 <section id="calc">
   <div class="wrap">
     <div class="rv">
-      <div class="sec-label">09 · Калькулятор</div>
+      <div class="sec-label">08 · Калькулятор</div>
       <h2 class="sec-title serif">Расчёт под ваш объём</h2>
       <p class="sec-lead">Каждая строка видна: тариф, масштаб, площадки, доп. отчёты и скидки. Без «от и до» в одной цифре.</p>
     </div>
@@ -1044,6 +1107,7 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
         <div class="calc-actions">
           <a class="btn btn-gold" href="#cta" data-goal="calc_copy">Обсудить этот расчёт</a>
           <button class="btn btn-ghost" type="button" id="cCopy" data-goal="calc_copy">Скопировать</button>
+          <button class="btn btn-ghost" type="button" id="cPrint" data-goal="calc_print">Печать</button>
         </div>
         <div class="calc-hint" id="outHint" hidden></div>
       </div>
@@ -1054,7 +1118,7 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
 <section id="compare">
   <div class="wrap">
     <div class="rv">
-      <div class="sec-label">06 · Сравнение</div>
+      <div class="sec-label">09 · Сравнение</div>
       <h2 class="sec-title serif">Что выбирают вместо нас</h2>
       <p class="sec-lead">Честное сравнение с Excel, таблицей по ссылке и тяжёлой BI-системой.</p>
     </div>
@@ -1086,7 +1150,7 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
 <section id="security">
   <div class="wrap">
     <div class="rv">
-      <div class="sec-label">07 · Конфиденциальность</div>
+      <div class="sec-label">10 · Конфиденциальность</div>
       <h2 class="sec-title serif">Где живут ваши цифры</h2>
       <p class="sec-lead">Ответ не в обещаниях, а в трёх вариантах размещения. Демо и рабочие данные клиентов разделены.</p>
     </div>
@@ -1131,7 +1195,7 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
 <section id="faq">
   <div class="wrap">
     <div class="rv">
-      <div class="sec-label">10 · Вопросы</div>
+      <div class="sec-label">11 · Вопросы</div>
       <h2 class="sec-title serif">Коротко и по делу</h2>
       <p class="sec-lead">Ответы на вопросы, которые чаще всего задают до запуска.</p>
     </div>
@@ -1144,7 +1208,7 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
   <div class="wrap">
     <div class="docs-row">
       <div class="doc-card rv">
-        <div class="sec-label" style="margin-bottom:10px">Договоры</div>
+        <div class="sec-label" style="margin-bottom:10px">12 · Договоры</div>
         <h3 class="serif">Документы открыты до разговора</h3>
         <p>Договор основной, договор на аудит, NDA и спецификация. Скачайте и прочитайте заранее — в переписке останутся только правки по существу.</p>
         <a class="btn btn-ghost" href="documents.html">Перейти к договорам →</a>
@@ -1443,6 +1507,15 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
       else { var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
       this.textContent='Скопировано';
       var btn=this; setTimeout(function(){btn.textContent='Скопировать'},1600);
+    });
+    if($('cPrint')) $('cPrint').addEventListener('click',function(){
+      var t=window.__calcText||'';
+      var w=window.open('','_blank');
+      if(!w){ window.print(); return; }
+      w.document.write('<!doctype html><title>Расчёт · Shumelkin Audit</title><pre style="font:14px/1.55 system-ui,sans-serif;white-space:pre-wrap;padding:28px;max-width:720px">'+String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre>');
+      w.document.close();
+      w.focus();
+      setTimeout(function(){ try{ w.print(); }catch(e){} }, 250);
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){bind();render()});
