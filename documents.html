@@ -18,15 +18,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Golos+Text:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0E1116; --ink2:#12161C;
-  --surface:#161A20; --surface2:#1C2129; --surface3:#232935;
-  --line:#272D37; --line2:#343C4A;
-  --text:#E9E7E2; --white:#FFFFFF; --muted:#A6A39C; --dim:#8B8983;
-  --brass:#C9A227; --brass-soft:#D9BC5E; --brass-hi:#F0D48A; --sand:#C2A878;
+  --ink:#050505; --ink2:#0A0A0A;
+  --surface:#111111; --surface2:#161616; --surface3:#1C1C1C;
+  --line:#222222; --line2:#2E2E2E;
+  --text:#F2F0EA; --white:#FFFFFF; --muted:#9A9690; --dim:#6F6C67;
+  --brass:#C4A35A; --brass-soft:#D4BC7D; --brass-hi:#E8D7A8; --sand:#B8A57A;
   --teal:#3E8E8A; --teal-hi:#6FC7C2; --slate:#5B7FA6; --slate-hi:#8FB3D9; --sage:#6F9E6B; --sage-hi:#9FD497;
-  --brick:#B4544C; --brick-hi:#D08A82; --amber:#E0A32E; --plum:#8A6E9E; --plum-hi:#B79ACB; --steel:#6E7681;
-  --tg:#29A9EB; --tg-hi:#7FD0F7; --max:#8B5CF6; --max-hi:#C4B5FD;
-  --paper:#F2EEE4; --paper-ink:#20242C; --stamp:#3E63B4;
+  --brick:#B4544C; --amber:#E0A32E; --plum:#8A6E9E; --steel:#6E7681;
+  --oz:#005BFF; --oz-hi:#5C9BFF;
+  --wb:#CB11AB; --wb-hi:#F062D0;
+  --ym:#FFCC00; --ym-hi:#FFE066;
+  --tg:#29A9EB; --tg-hi:#7FD0F7;
+  --max:#8B5CF6; --max-hi:#C4B5FD;
   --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
   --sans:'Golos Text','Inter',-apple-system,'Segoe UI',Arial,sans-serif;
   --mono:'IBM Plex Mono',Consolas,'Courier New',monospace;
@@ -35,7 +38,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scrollbar-color:var(--brass) var(--ink);scrollbar-width:thin}
-body{background:var(--ink);color:var(--text);font:400 15px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:#050505;color:var(--text);font:400 15px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 ::-webkit-scrollbar{width:11px;height:11px}
 ::-webkit-scrollbar-track{background:var(--ink2)}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--sand),var(--brass));border-radius:7px;border:3px solid var(--ink)}
@@ -111,7 +114,7 @@ header.scrolled{border-bottom-color:var(--line2);box-shadow:0 10px 34px rgba(0,0
 .mpanel .navcta{margin-top:8px;text-align:center;color:#12100A}
 
 main{padding-top:0}
-.ticker{margin-top:var(--nav);border-bottom:1px solid var(--line);background:rgba(18,22,28,.7);overflow:hidden;position:relative}
+.ticker{display:none!important;margin-top:var(--nav);border-bottom:1px solid var(--line);background:rgba(18,22,28,.7);overflow:hidden;position:relative}
 .ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:70px;z-index:2;pointer-events:none}
 .ticker::before{left:0;background:linear-gradient(90deg,var(--ink),transparent)}
 .ticker::after{right:0;background:linear-gradient(-90deg,var(--ink),transparent)}
@@ -343,7 +346,7 @@ footer{border-top:1px solid var(--line);padding:22px 0}
   .sm{padding:8px 12px;font-size:12px}
   .links,.navcta.desk{display:none}
   .burger{display:block}
-  .ticker{display:none}
+  .ticker{display:none!important;display:none}
   main{padding-top:var(--nav)}
   .bs{display:block}
   .mnav{display:block;position:sticky;top:var(--nav);z-index:95;background:rgba(14,17,22,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
@@ -437,6 +440,240 @@ footer{border-top:1px solid var(--line);padding:22px 0}
   .fq-a{max-height:none!important}
   .fcard::after{display:none}
 }
+
+/* ========== PREMIUM DOCS (match cinematic) ========== */
+html{scrollbar-color:var(--brass) #050505}
+body{
+  background:#050505!important;
+  color:var(--text);
+  letter-spacing:.01em;
+}
+.header, #header, .nav{
+  background:rgba(5,5,5,.88)!important;
+  backdrop-filter:blur(18px)!important;
+  border-bottom:1px solid rgba(255,255,255,.1)!important;
+  box-shadow:none!important;
+}
+.logo, .brand-mark, .mark{
+  background:linear-gradient(145deg,#F0E0A8,#C4A35A)!important;
+  color:#0A0906!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 4px 14px rgba(196,163,90,.3)!important;
+}
+h1, .h1, .hero h1, #top h1{
+  font-family:var(--serif)!important;
+  font-weight:500!important;
+  letter-spacing:-.02em!important;
+  color:#FAFAF7!important;
+}
+h2, .head h2{
+  font-family:var(--serif)!important;
+  font-weight:500!important;
+  letter-spacing:-.015em!important;
+}
+.lead, .hero .lead, #top .lead{color:rgba(242,240,234,.62)!important}
+.snum, .eyebrow, .kicker{
+  font-size:11px!important;
+  letter-spacing:.18em!important;
+  text-transform:uppercase!important;
+  color:var(--brass-soft)!important;
+}
+.btn, button.btn, a.btn{
+  border-radius:999px!important;
+  font-weight:600!important;
+  letter-spacing:.02em!important;
+  box-shadow:none!important;
+  transition:transform .2s, box-shadow .2s, background .2s, border-color .2s!important;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.bp, .btn.primary, a.btn.bp, button.btn.bp, .btn-gold{
+  background:linear-gradient(180deg,#E8D7A8,#C4A35A)!important;
+  color:#12100A!important;
+  border:1px solid rgba(255,255,255,.15)!important;
+  box-shadow:0 6px 22px rgba(196,163,90,.28)!important;
+}
+.btn.bg, .btn.ghost, a.btn.bg{
+  background:transparent!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  color:rgba(242,240,234,.88)!important;
+}
+.fcard, .card, .file-card, .stackcard, .doc-card, [class*="fcard"]{
+  background:rgba(14,14,14,.85)!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  border-radius:20px!important;
+  box-shadow:none!important;
+}
+.fcard:hover, .card:hover{
+  border-color:rgba(212,188,125,.25)!important;
+}
+.ticker, #tick, .tick{
+  border-color:rgba(255,255,255,.06)!important;
+  background:rgba(0,0,0,.4)!important;
+  font-size:11px!important;
+  letter-spacing:.12em!important;
+}
+#progress, .progress{
+  height:2px!important;
+  background:linear-gradient(90deg,var(--brass),var(--brass-hi))!important;
+}
+.fq, .faq .fq, details.fq{
+  border-radius:16px!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  background:rgba(14,14,14,.8)!important;
+}
+.contact, .contacts .card, #contacts .card, .cbox{
+  border-radius:20px!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  background:rgba(14,14,14,.85)!important;
+}
+.wrap{max-width:1180px!important}
+section{padding-top:clamp(48px,6vw,80px)!important;padding-bottom:clamp(48px,6vw,80px)!important}
+.bg-aurora .au, .au{opacity:.18!important;filter:blur(110px)!important}
+.bg-grid{opacity:.15!important}
+footer, .footer{border-top:1px solid rgba(255,255,255,.06)!important;color:rgba(242,240,234,.4)!important}
+#toTop, .toTop{
+  background:linear-gradient(180deg,#E8D7A8,#C4A35A)!important;
+  color:#12100A!important;
+  border-radius:50%!important;
+}
+/* File action buttons */
+.fcard .btn, .file-card .btn{border-radius:12px!important}
+.status, .chip, .badge{
+  border-radius:999px!important;
+  border:1px solid rgba(255,255,255,.1)!important;
+  background:rgba(255,255,255,.03)!important;
+}
+@media(max-width:860px){
+  .fcard, .card{border-radius:16px!important}
+}
+
+
+/* Contacts match main */
+.docs-contacts{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:16px;
+}
+@media(max-width:800px){.docs-contacts{grid-template-columns:1fr}}
+.dc-card{
+  padding:28px;border-radius:22px;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(14,14,14,.85);
+}
+.dc-card:not(.muted){
+  border-color:rgba(196,163,90,.22);
+  background:
+    radial-gradient(ellipse at 30% 0%, rgba(196,163,90,.1), transparent 55%),
+    rgba(12,12,12,.9);
+}
+.dc-label{
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--brass-soft);margin-bottom:10px;
+}
+.dc-card h3{
+  font-family:var(--serif);font-size:22px;font-weight:500;margin:0 0 10px;color:#FAFAF7;
+}
+.dc-card p{color:rgba(242,240,234,.62);font-size:14px;margin:0 0 20px;line-height:1.6}
+.cta-acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn-tg{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;
+  background:#229ED9;color:#fff!important;text-decoration:none;border:none;
+}
+.btn-tg:hover{box-shadow:0 8px 24px rgba(34,158,217,.3);color:#fff!important}
+.btn-max{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;
+  background:#7C5CFC;color:#fff!important;text-decoration:none;border:none;
+}
+.btn-max:hover{box-shadow:0 8px 24px rgba(124,92,252,.3);color:#fff!important}
+.btn-ghost{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;
+  border:1px solid rgba(255,255,255,.14);background:transparent;color:rgba(242,240,234,.9)!important;text-decoration:none;
+}
+.btn-ghost:hover{border-color:rgba(196,163,90,.35);color:#fff!important}
+
+
+/* Premium hero rays + spacing */
+#top, section#top, .hero-top{
+  position:relative;
+  padding-top:clamp(48px,8vw,88px)!important;
+  padding-bottom:clamp(40px,6vw,64px)!important;
+  overflow:hidden;
+}
+#top:before{
+  content:"";
+  position:absolute;
+  inset:-20% -10% auto -10%;
+  height:120%;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(ellipse 55% 45% at 18% 20%, rgba(196,163,90,.18), transparent 60%),
+    radial-gradient(ellipse 40% 35% at 72% 8%, rgba(196,163,90,.12), transparent 55%),
+    radial-gradient(ellipse 30% 25% at 50% 0%, rgba(232,215,168,.08), transparent 50%),
+    linear-gradient(180deg, rgba(196,163,90,.04), transparent 40%);
+}
+#top:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:
+    conic-gradient(from 200deg at 50% -10%, transparent 0deg, rgba(196,163,90,.07) 25deg, transparent 55deg, transparent 140deg, rgba(196,163,90,.05) 165deg, transparent 200deg),
+    radial-gradient(ellipse 80% 50% at 50% -5%, rgba(255,255,255,.04), transparent 55%);
+  mix-blend-mode:screen;
+  opacity:.9;
+}
+#top > .wrap{
+  position:relative;
+  z-index:1;
+  padding-top:12px;
+}
+/* Порядок подписания — премиум outline */
+.hact a.btn.bg[href="#order"],
+a.btn.bg[href="#order"]{
+  background:rgba(196,163,90,.1)!important;
+  border:1px solid rgba(196,163,90,.45)!important;
+  color:#E8D7A8!important;
+  font-weight:600!important;
+  box-shadow:0 0 0 1px rgba(196,163,90,.08), 0 8px 24px rgba(196,163,90,.12)!important;
+}
+.hact a.btn.bg[href="#order"]:hover,
+a.btn.bg[href="#order"]:hover{
+  background:rgba(196,163,90,.18)!important;
+  border-color:rgba(232,215,168,.6)!important;
+  color:#F5E9C0!important;
+  transform:translateY(-1px);
+}
+/* body ambient */
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(ellipse 50% 30% at 80% 0%, rgba(196,163,90,.06), transparent 60%),
+    radial-gradient(ellipse 40% 25% at 10% 40%, rgba(196,163,90,.04), transparent 55%);
+}
+main, .header, footer{position:relative;z-index:1}
+
+
+.btn-order{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:999px;font-size:14px;font-weight:700;
+  background:linear-gradient(180deg, rgba(232,215,168,.16), rgba(196,163,90,.1))!important;
+  border:1px solid rgba(196,163,90,.5)!important;
+  color:#E8D7A8!important;
+  box-shadow:0 6px 20px rgba(196,163,90,.15)!important;
+  text-decoration:none;
+}
+.btn-order:hover{
+  background:linear-gradient(180deg, rgba(232,215,168,.28), rgba(196,163,90,.18))!important;
+  border-color:rgba(232,215,168,.7)!important;
+  color:#FFF6D6!important;
+  transform:translateY(-1px);
+}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -492,8 +729,7 @@ footer{border-top:1px solid var(--line);padding:22px 0}
   <a href="index.html#tariffs">Тарифы на аналитику</a>
   <a class="navcta" href="index.html#cta">Обсудить запуск</a>
 </div>
-
-<div class="ticker" aria-hidden="true"><div class="tk-track" id="tick"></div></div>
+</div>
 
 <main>
 <nav class="mnav" id="mnav" aria-label="Навигация по разделам">
@@ -508,7 +744,7 @@ footer{border-top:1px solid var(--line);padding:22px 0}
 
 <!-- HERO -->
 <section id="top">
-  <div class="wrap">
+  <div class="wrap" style="padding-top:28px">
     <div class="rv in" style="max-width:820px">
       <div class="eyebrow"><i></i>Правовая база · открыто до разговора</div>
       <h1>Договоры и документы</h1>
@@ -521,7 +757,7 @@ footer{border-top:1px solid var(--line);padding:22px 0}
       </div>
       <div class="hact">
         <button class="btn bp" id="dlAllTop" type="button" data-goal="doc_download_all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Скачать все файлы</button>
-        <a class="btn bg" href="#order">Порядок подписания</a>
+        <a class="btn btn-order" href="#order">Порядок подписания</a>
         <a class="btn btg" href="https://t.me/eshumelkin" target="_blank" rel="noopener" data-goal="click_telegram">Задать вопрос<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
       </div>
       <p class="note">Файлы в корне сайта. Если скачивание не сработало — напишите в чат, пришлю вручную в течение дня.</p>
@@ -625,33 +861,27 @@ footer{border-top:1px solid var(--line);padding:22px 0}
     <div class="head rv">
       <div class="snum">04 · Контакты</div>
       <h2>Обсудить документы</h2>
-      <p class="lead">Правки под вашу юридическую службу обсуждаем письменно: в чате остаётся история согласований, и её можно переслать коллегам. Созвоны не проводим — так быстрее и без потери договорённостей.</p>
+      <p class="lead">Правки под вашу юридическую службу обсуждаем письменно: в чате остаётся история согласований. Можно начать с одного экрана на ваших данных — до договора.</p>
     </div>
-    <div class="cta rv">
-      <h2>Начнём с одного экрана на ваших данных</h2>
-      <p>Пришлите обычный файл из личного кабинета — соберём первый экран бесплатно, до всякого договора. Для передачи данных подписываем пакет «договор + NDA», дальше решаете: разовый аудит или сайт целиком.</p>
-      <div class="cta-acts">
-        <a class="btn btg" href="https://t.me/eshumelkin" target="_blank" rel="noopener">Написать в Telegram<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
-        <a class="btn bmax" href="https://max.ru/u/f9LHodD0cOIizzkNhjfJLysa5zk-ArDQZLKNidsNir-jQ0Nqka00VqnQEH0" target="_blank" rel="noopener" data-goal="click_max">Написать в MAX<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></a>
-        <a class="btn bg" href="tel:+79289674145" data-goal="click_phone">+7 928 967-41-45</a>
-        <a class="btn bg" href="mailto:super_shume@mail.ru?subject=Договоры%20и%20документы" data-goal="click_mail">Написать на почту</a>
+    <div class="docs-contacts rv">
+      <div class="dc-card">
+        <div class="dc-label">Контакт</div>
+        <h3>Обсудить запуск</h3>
+        <p>Напишите в мессенджер или на почту. Можно начать с одного экрана на ваших данных — до договора.</p>
+        <div class="cta-acts">
+          <a class="btn btn-tg" href="https://t.me/eshumelkin" target="_blank" rel="noopener" data-goal="click_telegram">Telegram</a>
+          <a class="btn btn-max" href="https://max.ru/u/f9LHodD0cOIizzkNhjfJLysa5zk-ArDQZLKNidsNir-jQ0Nqka00VqnQEH0" target="_blank" rel="noopener" data-goal="click_max">MAX</a>
+          <a class="btn btn-ghost" href="tel:+79289674145" data-goal="click_phone">+7 928 967-41-45</a>
+          <a class="btn btn-ghost" href="mailto:super_shume@mail.ru?subject=%D0%94%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D1%8B%20Shumelkin%20Audit" data-goal="click_mail">Почта</a>
+        </div>
+      </div>
+      <div class="dc-card muted">
+        <div class="dc-label">Главная</div>
+        <h3>Вернуться на сайт</h3>
+        <p>Тарифы, демо-отчёты, калькулятор и описание аудита — на основной странице.</p>
+        <a class="btn btn-ghost" href="index.html">На главную →</a>
       </div>
     </div>
-    <div class="contacts">
-      <a class="cc rv" href="mailto:super_shume@mail.ru" style="--cca:var(--brass);--cg:rgba(201,162,39,.14)" data-goal="click_mail">
-        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
-        <span class="ccl">Почта</span><span class="ccv">super_shume@mail.ru</span></a>
-      <a class="cc rv" href="https://t.me/eshumelkin" target="_blank" rel="noopener" style="--cca:var(--tg);--cg:rgba(41,169,235,.16)" data-goal="click_telegram">
-        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-        <span class="ccl">Telegram</span><span class="ccv">@eshumelkin</span></a>
-      <a class="cc rv" href="tel:+79289674145" style="--cca:var(--sand);--cg:rgba(194,168,120,.14)" data-goal="click_phone">
-        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-        <span class="ccl">Телефон</span><span class="ccv">+7 928 967-41-45</span></a>
-      <a class="cc rv" href="https://max.ru/u/f9LHodD0cOIizzkNhjfJLysa5zk-ArDQZLKNidsNir-jQ0Nqka00VqnQEH0" target="_blank" rel="noopener" style="--cca:var(--max-hi);--cg:rgba(139,92,246,.2)" data-goal="click_max">
-        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
-        <span class="ccl">MAX · мессенджер</span><span class="ccv">Написать в MAX</span></a>
-    </div>
-    <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>На главную · тарифы, аудит и демо-отчёты</a>
   </div>
 </section>
 </main>
@@ -750,7 +980,6 @@ function plural(n,a,b,c){var m=n%100,k=n%10;if(m>10&&m<20)return c;if(k===1)retu
    ['ЭДО И СКАНЫ','РАВНОЗНАЧНЫ БУМАГЕ','t'],['ПРЕТЕНЗИЯ','ОТВЕТ 10 РАБОЧИХ ДНЕЙ',''],['ПОДСУДНОСТЬ','АРБИТРАЖ РОСТОВСКОЙ ОБЛ.','s'],
    ['ВЫХОД','ЗА 30 КАЛЕНДАРНЫХ ДНЕЙ',''],['НДС','НЕ ОБЛАГАЕТСЯ · УСН','t'],['ЗАКАЗЧИКИ','ЮРЛИЦА И ИП','']];
   var g='<div class="tkg">'+items.map(function(x){return '<span class="tk">'+x[0]+' <b class="'+(x[2]||'')+'">'+x[1]+'</b><span class="d">◆</span></span>'}).join('')+'</div>';
-  id('tick').innerHTML=g+g;
 })();
 
 /* ---------- комплект ---------- */
