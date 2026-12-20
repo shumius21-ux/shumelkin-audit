@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Аудит и аналитика продаж на маркетплейсах · Shumelkin Audit</title>
-<meta name="description" content="Разовый аудит от 15 000 ₽ или личный сайт с аналитикой: Базовый от 45 000 ₽/мес, Под ключ от 70 000 ₽/мес. Директор за 30 секунд видит, где теряются деньги.">
+<meta name="description" content="Разовый аудит от 15 000 ₽ или личный сайт с аналитикой: Базовый от 35 000 ₽/мес, Под ключ от 70 000 ₽/мес. Директор за 30 секунд видит, где теряются деньги.">
 <link rel="canonical" href="https://shumelkin-audit.ru/">
 <meta name="theme-color" content="#050505">
 <meta property="og:title" content="Shumelkin Audit · Аналитика для бизнеса">
@@ -600,6 +600,20 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
   .split-media{order:-1}
   .t-card{padding:20px}
   .t-price{font-size:28px}
+  .t-list li{align-items:flex-start!important;line-height:1.4}
+  .offer{flex-direction:column;align-items:stretch;gap:8px}
+  .offer-price{white-space:normal}
+  .offer:hover,.t-card:hover,.demo-card:hover{transform:none}
+  .calc-actions,.cta-acts,.hact{flex-direction:column}
+  .calc-actions .btn,.cta-acts .btn,.hact .btn{width:100%}
+  .seg button{flex:1 1 calc(50% - 6px);min-height:44px;padding:10px 8px;font-size:13px}
+  .breakdown li{align-items:flex-start}
+  .breakdown li span:first-child{min-width:0}
+  .compare-wrap{-webkit-overflow-scrolling:touch}
+  .foot{flex-direction:column;align-items:flex-start}
+  .step,.pipe-card,.sec-card,.audit-card,.doc-card,.cta-card,.calc-panel,.calc-result{padding:18px}
+  .demo-nav button{min-height:48px}
+  .fq summary{min-height:48px}
   .calc-result{position:static!important;margin-top:12px}
   .compare-wrap{border-radius:16px;margin:0 -4px}
   table.compare{font-size:12px;min-width:560px}
@@ -776,6 +790,16 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
   background-color:rgba(180,84,76,.16)!important;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E7A39C' stroke-width='2.6'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")!important;
 }
+.t-card.featured .t-list li.win{color:#F7F1DE;font-weight:600}
+.t-card.featured .t-list li.win:before{
+  background-color:rgba(232,215,168,.28)!important;
+  box-shadow:0 0 0 4px rgba(196,163,90,.2), 0 0 14px rgba(232,215,168,.65);
+  animation:checkGlow 2.2s ease-in-out infinite;
+}
+@keyframes checkGlow{
+  0%,100%{box-shadow:0 0 0 3px rgba(196,163,90,.16), 0 0 8px rgba(232,215,168,.4)}
+  50%{box-shadow:0 0 0 6px rgba(196,163,90,.28), 0 0 18px rgba(232,215,168,.85)}
+}
 
 
 .photo-sec{position:relative;overflow:hidden}
@@ -879,7 +903,7 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
               <div class="offer-h">Аналитика по подписке</div>
               <div class="offer-p">Личный сайт с наглядными отчётами. Открыли с телефона — сразу видно, что делать. Первый месяц скидка −30%.</div>
             </div>
-            <div class="offer-price">от 45 000 ₽/мес</div>
+            <div class="offer-price">от 35 000 ₽/мес</div>
           </div>
         </div>
         <div class="hact">
@@ -981,7 +1005,7 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
       <article class="pipe-card rv">
         <div class="pipe-tag">Тариф «Базовый»</div>
         <h3>Раз в неделю · по вашим файлам</h3>
-        <p>Файл с данными присылаете вы или ваш менеджер. Мы обновляем отчёты. Автоматическое обновление в этот тариф не входит.</p>
+        <p>Файл с данными присылаете вы или ваш менеджер. Мы обновляем отчёты. Обновление каждое утро в этом тарифе не входит — оно открывается, если добрать отчёты до 6.</p>
       </article>
       <article class="pipe-card auto rv">
         <div class="pipe-tag">Тариф «Под ключ»</div>
@@ -1008,11 +1032,11 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
         <div class="t-price">70 000 <small>₽ / мес</small></div>
         <div class="t-note">Создание сайта от 90 000 ₽ · всё включено</div>
         <ul class="t-list">
-          <li class="yes">Все 6 отчётов</li>
-          <li class="yes">Автообновление каждое утро</li>
-          <li class="yes">Прямая связь с площадками</li>
+          <li class="yes win">Все 6 отчётов</li>
+          <li class="yes win">Обновление каждое утро</li>
+          <li class="yes win">Приоритетный чат и обучение команды</li>
+          <li class="yes win">Прямая связь с площадками</li>
           <li class="yes">Выводы и рекомендации</li>
-          <li class="yes">Приоритетный чат и обучение команды</li>
           <li class="yes">Сайт с вашим логотипом</li>
           <li class="yes">Первый месяц скидка −30%</li>
         </ul>
@@ -1021,16 +1045,17 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
       <article class="t-card rv">
         <div class="t-tag">Подписка</div>
         <div class="t-name serif">Базовый</div>
-        <div class="t-price">45 000 <small>₽ / мес</small></div>
+        <div class="t-price">35 000 <small>₽ / мес</small></div>
         <div class="t-note">Создание сайта от 55 000 ₽ · файлы раз в неделю</div>
         <ul class="t-list">
           <li class="yes">3 отчёта на выбор</li>
           <li class="yes">Обновление раз в неделю</li>
-          <li class="yes">Выводы и рекомендации</li>
           <li class="yes">Чат поддержки</li>
-          <li class="no">Автообновление каждое утро</li>
+          <li class="yes">Обновление по вашим файлам</li>
+          <li class="yes">Выводы и рекомендации</li>
           <li class="yes">Сайт с вашим логотипом</li>
           <li class="yes">Первый месяц скидка −30%</li>
+          <li class="yes">Доп. отчёт: 15 000 ₽ разово и 10 000 ₽/мес, максимум +3</li>
         </ul>
         <a class="btn btn-ghost" href="#cta" data-goal="tariff_calc_base">Обсудить этот тариф</a>
       </article>
@@ -1040,10 +1065,12 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
         <div class="t-price">от 15 000 <small>₽</small></div>
         <div class="t-note">5–10 рабочих дней · документ с печатью</div>
         <ul class="t-list">
-          <li>Разбор ассортимента и экономики</li>
-          <li>PDF + Excel с выводами</li>
-          <li>Можно показать банку или партнёрам</li>
-          <li>Зачёт в подписку, если запустите сайт за 30 дней</li>
+          <li class="yes">Разбор ассортимента и экономики</li>
+          <li class="yes">Выводы и рекомендации</li>
+          <li class="yes">План на 30 / 60 / 90 дней</li>
+          <li class="yes">PDF + Excel с выводами</li>
+          <li class="yes">Документ можно передать партнёрам или приложить к решению</li>
+          <li class="yes">Зачёт в подписку, если запустите сайт за 30 дней</li>
         </ul>
         <a class="btn btn-line" href="#cta" data-goal="audit_calc">Заказать аудит</a>
       </article>
@@ -1154,9 +1181,9 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
             <p class="calc-note" id="cPlatNote">—</p>
           </div>
           <div class="calc-grp">
-            <div class="calc-label"><span>Отчётов на сайте</span><b id="cRepLabel">3</b></div>
-            <input type="range" id="cRep" min="3" max="6" step="1" value="3">
-            <p class="calc-note" id="cRepNote">—</p>
+            <div class="calc-label"><span>Доп. отчёты</span><b id="cRepLabel">0</b></div>
+            <input type="range" id="cRep" min="0" max="3" step="1" value="0">
+            <p class="calc-note" id="cRepNote">Каждый доп. отчёт: <b>15 000 ₽</b> разово на сайт и потом <b>10 000 ₽/мес</b>. Не больше +3.</p>
           </div>
           <div class="calc-grp">
             <div class="calc-label">Срок запуска сайта</div>
@@ -1196,7 +1223,7 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
 
       <div class="calc-result" id="cOut">
         <div class="mode-tag" id="outTag">Подписка · Базовый</div>
-        <div class="big" id="outPrice">45 000 <small>₽/мес</small></div>
+        <div class="big" id="outPrice">35 000 <small>₽/мес</small></div>
         <div class="sub" id="outSub">Создание сайта: 55 000 ₽ · первый месяц со скидкой</div>
         <ul class="breakdown" id="outParts"></ul>
         <div class="calc-actions">
@@ -1234,7 +1261,7 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
           <tr><td>Обновление каждое утро без вашего участия</td><td class="n">—</td><td class="n">—</td><td class="own y">✓</td><td class="n">нужна настройка</td></tr>
           <tr><td>Фильтры и сценарии</td><td class="n">частично</td><td class="n">частично</td><td class="own y">✓</td><td class="y">✓</td></tr>
           <tr class="money"><td>Создание · разово</td><td>0 ₽</td><td>0 ₽</td><td class="own">от 55 000 ₽</td><td>от 500 000 ₽</td></tr>
-          <tr class="money"><td>Ежемесячно</td><td>от 100 000 ₽<br><small style="color:var(--dim);font-weight:400">зарплата аналитика</small></td><td>от 100 000 ₽<br><small style="color:var(--dim);font-weight:400">зарплата аналитика</small></td><td class="own">от 45 000 ₽</td><td>от 100 000 ₽<br><small style="color:var(--dim);font-weight:400">программисты / поддержка</small></td></tr>
+          <tr class="money"><td>Ежемесячно</td><td>от 100 000 ₽<br><small style="color:var(--dim);font-weight:400">зарплата аналитика</small></td><td>от 100 000 ₽<br><small style="color:var(--dim);font-weight:400">зарплата аналитика</small></td><td class="own">от 35 000 ₽</td><td>от 100 000 ₽<br><small style="color:var(--dim);font-weight:400">программисты / поддержка</small></td></tr>
         </tbody>
       </table>
     </div>
@@ -1303,7 +1330,7 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
   <div class="wrap">
     <div class="docs-row">
       <div class="doc-card rv">
-        <div class="sec-label" style="margin-bottom:10px">12 · Договоры</div>
+        <div class="sec-label" style="margin-bottom:10px">12 · Условия сотрудничества</div>
         <h3 class="serif">Документы открыты до разговора</h3>
         <p>Договор основной, договор на аудит, NDA и спецификация. Скачайте и прочитайте заранее — в переписке останутся только правки по существу.</p>
         <a class="btn btn-ghost" href="documents.html">Перейти к договорам →</a>
@@ -1409,7 +1436,7 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
 <script>
 (function(){
   var TIERS=[
-    {n:'Базовый',base:45000,setup:55000,rep:3,auto:false},
+    {n:'Базовый',base:35000,setup:55000,rep:3,auto:false},
     {n:'Под ключ',base:70000,setup:90000,rep:6,auto:true}
   ];
   var ABANDS=[
@@ -1428,9 +1455,9 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
     {max:50,m:1.7,label:'15–50 млн ₽/мес'},
     {max:Infinity,m:2,label:'50+ млн ₽/мес'}
   ];
-  var REPORT_SETUP=12500, REPORT_MONTH=10000, FIRST_RATE=0.30, YEAR_RATE=0.15;
+  var REPORT_SETUP=15000, REPORT_MONTH=10000, FIRST_RATE=0.30, YEAR_RATE=0.15;
   var PLATS={oz:'Ozon',wb:'Wildberries',ym:'Яндекс Маркет'};
-  var S={mode:'sub',tier:0,sku:500,plats:['oz'],rep:3,start:0,first:true,year:false,aSku:300,aPlats:['oz'],aRev:2};
+  var S={mode:'sub',tier:0,sku:500,plats:['oz'],extra:0,start:0,first:true,year:false,aSku:300,aPlats:['oz'],aRev:2};
 
   function $(id){return document.getElementById(id)}
   function R(n){return Math.round(n)}
@@ -1442,14 +1469,33 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
   function aBand(v){for(var i=0;i<ABANDS.length;i++)if(v<=ABANDS[i].max)return i;return ABANDS.length-1}
   function aRevBand(v){for(var i=0;i<AREV.length;i++)if(v<=AREV[i].max)return i;return AREV.length-1}
 
+  function skuFactor(sku){
+    if(sku<=1000) return 1;
+    if(sku<=3000) return 1.12;
+    if(sku<=6000) return 1.24;
+    if(sku<=10000) return 1.36;
+    return 1.49;
+  }
+  function platFactor(plats){
+    var oz=plats.indexOf('oz')>=0, wb=plats.indexOf('wb')>=0, ym=plats.indexOf('ym')>=0;
+    var mains=(oz?1:0)+(wb?1:0);
+    if(mains===0) return ym?0.72:1;
+    var m=mains>=2?1.22:1;
+    if(ym) m+=0.12;
+    return m;
+  }
+
   function subCalc(){
-    var t=TIERS[S.tier], cnt=Math.max(1,S.plats.length);
-    var platM=SPLAT[cnt-1]||1;
-    var skuM=S.sku<=500?1:S.sku<=1500?1.12:S.sku<=3000?1.22:S.sku<=6000?1.35:S.sku<=10000?1.48:S.sku<=12500?1.58:1.7;
-    var extraRep=Math.max(0,S.rep-t.rep);
-    var repSetup=extraRep*REPORT_SETUP, repMonth=extraRep*REPORT_MONTH;
-    var scalePart=t.base*(platM*skuM-1);
-    var month=R(Math.max(t.base, t.base+scalePart+repMonth)/500)*500;
+    var t=TIERS[S.tier];
+    var extra=t.rep>=6?0:Math.max(0,Math.min(3,S.extra));
+    var platM=platFactor(S.plats);
+    var skuM=skuFactor(S.sku);
+    var reports=t.rep+extra;
+    var morning=t.auto||reports>=6;
+    var repSetup=extra*REPORT_SETUP, repMonth=extra*REPORT_MONTH;
+    var scaled=t.base*platM*skuM;
+    var scalePart=scaled-t.base;
+    var month=R((scaled+repMonth)/500)*500;
     var discYear=S.year?R(month*YEAR_RATE):0;
     var monthNet=month-discYear;
     var discFirst=S.first?R(month*FIRST_RATE):0;
@@ -1460,14 +1506,14 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
       ['Тариф «'+t.n+'» · '+t.rep+' '+plural(t.rep,'отчёт','отчёта','отчётов'), t.base],
       ['Масштаб: '+fmt(S.sku)+' SKU · '+platNames(S.plats), Math.max(0,R(scalePart))]
     ];
-    if(repMonth>0) parts.push(['Доп. отчёты · '+extraRep+' × '+fmt(REPORT_MONTH)+' ₽/мес', repMonth]);
+    if(repMonth>0) parts.push(['Доп. отчёты · '+extra+' × '+fmt(REPORT_MONTH)+' ₽/мес', repMonth]);
     if(S.first) parts.push(['Скидка 30% на 1-й месяц', -discFirst]);
     else if(S.year) parts.push(['Скидка 15% при годовой оплате', -discYear]);
     var hint=null;
-    if(S.tier===0 && (t.base+repMonth)>=TIERS[1].base){
-      hint='При таком наборе отчётов выгоднее «Под ключ» ('+fmt(TIERS[1].base)+' ₽/мес) — там уже все 6 отчётов и автообновление.';
+    if(S.tier===0 && morning){
+      hint='На 6 отчётах в «Базовом» уже есть обновление каждое утро. Приоритетный чат и обучение команды остаются в «Под ключ».';
     }
-    return {t:t,month:month,monthFirst:monthFirst,monthNet:monthNet,setup:setup,parts:parts,hint:hint,discFirst:discFirst,extraRep:extraRep};
+    return {t:t,month:month,monthFirst:monthFirst,monthNet:monthNet,setup:setup,parts:parts,hint:hint,discFirst:discFirst,extraRep:extra,reports:reports,morning:morning,platM:platM,repSetup:repSetup};
   }
 
   function auditCalc(){
@@ -1492,43 +1538,45 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
 
     if(S.mode==='sub'){
       var t=TIERS[S.tier];
-      if(t.rep>=6) S.rep=6;
+      var extra=t.rep>=6?0:Math.max(0,Math.min(3,S.extra));
       document.querySelectorAll('#cTier button').forEach(function(b){b.classList.toggle('on', +b.getAttribute('data-v')===S.tier)});
       document.querySelectorAll('#cPlat button').forEach(function(b){b.classList.toggle('on', S.plats.indexOf(b.getAttribute('data-p'))>=0)});
       document.querySelectorAll('#cStart button').forEach(function(b){b.classList.toggle('on', +b.getAttribute('data-v')===S.start)});
       var skuEl=$('cSku'), repEl=$('cRep');
       if(skuEl){skuEl.value=S.sku; trk(skuEl)}
-      if(repEl){repEl.value=S.rep; repEl.disabled=t.rep>=6; trk(repEl)}
+      if(repEl){repEl.min='0'; repEl.max='3'; repEl.value=extra; repEl.disabled=t.rep>=6; trk(repEl)}
       if($('cSkuLabel')) $('cSkuLabel').textContent=fmt(S.sku);
-      if($('cRepLabel')) $('cRepLabel').textContent=String(S.rep);
+      if($('cRepLabel')) $('cRepLabel').textContent=t.rep>=6?'0':('+'+extra);
       if($('cFirst')) $('cFirst').checked=S.first;
       if($('cYear')) $('cYear').checked=S.year;
-      if($('cUpdNote')) $('cUpdNote').innerHTML=t.auto
-        ? '<b>Под ключ:</b> обновление каждое утро, все 6 отчётов, прямая связь с площадками.'
-        : '<b>Базовый:</b> 3 отчёта, обновление раз в неделю по вашим файлам.';
-      if($('cPlatNote')) $('cPlatNote').textContent=platNames(S.plats)+' · надбавка ×'+f2(SPLAT[Math.max(0,S.plats.length-1)]).replace('.',',');
-      if($('cRepNote')) $('cRepNote').innerHTML=t.rep>=6
-        ? 'В «Под ключ» уже все 6 отчётов.'
-        : 'В тарифе 3 отчёта. Каждый следующий: <b>+12 500 ₽</b> разово и <b>+10 000 ₽/мес</b>.';
-
       var c=subCalc();
+      if($('cUpdNote')) $('cUpdNote').innerHTML=t.rep>=6
+        ? '<b>Под ключ:</b> обновление каждое утро, все 6 отчётов, прямая связь с площадками.'
+        : (c.morning
+          ? '<b>Базовый · 6 отчётов:</b> обновление каждое утро уже открыто. Приоритетный чат и обучение — в «Под ключ».'
+          : '<b>Базовый:</b> 3 отчёта, обновление раз в неделю по вашим файлам.');
+      if($('cPlatNote')) $('cPlatNote').textContent=platNames(S.plats)+' · коэффициент ×'+f2(c.platM).replace('.',',')+(S.plats.indexOf('ym')>=0&&S.plats.length===1?' · Яндекс Маркет дешевле: в кабинете мало аналитики':'');
+      if($('cRepNote')) $('cRepNote').innerHTML=t.rep>=6
+        ? 'В «Под ключ» уже все 6 отчётов — добавлять нечего.'
+        : 'Каждый доп. отчёт: <b>15 000 ₽</b> разово на сайт и потом <b>10 000 ₽/мес</b>. Не больше +3.'+(c.morning?' На 6 отчётах открыто обновление каждое утро.':'');
+
       if($('outTag')) $('outTag').textContent='Подписка · '+c.t.n;
       if($('outPrice')) $('outPrice').innerHTML=fmt(S.first?c.monthFirst:c.monthNet)+' <small>₽/мес'+(S.first?' · 1-й месяц':'')+'</small>';
       if($('outSub')) $('outSub').textContent='Далее '+fmt(c.monthNet)+' ₽/мес · создание сайта '+fmt(c.setup)+' ₽'+(S.start===1?' · быстрый запуск':'');
       var html='';
       c.parts.forEach(function(p){
-        var v=p[1], cls=p===c.parts[c.parts.length-1]&&v<0?'':'';
+        var v=p[1];
         html+='<li><span>'+p[0]+'</span><span>'+(v<0?'−'+fmt(-v):fmt(v))+' ₽</span></li>';
       });
       html+='<li class="total"><span>К оплате в первый месяц (услуги)</span><span>'+fmt(S.first?c.monthFirst:c.monthNet)+' ₽</span></li>';
-      html+='<li class="total"><span>Создание сайта (разово)</span><span>'+fmt(c.setup)+' ₽</span></li>';
+      html+='<li class="total"><span>Создание сайта (разово)'+(c.extraRep>0?' · доп. отчёты '+c.extraRep+' × '+fmt(REPORT_SETUP)+' ₽':'')+'</span><span>'+fmt(c.setup)+' ₽</span></li>';
       if($('outParts')) $('outParts').innerHTML=html;
       var hint=$('outHint');
       if(hint){
         if(c.hint){hint.hidden=false; hint.innerHTML=c.hint}
         else {hint.hidden=true; hint.textContent=''}
       }
-      window.__calcText='Shumelkin Audit · '+c.t.n+'\n'+fmt(S.first?c.monthFirst:c.monthNet)+' ₽/мес'+(S.first?' (1-й месяц)':'')+'\nСайт: '+fmt(c.setup)+' ₽\nSKU: '+fmt(S.sku)+' · '+platNames(S.plats)+' · отчётов: '+S.rep;
+      window.__calcText='Shumelkin Audit · '+c.t.n+'\n'+fmt(S.first?c.monthFirst:c.monthNet)+' ₽/мес'+(S.first?' (1-й месяц)':'')+'\nСайт: '+fmt(c.setup)+' ₽\nSKU: '+fmt(S.sku)+' · '+platNames(S.plats)+' · отчётов: '+c.reports;
     } else {
       document.querySelectorAll('#aPlat button').forEach(function(b){b.classList.toggle('on', S.aPlats.indexOf(b.getAttribute('data-p'))>=0)});
       var aSku=$('aSku'), aRev=$('aRev');
@@ -1588,7 +1636,7 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
       var el=$(id); if(!el)return;
       el.addEventListener('input',function(){
         if(id==='cSku') S.sku=+el.value;
-        if(id==='cRep') S.rep=+el.value;
+        if(id==='cRep') S.extra=Math.max(0,Math.min(3,+el.value));
         if(id==='aSku') S.aSku=+el.value;
         if(id==='aRev') S.aRev=+el.value;
         trk(el); render();
@@ -1622,11 +1670,11 @@ section{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw
 <script>
 (function(){
   var FAQ=[
-    ['Чем «Базовый» отличается от «Под ключ»?','Двумя вещами. <b>Количество отчётов:</b> 3 на выбор против всех 6. <b>Способ обновления:</b> в «Базовом» файл раз в неделю присылаете вы, в «Под ключ» — прямая связь с площадками и обновление каждое утро. Плюс приоритетный чат и обучение команды.'],
-    ['Почему «Базовый» дешевле?','Потому что мы не настраиваем автоматический сбор данных. Вы присылаете файл — мы считаем и оформляем. Сайт, выводы и рекомендации при этом те же.'],
+    ['Чем «Базовый» отличается от «Под ключ»?','Двумя вещами. <b>Количество отчётов:</b> 3 на выбор против всех 6. <b>Способ обновления:</b> в «Базовом» файл раз в неделю присылаете вы, в «Под ключ» — прямая связь с площадками и обновление каждое утро. Если в «Базовом» добрать отчёты до 6, утреннее обновление тоже открывается. Приоритетный чат и обучение команды остаются в «Под ключ».'],
+    ['Почему «Базовый» дешевле?','Старт <b>35 000 ₽/мес</b> — для небольшого ассортимента: 3 отчёта и файл раз в неделю, без настройки автоматического сбора. Сайт, выводы и рекомендации при этом те же.'],
     ['Что значит «обновляется само»?','Один раз настраиваем связь с Ozon, WB и Яндекс Маркетом по ключу доступа. Дальше система забирает цифры каждое утро — вам ничего делать не нужно.'],
-    ['Сколько отчётов входит в тариф?','«Базовый» — <b>3 отчёта на выбор</b>, «Под ключ» — <b>все 6</b>. Дополнительный отчёт в «Базовом»: 12 500 ₽ разово и 10 000 ₽/мес.'],
-    ['Можно добавить автообновление в «Базовый»?','Нет. <b>Автообновление каждое утро — только в «Под ключ».</b> В «Базовом» файл присылаете раз в неделю.'],
+    ['Сколько отчётов входит в тариф?','«Базовый» — <b>3 отчёта на выбор</b>, «Под ключ» — <b>все 6</b>. Дополнительный отчёт в «Базовом»: <b>15 000 ₽ разово</b> на сайт и <b>10 000 ₽/мес</b>, не больше трёх. На шестом отчёте открывается обновление каждое утро.'],
+    ['Можно добавить автообновление в «Базовый»?','Само по себе — нет, файл по-прежнему раз в неделю. <b>Обновление каждое утро открывается, когда отчётов становится 6</b> (3 в тарифе и ещё 3). Либо сразу тариф «Под ключ».'],
     ['Выводы и рекомендации есть в «Базовом»?','Да. <b>Выводы и рекомендации входят в оба тарифа.</b> Разница — число отчётов и способ обновления.'],
     ['Свой сайт — это доплата?','Нет. <b>Сайт с вашим логотипом входит в оба тарифа.</b> Для аудита сайт не нужен.'],
     ['Чем аудит отличается от подписки?','Аудит — <b>разовая проверка</b> с документом. Подписка — <b>постоянная работа</b>: сайт обновляется и показывает, что изменилось.'],
